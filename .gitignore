@@ -1,0 +1,11 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+__pycache__/
+
+# Compiled PDFs (keep figure PDFs)
+software2go.pdf
+ephemeral_software.pdf

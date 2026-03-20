@@ -1,0 +1,1740 @@
+% =============================================================================
+% ISR Paper: Ephemeral Software
+% Target: Information Systems Research (ISR)
+% =============================================================================
+
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc, decorations.pathreplacing, backgrounds}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{rotating}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    pdfauthor={},
+    pdftitle={Ephemeral Software: A Design Theory for Intent-Driven Synthesis and Disposition}
+}
+
+\doublespacing
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\tolerance=1000
+\emergencystretch=1.5em
+
+\newcommand{\concept}[1]{\textit{#1}}
+\newcommand{\term}[1]{\textbf{#1}}
+\newcommand{\proposmark}[1]{\noindent\textbf{Proposition #1.}\itshape}
+\newcommand{\dpmark}[1]{\noindent\textbf{Design Principle #1.}\itshape}
+\newcommand{\es}{\concept{Ephemeral Software}}
+
+% =============================================================================
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Ephemeral Software: \\[6pt]
+A Design Theory for Intent-Driven \\[6pt]
+Synthesis and Disposition}
+
+\vspace{24pt}
+
+{\large Author Names Withheld for Review}
+
+\vspace{12pt}
+
+\today
+
+\vspace{12pt}
+
+\textit{Submitted to Information Systems Research}
+
+\vspace{6pt}
+
+\textit{Paper Type: Design Science Research}
+\end{center}
+
+\vspace{24pt}
+
+\begin{center}
+\textbf{Abstract}
+\end{center}
+
+\noindent
+For decades, software has been treated as a durable artifact: designed, built, deployed, and maintained over extended lifecycles. We challenge this foundational assumption and propose the \concept{Ephemeral Software} paradigm, in which software is synthesized on demand from human intent, produces the intended results, and is then either discarded or archived for potential reuse. In this model, users express what they want to accomplish, not what software to build. Autonomous agent systems interpret the expressed intent, formalize it as a \textit{Product Requirements Document} (PRD), synthesize software from the PRD, execute the computation, deliver results, and dispose of the software artifact. Critically, the paradigm is governed by three nested evaluation cycles: an \textit{outer (intent) cycle} that evaluates the system's extracted intent against the original intent expression; an \textit{intermediate (PRD) cycle} that re-extracts intents from the PRD and evaluates them against the original intent expression; and an \textit{inner (software) cycle} that evaluates synthesized software behavior against the PRD. Software becomes \textit{ephemeral by default} and \textit{persistent only by exception}. We develop a conceptual architecture grounded in design science research, identify eight design principles, and formalize the intent-to-result pipeline from natural language intent through PRD synthesis to software disposition. We demonstrate generality across four domains: enterprise systems, scientific computing, data analysis, and personal productivity. The analysis reveals that the ephemeral software paradigm inverts the traditional relationship between software and its outputs: software ceases to be the product and becomes a transient means of producing results. We ground the paradigm in token economics: AI synthesis costs---declining at approximately 60\% per year---are already 450$\times$ to 7{,}000$\times$ cheaper than developer-hour-based software adaptation, and orders of magnitude cheaper than annual software license fees. The key challenges are not code generation but intent formalization, PRD validity, result verification, and the governance of ephemeral computation. We contribute to information systems research by (1)~introducing the \concept{ephemeral software paradigm}, (2)~providing a design theory for intent-driven software synthesis and disposition governed by three nested evaluation cycles, and (3)~identifying a research agenda spanning AI, software engineering, and the economics of computation.
+
+\vspace{6pt}
+\noindent
+\textbf{Keywords:} software synthesis, ephemeral software, intent-driven computing, product requirements document, generative AI, software lifecycle, design science, autonomous agents, disposition architecture
+
+\newpage
+
+% =============================================================================
+% 1. INTRODUCTION
+% =============================================================================
+\section{Introduction}
+
+\subsection{The Persistent Problem of Software Development}
+
+Despite decades of methodological innovation, software development remains costly, slow, and failure-prone. Information systems research has repeatedly emphasized this as a core challenge for practice and theory \citep{kallinikos2013ambivalent, markus2008foundation}. IS researchers have documented how artifact durability generates long-term governance burdens and structural inertia that undermine organizational agility \citep{bocij2004modern, orlikowski2007sociomateriality}. They have also shown that the durability of software artifacts creates sustained governance and maintenance burdens that are difficult to reconcile with fast-moving business needs. Early structured methods gave way to iterative approaches \citep{boehm1988spiral}, which in turn yielded to agile methodologies emphasizing adaptive planning and incremental delivery \citep{beck2001manifesto, highsmith2001agile}. Scrum, Extreme Programming, and related frameworks sought to compress feedback cycles and reduce the distance between user needs and working software \citep{schwaber2004agile}. More recently, DevOps practices extended agility into deployment and operations through continuous integration and delivery \citep{fitzgerald2017continuous}, while lean software development applied manufacturing principles to eliminate waste in the development process \citep{poppendieck2003lean}.
+
+Each of these paradigm shifts improved specific aspects of software delivery, yet none altered a foundational assumption: software is a \term{durable artifact} that must be specified, constructed, tested, deployed, and maintained over an extended lifecycle. The substantial costs of this lifecycle are well documented. Maintenance alone consumes 60 to 80 percent of total software cost \citep{lientz1980software}. Technical debt accumulates as organizations defer necessary adaptations \citep{kruchten2012technical}. Failed or abandoned projects continue to represent significant resource loss in organizations worldwide \citep{standish2020chaos}.
+
+\subsection{From Methodology Innovation to Paradigm Shift}
+
+Information systems research has long recognized that the gap between human intent and software capability represents a fundamental bottleneck. The end-user computing movement sought to empower non-programmers to create their own solutions \citep{nardi1993small, scaffidi2005estimating}. Fourth-generation languages, spreadsheet programming, and visual development environments each attempted to lower the barrier between what users want and what they can build \citep{sammet1966use}. More recently, low-code and no-code platforms have renewed this ambition by offering model-driven development environments that abstract away implementation details \citep{sahay2020supporting, bock2021low}. Yet all of these approaches, despite reducing effort, continue to produce durable software artifacts that require governance, maintenance, and eventual retirement.
+
+A qualitatively different trajectory has emerged from advances in AI-based code generation. Large language models trained on code \citep{chen2021evaluating, li2023starcoder} have progressed from autocomplete assistants to systems capable of resolving real-world software engineering tasks \citep{jimenez2024swebench, yang2024swe}. Autonomous agent architectures can now decompose complex goals into subtasks, invoke tools, and coordinate multi-step workflows \citep{wang2024survey}. These capabilities, combined with cloud-native computation infrastructure and API-rich data ecosystems, create the technical conditions for a fundamentally different relationship between humans and software.
+
+\subsection{The Ephemeral Software Paradigm}
+
+We propose the \concept{Ephemeral Software} paradigm, in which software is synthesized on demand from a human-expressed intent, produces results, and is then disposed of. The process follows six steps: (1)~a user expresses an \term{intent} (i.e., a desired outcome rather than a software specification); (2)~an autonomous agent system \term{interprets and extracts} a structured intent representation, evaluated against the original expression; (3)~a \term{Product Requirements Document} (PRD) is synthesized from the extracted intent, with its own intents re-evaluated against the original expression; (4)~software is \term{synthesized} from the PRD, including data acquisition logic for heterogeneous sources; (5)~the software \term{executes}, its behavior is evaluated against the PRD, and verified \term{results} are produced; and (6)~the software artifact is \term{disposed of}, either discarded or archived for potential reuse.
+
+In this paradigm, software is not the product. \term{The result is the product.} The PRD is an explicit intermediate artifact that mediates between human intent and executable code, and three nested evaluation cycles---one at the intent level, one at the PRD level, and one at the software level---ensure alignment is maintained throughout the pipeline. Software becomes a transient intermediary, generated from the PRD to fulfill a specific intent and dissolved once that intent is satisfied.
+
+The ephemeral software paradigm differs from prior approaches in a critical respect. Agile methods, DevOps, and low-code platforms all optimize the \textit{production} of durable software. Ephemeral software eliminates the need for durable software in a significant class of use cases by treating the software artifact itself as transient. Where agile reduces the cost of change and DevOps accelerates deployment, ephemeral software removes the artifact that requires change and deployment altogether. And where traditional requirements engineering produces a specification that lives alongside durable software, in the ephemeral software paradigm the PRD is a transient synthesis document: it guides software generation and is then itself disposed of or archived alongside its provenance record.
+
+\subsection{Intent-Based Software Development Cycle and Three Nested Evaluation Cycles}
+
+The ephemeral software paradigm is governed by three nested evaluation cycles that enforce alignment at every level of abstraction. Understanding these cycles is essential to grasping what makes the paradigm architecturally distinct from prior AI-assisted development approaches.
+
+\textbf{Outer (Intent) Cycle.} After the system interprets a natural language intent and extracts a structured intent representation $\hat{I}$, the outer cycle evaluates $\hat{I}$ against the original user intent expression $I$. The evaluation question is: \textit{Does the system's extracted intent faithfully capture what the user expressed?} If the alignment score falls below a threshold, the system seeks clarification or re-interprets before proceeding. This cycle acts as the primary semantic gate: no downstream artifact is synthesized until the extracted intent is confirmed to reflect the user's original expression.
+
+\textbf{Intermediate (PRD) Cycle.} Once the extracted intent passes the outer cycle, a Product Requirements Document is synthesized. The intermediate cycle then re-extracts intents $\hat{I}_{\mathrm{PRD}}$ from the PRD and evaluates them once more against the original intent expression $I$---not against the extracted intent $\hat{I}$. The evaluation question is: \textit{Does the PRD, as a requirements artifact, preserve the user's original intent without distortion or drift introduced by the formalization process?} This cycle guards against the well-known requirements formalization hazard whereby specification documents introduce scope creep, ambiguity, or over-constraint relative to the original user need. Only a PRD whose extracted intents satisfy this evaluation proceeds to software synthesis.
+
+\textbf{Inner (Software) Cycle.} With a validated PRD in hand, software is synthesized and executed. The inner cycle evaluates the synthesized software $S$---specifically its observable behavior and outputs---against the PRD. The evaluation question is: \textit{Does the software do what the PRD specifies?} This is the classic requirements-to-implementation verification cycle, now automated. Failures trigger resynthesis with diagnostic feedback from the PRD. The inner cycle is the most operationally frequent: it runs at every execution and is the dominant runtime governance mechanism.
+
+Together, these three cycles form a \textit{nested alignment architecture}: the inner cycle keeps software true to the PRD; the intermediate cycle keeps the PRD true to the expressed intent; and the outer cycle keeps the extracted intent true to the original expression. Alignment is evaluated at every level of abstraction, not only at the final output stage.
+
+The ephemeral software development cycle translating these three evaluation cycles into a seven-step pipeline is:
+
+\begin{enumerate}[leftmargin=0.75in]
+    \item Intent expression (user states desired outcome, domain constraints, quality criteria).
+    \item Intent interpretation and extraction (NL parsing, decomposition, data mapping; \textit{Outer Cycle}: extracted intent $\hat{I}$ evaluated against expression $I$).
+    \item PRD synthesis (formalization of structured requirements from extracted intent).
+    \item PRD intent validation (\textit{Intermediate Cycle}: intents $\hat{I}_{\mathrm{PRD}}$ extracted from PRD and evaluated against original expression $I$).
+    \item Software generation (code, connectors, workflows, tests synthesized from PRD).
+    \item Execution and verification (\textit{Inner Cycle}: software $S$ evaluated against PRD; sandboxed execution, result production).
+    \item Result delivery and disposition (report, visualization, explainability; discard, provenance-only keep, archive, or promotion to service).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  scale=0.82, every node/.style={transform shape},
+  proc/.style={draw, rounded corners=3pt, fill=white, minimum width=2.4cm,
+               minimum height=0.7cm, align=center, font=\footnotesize,
+               line width=0.6pt, inner sep=2pt},
+  evaln/.style={draw, rounded corners=3pt, minimum width=2.2cm,
+               minimum height=0.7cm, align=center, font=\footnotesize,
+               line width=0.6pt, inner sep=2pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick},
+  darr/.style={-{Stealth[length=2.0mm]}, thick, line width=0.9pt},
+  lbl/.style={font=\scriptsize\itshape},
+]
+
+  % ===== OUTER (INTENT) CYCLE — top ring =====
+  % Colored band
+  \fill[violet!8, rounded corners=8pt] (-5.8, 5.9) rectangle (5.8, 8.6);
+  \draw[violet!50, line width=1pt, rounded corners=8pt] (-5.8, 5.9) rectangle (5.8, 8.6);
+  \node[font=\footnotesize\bfseries, text=violet!70] at (0, 8.25)
+    {Outer (Intent) Cycle};
+
+  \node[proc, fill=violet!12] (ie) at (-3.2, 7.0) {1. Intent\\Expression $I$};
+  \node[proc, fill=violet!12] (ix) at (0, 7.0) {2. Intent\\Extraction $\hat{I}$};
+  \node[evaln, fill=violet!20, draw=violet!50] (eo) at (3.2, 7.0)
+    {Eval: $\hat{I}$ vs.\ $I$\\$\geq \tau_{\mathrm{out}}$\,?};
+
+  \draw[arr] (ie) -- (ix);
+  \draw[arr] (ix) -- (eo);
+  % Feedback loop — the CYCLE
+  \draw[darr, violet!65] (eo.south) -- ++(0,-0.45) -|
+    node[below, lbl, pos=0.25, text=violet!60]{clarify / re-express}
+    (ie.south);
+  % Pass arrow down
+  \node[lbl, text=violet!55] at (4.9, 6.15) {pass};
+  \draw[arr, violet!55, line width=0.9pt]
+    (eo.south) ++(0,-0.45) -- ++(1.2,0) -- ++(0,-0.6);
+
+  % ===== INTERMEDIATE (PRD) CYCLE — middle ring =====
+  \fill[teal!8, rounded corners=8pt] (-5.8, 2.4) rectangle (5.8, 5.5);
+  \draw[teal!50, line width=1pt, rounded corners=8pt] (-5.8, 2.4) rectangle (5.8, 5.5);
+  \node[font=\footnotesize\bfseries, text=teal!65] at (0, 5.15)
+    {Intermediate (PRD) Cycle};
+
+  % Entry from outer cycle
+  \draw[arr, violet!55, line width=0.9pt]
+    (5.35, 5.55) -- (5.35, 4.6) -- (-3.2, 4.6) -- (-3.2, 4.15);
+
+  \node[proc, fill=teal!12] (ps) at (-3.2, 3.6) {3. PRD\\Synthesis};
+  \node[proc, fill=teal!12] (pr) at (0, 3.6) {4. Re-extract\\$\hat{I}_{\mathrm{PRD}}$};
+  \node[evaln, fill=teal!20, draw=teal!50] (ep) at (3.2, 3.6)
+    {Eval: $\hat{I}_{\mathrm{PRD}}$ vs.\ $I$\\$\geq \tau_{\mathrm{prd}}$\,?};
+
+  \draw[arr] (ps) -- (pr);
+  \draw[arr] (pr) -- (ep);
+  % Feedback loop — the CYCLE
+  \draw[darr, teal!60] (ep.south) -- ++(0,-0.45) -|
+    node[below, lbl, pos=0.25, text=teal!55]{re-formalize PRD}
+    (ps.south);
+  % Pass arrow down
+  \node[lbl, text=teal!55] at (4.9, 2.7) {pass};
+  \draw[arr, teal!55, line width=0.9pt]
+    (ep.south) ++(0,-0.45) -- ++(1.2,0) -- ++(0,-0.6);
+
+  % ===== INNER (SOFTWARE) CYCLE — bottom ring =====
+  \fill[orange!8, rounded corners=8pt] (-5.8, -2.5) rectangle (5.8, 2.0);
+  \draw[orange!50, line width=1pt, rounded corners=8pt] (-5.8, -2.5) rectangle (5.8, 2.0);
+  \node[font=\footnotesize\bfseries, text=orange!65] at (0, 1.65)
+    {Inner (Software) Cycle};
+
+  % Entry from PRD cycle
+  \draw[arr, teal!55, line width=0.9pt]
+    (5.35, 2.1) -- (5.35, 1.1) -- (-3.2, 1.1) -- (-3.2, 0.65);
+
+  \node[proc, fill=orange!12] (sg) at (-3.2, 0.1) {5. SW Synthesis\\(from PRD)};
+  \node[proc, fill=orange!12] (ex) at (0, 0.1) {6. Execute \&\\Verify $S$};
+  \node[evaln, fill=orange!20, draw=orange!55] (ei) at (3.2, 0.1)
+    {Eval: $S$ vs.\ PRD\\$\geq \tau_{\mathrm{in}}$\,?};
+
+  \draw[arr] (sg) -- (ex);
+  \draw[arr] (ex) -- (ei);
+  % Feedback loop — the CYCLE
+  \draw[darr, orange!65] (ei.south) -- ++(0,-0.45) -|
+    node[below, lbl, pos=0.25, text=orange!55]{resynthesize}
+    (sg.south);
+  % Pass arrow down to result
+  \node[lbl, text=orange!55] at (4.9, -0.8) {pass};
+  \draw[arr, orange!55, line width=0.9pt]
+    (ei.south) ++(0,-0.45) -- ++(1.2,0) -- ++(0,-0.6);
+
+  % ===== RESULT & DISPOSITION (below cycles) =====
+  \node[proc, fill=gray!10, minimum width=3.0cm] (rd) at (2.0, -3.5)
+    {7. Result Delivery};
+  \node[proc, fill=gray!10, minimum width=2.4cm] (disp) at (-2.0, -3.5)
+    {Disposition\\$\delta(S),\;\delta(\mathrm{PRD})$};
+
+  \draw[arr, orange!55, line width=0.9pt]
+    (5.35, -1.65) -- (5.35, -3.5) -- (rd.east);
+  \draw[arr] (rd) -- (disp);
+
+  % Reuse arc from disposition back to outer cycle
+  \draw[darr, gray!50]
+    (disp.west) -- ++(-0.6,0) -- ++(0, 11.5) -- ++(1.6,0)
+    node[above, lbl, pos=0.4, text=gray!50]{PRD / provenance reuse};
+
+  % ===== NESTING ANNOTATION =====
+  \node[font=\scriptsize, text=gray!60, align=center] at (0, -4.6)
+    {Each cycle is a closed feedback loop. The pipeline proceeds only when evaluation passes.\\
+     Alignment is evaluated at every level of abstraction, not only at the final output.};
+
+\end{tikzpicture}
+\caption{Ephemeral Software Development Cycle with Three Nested Evaluation Cycles. Each cycle is a closed feedback loop: the outer (intent) cycle evaluates extracted intent $\hat{I}$ against the original expression $I$; the intermediate (PRD) cycle re-extracts intents from the PRD and evaluates them against $I$; the inner (software) cycle evaluates synthesized software $S$ against the PRD. The pipeline advances only when the evaluation gate in each cycle passes.}
+\label{fig:intent-cycle}
+\end{figure}
+
+This cycle highlights the core paradigm identity: the user specifies an outcome, the system generates a PRD as a validated intermediate artifact, synthesizes and uses software as a transient means, and then decides whether the generated artifacts merit persistence. The key insight is that alignment is \textit{evaluated, not assumed} at each level of abstraction.
+
+The three cycles map directly onto the three-cycle architecture developed in Section~4:
+
+\begin{itemize}[leftmargin=0.75in]
+    \item \textbf{Outer (Intent) Cycle}: Encompasses intent expression and intent extraction. This cycle evaluates whether the structured intent $\hat{I}$ extracted by the system faithfully represents the user's original expression $I$. Failure triggers clarification interaction before any PRD is produced.
+    \item \textbf{Intermediate (PRD) Cycle}: Encompasses PRD synthesis and PRD intent validation. This cycle synthesizes the PRD from $\hat{I}$, re-extracts intents $\hat{I}_{\mathrm{PRD}}$ from the PRD, and evaluates them against the original expression $I$---not merely against $\hat{I}$---to guard against formalization drift.
+    \item \textbf{Inner (Software) Cycle}: Encompasses software synthesis, sandboxed execution, result delivery, and disposition. This cycle evaluates synthesized software behavior against the PRD specification, triggers targeted resynthesis on failure, and governs disposition after successful result delivery.
+\end{itemize}
+
+The 7-step pipeline in Figure~\ref{fig:intent-cycle} maps onto these cycles: steps~1--2 (intent expression and interpretation) are in the outer cycle, steps~3--4 (PRD synthesis and validation) are in the PRD cycle, and steps~5--7 (software generation, execution, delivery, and disposition) are in the inner cycle.
+
+This shift has deep implications for IS theory. Software artifacts have been conceptualized as carriers of organizational knowledge \citep{kallinikos2013ambivalent}, as structures that embed and reproduce organizational routines \citep{markus2008foundation}, and as objects of layered digital innovation \citep{yoo2012organizing}. If software becomes ephemeral, these theoretical commitments require reexamination. The locus of organizational knowledge shifts from the artifact to the intent expression, the PRD as a structured intermediate, and the data ecosystem, while the software artifact itself becomes disposable infrastructure.
+
+\subsection{Contributions and Outline}
+
+This paper develops the Ephemeral Software paradigm as a design theory grounded in design science research \citep{hevner2004design, gregor2013positioning}. Our contributions are threefold:
+
+\begin{enumerate}[leftmargin=0.75in]
+    \item We introduce the \concept{ephemeral software paradigm}, a theoretical reconceptualization of software as a transient artifact generated from intent---via a validated PRD---rather than a durable product of engineering. We situate this paradigm within the trajectory of software development methodology from structured methods through agile and DevOps to AI-driven synthesis.
+    \item We develop a \concept{design theory for intent-driven software synthesis and disposition}, comprising a three-cycle architecture with shared data and knowledge infrastructure, eight design principles, a formal synthesis pipeline with an explicit PRD stage, and a disposition calculus.
+    \item We articulate a \concept{cross-domain research agenda} at the intersection of AI, software engineering, information systems, and computational governance, identifying the open problems that ephemeral software poses for each discipline.
+\end{enumerate}
+
+The paper proceeds as follows. Section~2 reviews theoretical foundations. Section~3 presents the research methodology. Section~4 develops the design theory. Section~5 introduces the disposition calculus. Section~6 analyzes cross-domain applications. Section~7 examines economic and governance implications. Section~8 proposes an evaluation framework. Section~9 discusses implications. Section~10 concludes.
+
+% =============================================================================
+% 2. THEORETICAL FOUNDATIONS
+% =============================================================================
+\section{Theoretical Foundations}
+
+Our work integrates five streams of literature: (1)~the ontology of software artifacts, (2)~end-user computing and natural language programming, (3)~AI-based code generation, (4)~autonomous agent architectures, and (5)~ephemeral and serverless computing.
+
+\subsection{The Ontology of Software Artifacts}
+
+The nature of software as an artifact has been debated in philosophy of technology and information systems. \citet{simon1996sciences} characterized software as a designed artifact mediating between inner and outer environments. In this view, software is purposefully constructed and persistently maintained.
+
+More recently, scholars have questioned this reification. \citet{kallinikos2013ambivalent} argued that digital artifacts are fundamentally different from physical ones: they are editable, interactive, reprogrammable, and distributable. \citet{yoo2012organizing} proposed that digital artifacts are characterized by \textit{layered modularity} enabling recombination and generativity. \citet{faulkner2019technology} examined how software artifacts acquire durability through organizational embedding rather than material necessity.
+
+We push this reasoning to its conclusion: if software's durability is \textit{socially constructed} rather than materially necessary, then under conditions where synthesis is cheap and instantaneous, durability becomes \textit{optional}. Software can be ephemeral, brought into existence for a purpose from a validated PRD, used, and dissolved.
+
+\subsection{End-User Computing and Natural Language Programming}
+
+The vision of non-programmers creating computational artifacts has a long history. \citet{nardi1993small} studied end-user tailoring. Spreadsheets, the most successful end-user programming environment, allow users to express computational intent without writing traditional code \citep{scaffidi2005estimating}.
+
+Natural language programming, the idea that users should instruct computers in ordinary language, dates to the earliest days of computing \citep{sammet1966use}. Until recently, the gap between natural language ambiguity and computational precision made this impractical for non-trivial tasks. The emergence of large language models has closed this gap for an increasingly wide range of tasks \citep{chen2021evaluating}.
+
+The ephemeral software paradigm represents the culmination of this trajectory: the user expresses intent in natural language, and the system handles the entire translation to executable computation via an intermediate PRD that is itself validated against the original expression. The critical difference from prior end-user computing is that in this paradigm, the user \textit{never sees or interacts with the software or the PRD}. Both artifacts are entirely hidden behind the intent-result interface.
+
+\subsection{AI-Based Code Generation and Program Synthesis}
+
+Program synthesis, automatically generating programs from specifications, has been studied for decades \citep{gulwani2017program}. Classical approaches used formal methods: given a logical specification, derive a satisfying program. These approaches produced provably correct code but required formal specifications that were themselves difficult to write.
+
+Large language models transformed this field. Systems such as Codex \citep{chen2021evaluating}, StarCoder \citep{li2023starcoder}, and subsequent models generate functionally correct code from natural language descriptions with increasing reliability. Recent work on agentic coding, where AI systems plan, implement, test, and debug autonomously, further extends these capabilities \citep{yang2024swe, jimenez2024swebench}.
+
+Current applications remain \concept{developer-assistive}: AI augments human programmers. The ephemeral software paradigm goes further by eliminating the developer role for a class of tasks, replacing human-AI collaboration with full AI autonomy under human intent specification. Crucially, it introduces an explicit PRD stage between intent and code---a stage whose alignment with the original intent is independently evaluated---rather than translating intent directly to software.
+
+\subsection{Autonomous Agent Architectures}
+
+The concept of autonomous software agents has evolved from multi-agent systems research \citep{wooldridge2009introduction} into modern LLM-based agent architectures \citep{wang2024survey}. Contemporary AI agents can decompose complex goals into subtasks, use tools (including code execution, API calls, and database queries), maintain working memory, and recover from errors.
+
+Critically for the ephemeral software paradigm, modern agents can \textit{orchestrate data acquisition across heterogeneous sources}. An agent fulfilling a financial reporting intent does not merely generate computation logic; it generates the entire data pipeline: connectors to internal databases, API clients for external data providers, transformation logic for schema reconciliation, and even interactive prompts for human input when data is ambiguous or requires judgment. Under this paradigm, orchestration is driven by the PRD rather than directly by the raw intent, ensuring that data acquisition logic is traceable to a validated requirements specification.
+
+Recent frameworks demonstrate that agents can perform multi-step software engineering tasks: reading codebases, diagnosing bugs, implementing fixes, and verifying solutions \citep{yang2024swe}. These capabilities form the technical substrate for the ephemeral software paradigm.
+
+\subsection{Ephemeral and Serverless Computing}
+
+The infrastructure paradigm has already shifted toward ephemerality. Serverless computing (e.g., AWS Lambda, Azure Functions) introduced the idea that compute resources are instantiated on demand and released after execution \citep{baldini2017serverless}. Containers provide isolated, reproducible execution environments that can be created and destroyed in seconds.
+
+The ephemeral software paradigm extends this principle from \textit{infrastructure} to \textit{application logic}. In serverless computing, the application code is still persistent; only the runtime is ephemeral. Under ephemeral software, the application code itself becomes transient: generated from a validated PRD for a specific intent, executed, and discarded.
+
+\subsection{The Token Economics of Software Synthesis}
+
+The economic feasibility of ephemeral software rests on a quantifiable trend: the cost of AI-based software synthesis is declining rapidly and can be expressed in concrete units. Modern AI coding systems (e.g., Claude Code, Cursor, Devin) charge per \textit{token}---the atomic unit of language model input and output. The cost of synthesizing a software artifact is:
+
+\begin{equation}
+c_{\text{synth}} = \frac{(T_{\text{in}} \cdot P_{\text{in}} + T_{\text{out}} \cdot P_{\text{out}}) \cdot N_{\text{attempts}}}{r_{\text{success}}}
+\label{eq:token-cost}
+\end{equation}
+
+\noindent
+where $T_{\text{in}}$ and $T_{\text{out}}$ are the input and output token counts, $P_{\text{in}}$ and $P_{\text{out}}$ are the per-token prices, $N_{\text{attempts}}$ is the number of synthesis iterations (including inner-cycle resynthesis), and $r_{\text{success}}$ is the fraction of attempts that pass evaluation. Table~\ref{tab:token-pricing} shows the observed price trajectory for frontier-capability models.
+
+\begin{table}[H]
+\centering
+\caption{Token Pricing Trajectory for Frontier AI Models (\$/1M tokens)}
+\label{tab:token-pricing}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2cm} >{\raggedright\arraybackslash}p{2cm}}
+\toprule
+\textbf{Date} & \textbf{Model} & \textbf{Input} & \textbf{Output} \\
+\midrule
+Mar 2023 & GPT-4 & \$30.00 & \$60.00 \\
+Nov 2023 & GPT-4 Turbo & \$10.00 & \$30.00 \\
+May 2024 & GPT-4o & \$5.00 & \$15.00 \\
+Jan 2025 & Claude 3.5 Sonnet & \$3.00 & \$15.00 \\
+Mar 2025 & GPT-4.1 & \$2.00 & \$8.00 \\
+Mid 2025 & Claude Sonnet 4 & \$3.00 & \$15.00 \\
+Early 2026 & Gemini 2.5 Pro & \$1.25 & \$10.00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+An exponential fit to these data yields a half-life of approximately 0.8~years ($R^2 = 0.89$): frontier-model token prices halve roughly every 10~months (Figure~\ref{fig:token-trajectory}). This rate is faster than Moore's Law for transistors ($\sim$2-year half-life) and is driven by the compound effect of hardware improvements, architectural innovations, and competitive pricing pressure among providers.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_token_trajectory.pdf}
+\caption{Token pricing trajectory for frontier AI models (log-scale). An exponential fit yields a half-life of 0.8~years ($R^2 = 0.89$). Dashed lines show the fitted trajectory projected to 2030. At this rate, the cost of synthesizing a 10,000-LOC enterprise application falls from approximately \$56 in 2025 to under \$1 by 2028.}
+\label{fig:token-trajectory}
+\end{figure}
+
+Table~\ref{tab:token-profiles} estimates the token requirements and resulting synthesis cost for four representative domains at 2025 prices. Token counts are derived from typical code sizes (1~LOC $\approx$ 15--20 output tokens including code structure and comments) plus the input context required for the PRD, domain knowledge, and data schemas.
+
+\begin{table}[H]
+\centering
+\caption{Domain Synthesis Profiles and Token-Based Costs (2025 Prices)}
+\label{tab:token-profiles}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Domain} & \textbf{Code size (LOC)} & \textbf{Output tokens} & \textbf{Input tokens} & \textbf{Attempts} & \textbf{Success rate} & \textbf{Cost per synthesis} \\
+\midrule
+Enterprise Financial & 5K--15K & 200K & 400K & 4 & 0.30 & $\sim$\$56 \\
+Scientific Computing & 500--2K & 25K & 75K & 2 & 0.60 & $\sim$\$2 \\
+Business Analytics & 300--1K & 12K & 50K & 2 & 0.70 & $\sim$\$1 \\
+Personal Productivity & 100--500 & 5K & 20K & 1 & 0.90 & $\sim$\$0.16 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+The critical observation is a \term{cost asymmetry}: synthesis cost is denominated in AI tokens, which are declining at $\sim$60\% per year. Adaptation cost---analyzing, understanding, and modifying existing software---is denominated in developer hours, which are growing at $\sim$3--4\% per year (U.S.\ Bureau of Labor Statistics). This divergence means that for any software task, there exists a crossover point after which generating fresh software in tokens is cheaper than paying developers to adapt existing software. The crossover year depends on task complexity, domain drift rate, and adaptation difficulty. We formalize this in the disposition calculus (Section~5) and quantify it for four domains (Section~6).
+
+\subsection{Theoretical Gap}
+
+Table~\ref{tab:gap} maps each foundation to its contribution and limitation, revealing the integration gap.
+
+\begin{table}[H]
+\centering
+\caption{Theoretical Foundations and Integration Gap}
+\label{tab:gap}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Foundation} & \textbf{Contribution to ES} & \textbf{Gap} \\
+\midrule
+Software ontology & Software durability is socially constructed & Does not theorize ephemeral software or PRD-mediated synthesis \\
+End-user computing & Users can express computational intent & Users still see and manage artifacts; no PRD validation cycle \\
+Program synthesis & Code from specifications & Developer-assistive; no intent-PRD-software alignment architecture \\
+Agent architectures & Autonomous multi-step execution and data orchestration & No theory of PRD-grounded synthesis or disposition \\
+Serverless computing & Ephemeral infrastructure & Application code remains persistent; no intent evaluation cycles \\
+Token economics & Synthesis cost quantifiable and declining & No theory linking cost trajectory to disposition decisions or paradigm transition \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+No existing framework addresses the complete cycle: \textit{intent $\rightarrow$ intent extraction (outer eval) $\rightarrow$ PRD (PRD eval) $\rightarrow$ data orchestration $\rightarrow$ synthesis (inner eval) $\rightarrow$ execution $\rightarrow$ result $\rightarrow$ disposition}. Our design theory fills this gap.
+
+% =============================================================================
+% 3. RESEARCH METHODOLOGY
+% =============================================================================
+\section{Research Methodology}
+
+We adopt a \term{design science research} (DSR) approach \citep{hevner2004design, gregor2013positioning}. DSR is appropriate when the objective is to create and evaluate an innovative artifact that addresses a recognized class of problems \citep{peffers2007design}.
+
+\subsection{Research Process and Artifact}
+
+The design artifact is a \term{design theory} comprising a conceptual architecture, design principles, a formal disposition calculus, and a token-based economic model. It is not an instantiated system; following \citet{gregor2013positioning}, the contribution is at the level of \textit{nascent design theory}---a set of constructs, principles, and formal models that prescribe how to build and govern intent-driven software synthesis systems, grounded in an analytically validated economic argument.
+
+Following \citet{peffers2007design}:
+
+\begin{enumerate}[leftmargin=0.75in]
+    \item \textbf{Problem identification:} The cost and rigidity of treating software as a durable artifact when AI-driven synthesis costs are declining at approximately 60\% per year (Section~2.6), and the absence of a principled alignment mechanism between intent, requirements, and code (Section~1).
+    \item \textbf{Objectives:} A design theory for intent-driven software synthesis and disposition governed by three nested evaluation cycles (Section~4).
+    \item \textbf{Design and development:} Conceptual architecture, design principles, synthesis pipeline with explicit PRD stage, and disposition calculus (Sections~4--5).
+    \item \textbf{Demonstration:} Cross-domain application scenarios showing the design theory applies across four domains with distinct organizational contexts, cost structures, and governance requirements (Section~6).
+    \item \textbf{Evaluation:} Analytical evaluation through Monte Carlo simulation of the disposition calculus, token-based economic analysis comparing Generate vs.\ Make vs.\ Buy, and derivation of testable propositions (Sections~5.3, 7.1, 8).
+    \item \textbf{Communication:} This paper.
+\end{enumerate}
+
+\subsection{Positioning}
+
+Following \citet{gregor2013positioning}, our work is positioned as \textit{Invention}: we introduce a new concept (ephemeral software governed by nested evaluation cycles) and a new solution (intent-driven synthesis with explicit PRD validation and disposition) for an emerging problem class. While individual components exist (AI code generation, serverless infrastructure, agent architectures), their integration into a coherent paradigm---one in which a validated PRD mediates between intent and software and three independent evaluation cycles enforce alignment---is novel.
+
+\subsection{Kernel Theories}
+
+Three kernel theories provide justificatory knowledge:
+
+\begin{itemize}[leftmargin=0.75in]
+    \item \textbf{Speech act theory} \citep{searle1969speech, winograd1986understanding}: Human utterances carry illocutionary force; they express intentions to act on the world. An intent in the ephemeral software paradigm is a speech act directed at a computational agent. The outer evaluation cycle is justified by speech act theory: the system must verify that its interpretation of the illocutionary content matches what the speaker expressed before producing any artifact.
+    \item \textbf{Theory of affordances} \citep{gibson1979ecological, markus2008foundation}: Technology provides affordances relative to an actor's capabilities. Ephemeral software radically expands computational affordances for non-technical users by eliminating the requirement to understand or manage software artifacts or PRDs. The intent-result interface is the affordance; the PRD and the software behind it are invisible.
+    \item \textbf{Computational complexity theory}: The feasibility of synthesis depends on the tractability of translating intent into correct programs. While general program synthesis is undecidable, practical synthesis within bounded domains is tractable \citep{gulwani2017program}, and LLM-based approaches extend the tractable frontier empirically \citep{chen2021evaluating}. The PRD stage provides an intermediate symbolic representation that reduces synthesis complexity by bounding the solution space.
+\end{itemize}
+
+\subsection{Evaluation Strategy}
+
+Following the Framework for Evaluation in Design Science (FEDS) \citep{venable2016feds}, we employ \concept{analytical evaluation} appropriate for a nascent design theory where the artifact has not yet been instantiated. Our evaluation comprises four components: (1)~Monte Carlo simulation validating the disposition calculus under realistic parameter uncertainty, including requirements drift and exponential adaptation cost (Section~5.3); (2)~token-based economic analysis grounding the generate-vs-adapt and Make-vs-Buy-vs-Generate comparisons in empirical pricing data (Sections~5.3, 7.1); (3)~cross-domain demonstration showing the design theory applies across four domains with distinct organizational contexts (Section~6); and (4)~derivation of testable propositions enabling future empirical evaluation (Section~8). The demonstration (Section~6) establishes generality; the analytical evaluation (Sections~5.3, 7.1) establishes economic validity.
+
+% =============================================================================
+% 4. DESIGN THEORY: EPHEMERAL SOFTWARE
+% =============================================================================
+\section{Design Theory: Ephemeral Software}
+
+This section presents the core design theory. The central architectural idea is that three nested evaluation cycles---not a pipeline of layers---govern the system. Each cycle enforces alignment at a different level of abstraction: the outer cycle keeps extracted intent faithful to the user's expression; the intermediate cycle keeps the Product Requirements Document faithful to the original expression; and the inner cycle keeps synthesized software faithful to the PRD. The cycles share common data and knowledge infrastructure but are evaluated independently. Sections~\ref{sec:outer}--\ref{sec:inner} develop each cycle in turn.
+
+\subsection{The Ephemeral Software Paradigm}
+
+The Ephemeral Software paradigm defines a class of systems where a user-specified intent is the first-class input, a validated Product Requirements Document (PRD) is the intermediate synthesis artifact, and auto-generated code is a temporary execution vehicle.
+
+\begin{quote}
+\textit{Ephemeral software is a generated artifact created from a validated PRD to fulfill a single intent, executed once or in a short lifecycle, and then either discarded or archived based on a transparent disposition calculus. Alignment between intent, PRD, and software is enforced by three nested evaluation cycles rather than by human review.}
+\end{quote}
+
+\noindent
+Key boundary conditions:
+\begin{itemize}[leftmargin=0.75in]
+    \item Intent specification is expressed in domain-oriented terms (outcomes, constraints, success criteria), not software implementation details.
+    \item A Product Requirements Document (PRD) is synthesized from the extracted intent and independently validated against the original intent expression before any software is generated.
+    \item Software is synthesized from the validated PRD, not directly from natural language intent, ensuring that all implementation decisions are traceable to a requirements artifact.
+    \item Alignment between intent, PRD, and software is enforced by three independent evaluation cycles, not assumed from sequential generation.
+    \item Generated software artifacts are not permanently maintained by default; retention requires positive disposition justification. PRDs, being lighter-weight and more domain-stable, have a separate and typically longer default retention.
+\end{itemize}
+
+\noindent
+This paradigm is distinct from conventional durable software, which treats artifacts as long-lived assets and focuses developer effort on maintenance. Under the ephemeral software paradigm, the primary asset is the intent-to-result pathway, the validated PRD as a reusable specification pattern, and the provenance trail---not the intermediate code.
+
+Figure~\ref{fig:paradigm} contrasts the prior durable cycle with the ephemeral software lifecycle.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners, minimum width=3.2cm, minimum height=0.9cm, align=center, font=\small},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick},
+    label/.style={font=\footnotesize\itshape, text=gray},
+    phase/.style={font=\footnotesize}
+]
+
+% Durable Paradigm
+\node[font=\small\bfseries] at (-3, 4.8) {Durable Software Paradigm};
+
+\node[box, fill=blue!10] (d1) at (-5, 3.6) {Specify};
+\node[box, fill=blue!10] (d2) at (-5, 2.2) {Design};
+\node[box, fill=blue!10] (d3) at (-5, 0.8) {Implement};
+\node[box, fill=blue!10] (d4) at (-5, -0.6) {Test};
+\node[box, fill=blue!10] (d5) at (-5, -2.0) {Deploy};
+\node[box, fill=blue!15] (d6) at (-5, -3.4) {Maintain};
+
+\draw[arrow] (d1) -- (d2);
+\draw[arrow] (d2) -- (d3);
+\draw[arrow] (d3) -- (d4);
+\draw[arrow] (d4) -- (d5);
+\draw[arrow] (d5) -- (d6);
+\draw[arrow, dashed] (d6.west) -- ++(-0.8,0) |- (d2.west);
+
+\node[phase, right=0.1cm of d1] {months};
+\node[phase, right=0.1cm of d3] {months};
+\node[phase, right=0.1cm of d6] {years};
+
+% Ephemeral Software Paradigm
+\node[font=\small\bfseries] at (4, 4.8) {Ephemeral Software Paradigm};
+
+\node[box, fill=orange!10] (s1) at (3, 3.6) {Express Intent};
+\node[box, fill=violet!10] (s2) at (3, 2.5) {Extract Intent [\textit{outer eval}]};
+\node[box, fill=teal!10]   (s3) at (3, 1.4) {Synthesize PRD [\textit{PRD eval}]};
+\node[box, fill=orange!10] (s4) at (3, 0.3) {Synthesize SW};
+\node[box, fill=orange!10] (s5) at (3, -0.8) {Execute [\textit{inner eval}]};
+\node[box, fill=orange!10] (s6) at (3, -1.9) {Deliver Result};
+\node[box, fill=orange!10] (s7a) at (1.5, -3.2) {Discard};
+\node[box, fill=orange!15] (s7b) at (4.5, -3.2) {Archive};
+
+\draw[arrow] (s1) -- (s2);
+\draw[arrow] (s2) -- (s3);
+\draw[arrow] (s3) -- (s4);
+\draw[arrow] (s4) -- (s5);
+\draw[arrow] (s5) -- (s6);
+\draw[arrow] (s6) -- (s7a);
+\draw[arrow] (s6) -- (s7b);
+
+\node[phase, right=0.1cm of s1] {seconds};
+\node[phase, right=0.1cm of s4] {seconds--min.};
+\node[phase, right=0.1cm of s5] {seconds--hours};
+
+% Brace for disposition
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}] (s7a.south west) -- (s7b.south east)
+  node[midway, below=8pt, font=\footnotesize] {Disposition Decision};
+
+\end{tikzpicture}
+\caption{Durable Software Paradigm vs.\ Ephemeral Software Paradigm. The ephemeral software paradigm introduces an explicit intent extraction step (outer evaluation cycle) and a PRD synthesis and validation step (intermediate cycle) before software generation, ensuring alignment is enforced at each level of abstraction.}
+\label{fig:paradigm}
+\end{figure}
+
+\subsection{Problem Formalization}
+
+Let $I$ denote a human intent expressed in natural language, $\hat{I}$ the structured intent representation extracted by the system, $\mathrm{PRD}$ the Product Requirements Document synthesized from $\hat{I}$, $\hat{I}_{\mathrm{PRD}}$ the intents re-extracted from the PRD, $K$ a knowledge context comprising domain knowledge, regulations, data catalogs, and available data sources, and $E$ an execution environment. The \concept{ephemeral software synthesis problem} is:
+
+\begin{equation}
+\text{ES}: I \times K \times E \rightarrow \langle R, \delta(S) \rangle
+\label{eq:sti}
+\end{equation}
+
+\noindent
+realized through the following mediated pipeline:
+
+\begin{equation}
+I
+\;\xrightarrow{\text{extract}}\;
+\hat{I}
+\;\xrightarrow[\text{(outer eval)}]{\text{eval}(\hat{I},\,I)\,\geq\,\tau_{\text{out}}}
+\;\mathrm{PRD}
+\;\xrightarrow[\text{(PRD eval)}]{\text{eval}(\hat{I}_{\mathrm{PRD}},\,I)\,\geq\,\tau_{\text{prd}}}
+\;S
+\;\xrightarrow[\text{(inner eval)}]{\text{eval}(S,\,\mathrm{PRD})\,\geq\,\tau_{\text{in}}}
+\;R
+\label{eq:pipeline}
+\end{equation}
+
+\noindent
+where $\tau_{\text{out}}$, $\tau_{\text{prd}}$, and $\tau_{\text{in}}$ are alignment thresholds for the outer, intermediate, and inner evaluation cycles respectively. Each evaluation gate is a prerequisite for proceeding to the next stage.
+
+\vspace{6pt}
+
+\noindent
+The intermediate artifacts are:
+
+\begin{itemize}[leftmargin=0.75in]
+    \item $R$: the \term{result}, the output that fulfills the human intent (a report, a visualization, an optimized plan, a prediction, a transformed dataset).
+    \item $\mathrm{PRD}$: the \term{Product Requirements Document}, a structured intermediate artifact specifying what the software must do, derived from $\hat{I}$ and validated against $I$. The PRD comprises functional requirements, data source specifications, quality criteria, and acceptance conditions.
+    \item $S$: the \term{synthesized software}, the code, data connectors, schemas, and configurations generated from $\mathrm{PRD}$ to produce $R$.
+    \item $\delta(S) \in \{\text{discard}, \text{archive}\}$: the \term{disposition decision} applied to $S$ after $R$ is produced.
+\end{itemize}
+
+\noindent
+The synthesized software $S$ comprises:
+
+\begin{equation}
+S = \langle C, D, Q, L, T, W, P \rangle
+\label{eq:software}
+\end{equation}
+
+\noindent
+with components:
+\begin{itemize}[leftmargin=0.75in]
+    \item $C$: Source code (in one or more languages), synthesized from $\mathrm{PRD}$
+    \item $D$: Data access layer (connectors to databases, data lakes, APIs, human feedback interfaces), specified in $\mathrm{PRD}$
+    \item $Q$: Queries and data transformation logic, derived from $\mathrm{PRD}$ requirements
+    \item $L$: External library and service dependencies
+    \item $T$: Test suite validating correctness against $\mathrm{PRD}$ acceptance conditions
+    \item $W$: Workflow orchestration (if multi-step)
+    \item $P$: Provenance record tracing synthesis decisions from $I$ through $\hat{I}$ through $\mathrm{PRD}$ to result
+\end{itemize}
+
+\noindent
+The ES function must satisfy four properties:
+
+\begin{enumerate}[leftmargin=0.75in]
+    \item \textbf{Intent fidelity:} $R$ accurately fulfills $I$, verified through the chain of evaluations in Eq.~(\ref{eq:pipeline}).
+    \item \textbf{Correctness:} $S$ produces $R$ without errors, verified by the inner evaluation cycle against $\mathrm{PRD}$.
+    \item \textbf{Efficiency:} Synthesis and execution complete within a time frame acceptable for the intent's urgency.
+    \item \textbf{Safety:} $S$ does not produce harmful side effects (data corruption, security vulnerabilities, resource exhaustion).
+\end{enumerate}
+
+\subsection{The Three-Cycle Architecture}
+\label{sec:cycles}
+
+The architectural core of the ephemeral software paradigm is three nested evaluation cycles, each governing a distinct level of abstraction. All three cycles draw on a shared context of data and knowledge infrastructure, but they evaluate different artifacts against different reference points and trigger different corrective actions on failure. Figure~\ref{fig:architecture} shows the complete architecture.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.88\linewidth}{!}{%
+\begin{tikzpicture}[
+  proc/.style={draw, rounded corners=3pt, fill=white, minimum width=3.0cm,
+               minimum height=0.9cm, align=center, font=\footnotesize,
+               line width=0.6pt, inner sep=3pt},
+  evaln/.style={draw, rounded corners=3pt, minimum width=3.4cm,
+               minimum height=0.9cm, align=center, font=\footnotesize,
+               line width=0.6pt, inner sep=3pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick},
+  darr/.style={-{Stealth[length=2.0mm]}, dashed, line width=0.8pt},
+  lbl/.style={font=\scriptsize\itshape},
+  ctxlbl/.style={font=\scriptsize, align=center},
+  cyclelbl/.style={font=\footnotesize\bfseries, fill=white, inner sep=2pt}
+]
+
+% ─────────────────────────────────────────────────────────────────
+% SHARED CONTEXT SIDEBAR (right column)
+% ─────────────────────────────────────────────────────────────────
+\fill[gray!6, rounded corners=5pt] (6.0,-6.4) rectangle (9.4,11.0);
+\draw[gray!35, rounded corners=5pt, line width=0.6pt] (6.0,-6.4) rectangle (9.4,11.0);
+\node[ctxlbl, text width=3.0cm, font=\footnotesize\bfseries] at (7.7, 10.5)
+  {Shared Data \&\\Knowledge Context};
+\draw[gray!35] (6.15, 10.05) -- (9.25, 10.05);
+
+\node[ctxlbl, text width=2.9cm] at (7.7, 8.7)
+  {\textbf{Data ecosystem}\\[3pt]
+   Internal DBs\\Data lakes\\External APIs\\Human feedback};
+
+\draw[gray!25, dashed] (6.15, 7.3) -- (9.25, 7.3);
+
+\node[ctxlbl, text width=2.9cm] at (7.7, 5.8)
+  {\textbf{Knowledge context}\\[3pt]
+   Domain KBs\\Regulations\\Data catalogs\\API registries\\Ontologies\\Synthesis memory};
+
+% dashed ties from context to each cycle band
+\draw[darr, gray!40] (6.0, 8.7) -- (5.5, 8.7);
+\draw[darr, gray!40] (6.0, 4.4) -- (5.5, 4.4);
+\draw[darr, gray!40] (6.0, -0.5) -- (5.5, -0.5);
+
+% ─────────────────────────────────────────────────────────────────
+% OUTER (INTENT) CYCLE  — top band
+% ─────────────────────────────────────────────────────────────────
+\fill[violet!6, rounded corners=6pt] (-7.2, 7.2) rectangle (5.5, 10.8);
+\draw[violet!40, line width=0.8pt, rounded corners=6pt]
+  (-7.2, 7.2) rectangle (5.5, 10.8);
+\node[cyclelbl, text=violet!70] at (-0.85, 10.8)
+  {Outer (Intent) Cycle};
+
+\node[proc, fill=violet!8]  (ie)  at (-4.8, 9.0) {Intent\\Expression $I$};
+\node[proc, fill=violet!8]  (ix)  at (-1.4, 9.0) {Intent\\Extraction $\hat{I}$};
+\node[evaln, fill=violet!14, draw=violet!45] (eo) at (2.6, 9.0)
+  {$\mathrm{eval}(\hat{I},\,I)\geq\tau_{\mathrm{out}}$\,?};
+
+\draw[arr] (ie) -- (ix);
+\draw[arr] (ix) -- (eo);
+
+% fail arc
+\draw[darr, violet!50]
+  (eo.south) -- ++(0,-0.6)
+  -| node[below, lbl, pos=0.25, text=violet!65]{clarify / re-express}
+  (ie.south);
+
+% pass arrow — down-right to PRD cycle
+\node[lbl, text=violet!55, anchor=west] at (4.65, 7.85) {pass};
+\draw[arr, violet!55, line width=0.9pt]
+  (eo.east) -- ++(0.4,0) |- (5.1, 7.55);
+
+% ─────────────────────────────────────────────────────────────────
+% INTERMEDIATE (PRD) CYCLE  — middle band
+% ─────────────────────────────────────────────────────────────────
+\fill[teal!6, rounded corners=6pt] (-7.2, 2.8) rectangle (5.5, 6.8);
+\draw[teal!40, line width=0.8pt, rounded corners=6pt]
+  (-7.2, 2.8) rectangle (5.5, 6.8);
+\node[cyclelbl, text=teal!65] at (-0.85, 6.8)
+  {Intermediate (PRD) Cycle};
+
+% incoming from outer cycle
+\draw[arr, violet!55, line width=0.9pt]
+  (5.1, 7.55) -- (5.1, 6.4) -- (-4.8, 6.4) -- (-4.8, 5.6);
+
+\node[proc, fill=teal!8]   (ps)  at (-4.8, 4.8) {PRD\\Synthesis};
+\node[proc, fill=teal!8]   (pr)  at (-1.4, 4.8) {Re-extract\\$\hat{I}_{\mathrm{PRD}}$};
+\node[evaln, fill=teal!14, draw=teal!45] (ep) at (2.6, 4.8)
+  {$\mathrm{eval}(\hat{I}_{\mathrm{PRD}},\,I)\geq\tau_{\mathrm{prd}}$\,?};
+
+\draw[arr] (ps) -- (pr);
+\draw[arr] (pr) -- (ep);
+
+% fail arc
+\draw[darr, teal!50]
+  (ep.south) -- ++(0,-0.6)
+  -| node[below, lbl, pos=0.25, text=teal!65]{re-formalize PRD}
+  (ps.south);
+
+% pass arrow — down-right to inner cycle
+\node[lbl, text=teal!55, anchor=west] at (4.65, 3.5) {pass};
+\draw[arr, teal!55, line width=0.9pt]
+  (ep.east) -- ++(0.4,0) |- (5.1, 3.15);
+
+% ─────────────────────────────────────────────────────────────────
+% INNER (SOFTWARE) CYCLE  — bottom band
+% ─────────────────────────────────────────────────────────────────
+\fill[orange!6, rounded corners=6pt] (-7.2,-6.2) rectangle (5.5, 2.4);
+\draw[orange!40, line width=0.8pt, rounded corners=6pt]
+  (-7.2,-6.2) rectangle (5.5, 2.4);
+\node[cyclelbl, text=orange!65] at (-0.85, 2.4)
+  {Inner (Software) Cycle};
+
+% incoming validated PRD from PRD cycle
+\draw[arr, teal!55, line width=0.9pt]
+  (5.1, 3.15) -- (5.1, 1.9) -- (-4.8, 1.9) -- (-4.8, 1.2);
+
+% Synthesis and execution row
+\node[proc, fill=orange!8]  (ss)  at (-4.8, 0.4) {SW Synthesis\\(from $\mathrm{PRD}$)};
+\node[proc, fill=orange!8]  (ex)  at (-1.4, 0.4) {Sandboxed\\Execution};
+\node[evaln, fill=orange!14, draw=orange!45] (ei) at (2.6, 0.4)
+  {$\mathrm{eval}(S,\,\mathrm{PRD})\geq\tau_{\mathrm{in}}$\,?};
+
+\draw[arr] (ss) -- (ex);
+\draw[arr] (ex) -- (ei);
+
+% fail arc
+\draw[darr, orange!55]
+  (ei.south) -- ++(0,-0.6)
+  -| node[below, lbl, pos=0.22, text=orange!65]{targeted resynth (by PRD clause)}
+  (ss.south);
+
+% pass: down to result / disposition row
+\node[lbl, text=orange!55, anchor=west] at (4.0, -0.85) {pass};
+\draw[arr, orange!55, line width=0.9pt]
+  (ei.south) ++(0,-0.6) -- ++(0,-1.2);
+
+% Result / disposition row — more vertical space
+\node[proc, fill=orange!8]  (rd)  at (-4.8, -3.2) {Result\\Delivery $R$};
+\node[proc, fill=orange!8]  (dc)  at (-1.4, -3.2)
+  {Disposition\\$\delta(S),\;\delta(\mathrm{PRD})$};
+\node[proc, fill=gray!6]    (pv)  at (2.6,  -3.2)
+  {Provenance\\$I\!\to\!\hat{I}\!\to\!\mathrm{PRD}\!\to\!S\!\to\!R$};
+
+% connect eval pass to result delivery
+\draw[arr, orange!55, line width=0.9pt]
+  (2.6, -1.4) -| (rd.north);
+
+\draw[arr] (rd) -- (dc);
+\draw[arr] (dc) -- (pv);
+
+% reuse arc from disposition back up to outer cycle (long arc on left)
+\draw[darr, gray!45]
+  (dc.south) -- ++(0,-1.0) -| (-6.5,-5.5)
+  -- (-6.5, 9.6)
+  -- node[above, lbl, pos=0.5, text=gray!55]{PRD / provenance reuse} (-4.8, 9.6);
+
+% ─────────────────────────────────────────────────────────────────
+% Footnote
+% ─────────────────────────────────────────────────────────────────
+\node[font=\scriptsize\itshape, text=gray!55, align=left] at (-0.85,-5.75)
+  {All evaluations reference the original intent expression $I$ (outer, PRD cycles)
+   or the validated $\mathrm{PRD}$ (inner cycle).};
+
+\end{tikzpicture}%
+}
+\caption{Three-Cycle Architecture of the Ephemeral Software Paradigm. Each cycle enforces alignment at a distinct level of abstraction. The outer (intent) cycle evaluates extracted intent $\hat{I}$ against the original expression $I$; failure triggers clarification. The intermediate (PRD) cycle re-extracts intents from the PRD and evaluates them against $I$ (not $\hat{I}$); failure triggers PRD revision. The inner (software) cycle evaluates synthesized software $S$ against the PRD; failure triggers targeted resynthesis keyed to the violated PRD clause. All cycles draw on shared data and knowledge infrastructure (right panel).}
+\label{fig:architecture}
+\end{figure}
+
+\subsubsection{Shared Context: Data and Knowledge Infrastructure}
+
+All three cycles draw on the same underlying data and knowledge resources. These resources are not a stage in a pipeline; they are consulted by whichever cycle needs them and contribute to all phases of processing.
+
+The \term{data ecosystem} comprises the heterogeneous data landscape the synthesized software must navigate: internal relational databases, ERP and CRM systems, and data warehouses; unstructured data lakes containing documents, logs, and sensor data; external APIs providing market data, exchange rates, regulatory feeds, and industry benchmarks; and human feedback interfaces through which experts provide clarification, judgment, or approval at points where automated processing is insufficient (e.g., confirming a materiality threshold, validating an outlier, approving a data mapping). Real-world intents almost always require data from multiple such sources simultaneously, which is why data orchestration is a first-class responsibility of the inner cycle rather than a precondition assumed to be satisfied.
+
+The \term{knowledge context} provides the domain expertise required to interpret intent faithfully and to formalize it into a valid PRD. It includes machine-readable domain knowledge bases (regulatory standards such as IFRS and GDPR, scientific methods, industry best practices), data catalogs describing the schemas, freshness, and quality characteristics of available sources, API registries describing external services and their access terms, organizational ontologies encoding entity definitions and business rules, and synthesis memory---a store of previously successful PRD patterns and synthesis approaches indexed by intent similarity. The quality of knowledge context is the binding constraint on PRD synthesis quality: domains with mature, machine-readable knowledge bases yield PRDs of higher fidelity than domains relying on informal knowledge.
+
+\subsubsection{The Outer (Intent) Cycle}
+\label{sec:outer}
+
+The outer cycle is the semantic gate of the entire system. Nothing downstream is produced until this cycle passes.
+
+\textbf{Trigger.} The user expresses an intent $I$ in natural language, specifying a desired outcome, domain constraints, quality expectations, and any explicit success criteria. The expression is domain-oriented: the user states what they want to accomplish, not how to implement it.
+
+\textbf{Process.} An intent extraction agent parses $I$ against the knowledge context, producing a structured intent representation $\hat{I}$ that makes explicit the desired outcome, the relevant domain, required data sources, constraints, and decomposition into sub-intents if the intent is complex. Data source identification---determining which internal databases, external APIs, or human inputs are needed---occurs at this stage so that subsequent PRD synthesis can specify data acquisition requirements precisely.
+
+\textbf{Evaluation.} The extracted intent $\hat{I}$ is evaluated against the original expression $I$:
+\[
+\alpha_{\text{out}} = \text{eval}(\hat{I},\, I) \geq \tau_{\text{out}}
+\]
+The evaluation is semantic: does the structured representation faithfully capture what the user expressed, in terms of desired outcome, scope, constraints, and implied success conditions?
+
+\textbf{On failure.} If $\alpha_{\text{out}} < \tau_{\text{out}}$, the system identifies the dimension of misalignment and asks the user a clarifying question. Critically, this question must operate at the intent level---about the desired result---not at a technical or implementation level (Design Principle~7). The cycle repeats until the evaluation threshold is met.
+
+\textbf{Output.} A validated structured intent $\hat{I}$, together with an identified set of required data sources, feeds into the PRD cycle. The outer cycle score $\alpha_{\text{out}}$ is recorded in the provenance trail.
+
+\subsubsection{The Intermediate (PRD) Cycle}
+\label{sec:prd}
+
+The PRD cycle formalizes the validated intent into a structured requirements artifact and guards against the well-known hazard of requirements drift---the distortion that can be introduced when natural language intent is transcribed into a specification document.
+
+\textbf{Trigger.} The validated $\hat{I}$ from the outer cycle, together with the identified data sources, enters the PRD cycle.
+
+\textbf{Process.} A PRD synthesis agent produces a structured Product Requirements Document $\mathrm{PRD}$ that specifies: functional requirements (what computations, transformations, and analyses are required); data source specifications (which sources to connect to, with schema and access details); processing constraints (performance bounds, regulatory rules, precision requirements); output format requirements (report structure, visualization types, delivery format); acceptance conditions (the testable criteria against which synthesized software will be evaluated in the inner cycle); and human feedback touch-points (the decisions that require expert judgment during execution and the framing of those decisions in domain terms). Where a suitable PRD exists in the synthesis memory, it is retrieved and adapted rather than generated from scratch, accelerating the cycle.
+
+\textbf{Evaluation.} A separate extraction pass re-reads the synthesized PRD and extracts the intents it encodes: $\hat{I}_{\mathrm{PRD}}$. These re-extracted intents are then evaluated against the \textit{original intent expression} $I$, not against the intermediate $\hat{I}$:
+\[
+\alpha_{\text{prd}} = \text{eval}(\hat{I}_{\mathrm{PRD}},\, I) \geq \tau_{\text{prd}}
+\]
+This independence is deliberate. Evaluating against $\hat{I}$ would only detect inconsistency between the two extraction passes; evaluating against $I$ detects formalization drift accumulated across both---scope creep, over-constraint, or loss of nuance introduced by the specification process itself.
+
+\textbf{On failure.} If $\alpha_{\text{prd}} < \tau_{\text{prd}}$, the system diagnoses which PRD clauses diverge from the original expression and revises the PRD. The cycle repeats until the evaluation threshold is met.
+
+\textbf{Output.} A validated $\mathrm{PRD}$ with confirmed intent alignment feeds into the inner cycle. The PRD is also archived independently of software disposition, as a reusable specification asset (Section~5). The PRD cycle score $\alpha_{\text{prd}}$ is recorded in the provenance trail.
+
+The PRD serves three functions in the ephemeral software paradigm: it provides a bounded specification that constrains the solution space for software synthesis; it supplies the reference artifact against which the inner cycle evaluates software; and it constitutes a human-interpretable audit record linking intent to implementation decisions, durable even after the synthesized software is discarded.
+
+\subsubsection{The Inner (Software) Cycle}
+\label{sec:inner}
+
+The inner cycle is the operational workhorse of the system. It runs every time an intent is fulfilled, and its frequency dwarfs that of the outer cycles in steady-state use.
+
+\textbf{Trigger.} The validated $\mathrm{PRD}$ from the PRD cycle enters the inner cycle.
+
+\textbf{Process.} A multi-agent synthesis ensemble generates all software components specified by the PRD. An architecture agent determines overall structure from the PRD's functional requirements; a data acquisition agent generates connectors, queries, and API clients for every data source specified in the PRD; a logic agent implements computations and domain-specific processing; a presentation agent produces output formatting and visualizations; a test agent derives validation tests directly from the PRD's acceptance conditions; and an integration agent generates the human feedback interfaces specified in the PRD. Each agent works from the PRD specification, not from the natural language intent, ensuring that all implementation decisions are traceable to a validated requirements artifact.
+
+The synthesized software then executes in a sandboxed environment with enforced resource limits and access controls restricted to the data sources specified in the PRD (Design Principle~6). Where the PRD specifies human judgment touch-points, execution pauses, presents domain-framed questions to the designated expert, and resumes on receiving input. Human inputs are logged in the provenance record.
+
+\textbf{Evaluation.} The software's observable behavior and outputs are evaluated against the PRD's acceptance conditions:
+\[
+\alpha_{\text{in}} = \text{eval}(S,\, \mathrm{PRD}) \geq \tau_{\text{in}}
+\]
+The evaluation is clause-by-clause: each acceptance condition in the PRD is tested independently. A consolidated score $\alpha_{\text{in}}$ is computed, and failing clauses are identified specifically.
+
+\textbf{On failure.} If $\alpha_{\text{in}} < \tau_{\text{in}}$, a diagnostic report identifies which PRD acceptance conditions were violated. Resynthesis is targeted to the agents responsible for those components; the remainder of the synthesized software is retained. This clause-specific feedback makes failure recovery substantially more efficient than full regeneration.
+
+\textbf{Output.} Once $\alpha_{\text{in}} \geq \tau_{\text{in}}$, the result $R$ is formatted per the PRD's output specifications, accompanied by an explanation stating the data sources used, any human judgments incorporated, and the evaluation scores from all three cycles. The user receives $R$ and the explanation; the software artifact and the PRD remain invisible (Design Principle~2).
+
+The inner cycle concludes with \textit{disposition}: separate decisions are made for $S$ and $\mathrm{PRD}$ using the disposition calculus (Section~5). Regardless of disposition, a full provenance record $I \to \hat{I} \to \mathrm{PRD} \to S \to R$, including all three evaluation scores and all human inputs, is retained permanently (Design Principle~5). Discarded software and its execution artifacts are securely deleted.
+
+\subsection{Design Principles}
+
+We articulate eight design principles governing ephemeral software systems.
+
+\vspace{12pt}
+
+\dpmark{1} \textbf{Intent Supremacy.} \textit{The system optimizes for result quality relative to human intent, not for software quality per se. Alignment is evaluated at every level of abstraction.}
+
+\vspace{6pt}
+\noindent
+\textit{Justification.} In traditional software engineering, code quality is an end in itself because code must be maintained. Under the ephemeral software paradigm, software is a means. This principle is grounded in speech act theory: the system's obligation is to the illocutionary force of the user's utterance \citep{searle1969speech}. The three nested evaluation cycles operationalize this commitment by verifying alignment at the intent, PRD, and software levels independently.
+
+\vspace{12pt}
+
+\dpmark{2} \textbf{Artifact Invisibility.} \textit{Users should interact with intents and results, never with software artifacts or PRDs, unless they explicitly choose to.}
+
+\vspace{6pt}
+\noindent
+\textit{Justification.} The power of the paradigm lies in eliminating the cognitive burden of artifact management. If users must understand, review, or manage generated code or PRDs, the paradigm collapses back to developer-assistive AI. The software artifact and the PRD should be as invisible to the user as machine code is to a spreadsheet user. This draws on the theory of affordances: the affordance is the intent-result interface; the PRD and the implementation are hidden \citep{markus2008foundation}.
+
+\vspace{12pt}
+
+\dpmark{3} \textbf{Ephemeral by Default.} \textit{Software should be discarded after use unless there is a specific reason to retain it. PRDs are retained longer as reusable specification patterns.}
+
+\vspace{6pt}
+\noindent
+\textit{Justification.} Retention creates maintenance obligations, storage costs, and security surface area. When regeneration is cheap, the default should be disposal for software. PRDs, however, encode validated requirements specifications that may accelerate future synthesis; their retention economics differ from software retention economics. The principle is grounded in token economics (Section~2.6): at 2025 token prices, regenerating a 1{,}000-LOC analytics pipeline costs approximately \$1 in AI tokens, compared to \$7{,}500 or more in developer hours for adapting archived code---a ratio exceeding 7{,}000$\times$. When $\text{cost}(\text{regeneration}) \ll \text{cost}(\text{adaptation})$ by three to four orders of magnitude, disposal is not merely rational but economically imperative for software. PRDs, being text-based specifications with negligible adaptation cost, retain positive archive value.
+
+\vspace{12pt}
+
+\dpmark{4} \textbf{Cycle-Enforced Alignment.} \textit{Alignment between intent, PRD, and software must be evaluated and confirmed by independent evaluation cycles, not assumed from sequential generation.}
+
+\vspace{6pt}
+\noindent
+\textit{Justification.} Sequential generation does not guarantee alignment: a system can correctly understand an intent yet produce a PRD that drifts from it, and a PRD can be correctly understood yet yield software that violates it. Each cycle evaluates alignment independently against the original intent expression, not merely against the previous artifact. This provides defense in depth against cumulative alignment drift across the pipeline. The principle replaces the prior ``Result Verifiability and Intent Alignment'' principle with a more precise, architecturally grounded formulation.
+
+\vspace{12pt}
+
+\dpmark{5} \textbf{Provenance Persistence.} \textit{Even when software is discarded, the provenance record (linking intent expression to extracted intent to PRD to synthesis decisions to result, including all evaluation scores) must be retained.}
+
+\vspace{6pt}
+\noindent
+\textit{Justification.} Provenance serves three functions: (1)~auditability, demonstrating how a result was produced and from what data; (2)~reproducibility, enabling regeneration of equivalent software from the retained PRD if needed; and (3)~learning, improving future synthesis by recording evaluation scores across the three cycles. The software can be ephemeral; the knowledge of how it was created and the PRD it was created from cannot.
+
+\vspace{12pt}
+
+\dpmark{6} \textbf{Safe Execution.} \textit{Synthesized software must execute in sandboxed environments with enforced resource limits, access controls, and rollback capabilities.}
+
+\vspace{6pt}
+\noindent
+\textit{Justification.} AI-generated code may contain errors, vulnerabilities, or unintended behaviors. Because the user does not review the code (Design Principle~2), the execution environment must provide the safety guarantees that code review would otherwise provide. The PRD's data access specifications provide an additional constraint: the sandbox enforces that software accesses only data sources specified in the validated PRD.
+
+\vspace{12pt}
+
+\dpmark{7} \textbf{Graceful Clarification.} \textit{When intent is ambiguous or insufficient, the system must seek clarification about the desired result, not about PRD or software design.}
+
+\vspace{6pt}
+\noindent
+\textit{Justification.} A system that responds to ``analyze my sales data'' with ``Which database driver should I use?'' violates artifact invisibility. Clarification must operate at the intent level: ``Should I focus on revenue trends, customer segments, or product performance?'' This principle governs the outer cycle: when $\text{eval}(\hat{I}, I) < \tau_{\text{out}}$, the system asks domain-oriented clarifying questions, refines $\hat{I}$, and re-evaluates before proceeding to PRD synthesis.
+
+\vspace{12pt}
+
+\dpmark{8} \textbf{Composition over Monolith.} \textit{Complex intents should be decomposed into independently synthesizable sub-intents, each with its own PRD, whose results compose into the final result.}
+
+\vspace{6pt}
+\noindent
+\textit{Justification.} Monolithic synthesis of complex software increases error probability and makes inner cycle evaluation harder. Decomposition enables parallel PRD synthesis, independent evaluation at each cycle level, and partial reuse. If one sub-intent's software fails the inner cycle, only that component's PRD and synthesis need revision, not the entire system.
+
+\subsection{Synthesis Pipeline}
+
+Algorithm~\ref{alg:sti} formalizes the complete synthesis pipeline including the three explicit evaluation cycles.
+
+\begin{algorithm}[ht!]
+\caption{Ephemeral Software Synthesis Pipeline with Three Nested Evaluation Cycles}
+\label{alg:sti}
+\begin{algorithmic}[1]
+\Require Intent $I$, knowledge context $K$, execution environment $E$
+\Ensure Result $R$ and disposition $\delta(S)$
+
+\Statex
+\State \textbf{Phase 1: Intent Interpretation and Extraction [Outer Cycle]}
+\State $\hat{I} \leftarrow \text{ExtractIntent}(I, K)$
+\Comment{Structure NL intent; identify outcome, constraints, data needs}
+\State $\alpha_{\text{out}} \leftarrow \text{EvalOuter}(\hat{I}, I)$
+\Comment{Outer cycle: evaluate extracted intent against expression}
+\While{$\alpha_{\text{out}} < \tau_{\text{out}}$}
+\Comment{DP7: Graceful clarification at intent level}
+    \State $clarification \leftarrow \text{AskUser}(\hat{I}, I)$
+    \Comment{Domain-oriented question, not software question}
+    \State $\hat{I} \leftarrow \text{RefineIntent}(\hat{I}, clarification)$
+    \State $\alpha_{\text{out}} \leftarrow \text{EvalOuter}(\hat{I}, I)$
+\EndWhile
+\State $\{\hat{I}_1, \ldots, \hat{I}_n\} \leftarrow \text{Decompose}(\hat{I})$
+\Comment{DP8: Composition over monolith}
+
+\Statex
+\State \textbf{Phase 2: PRD Synthesis and Validation [Intermediate Cycle]}
+\For{each $\hat{I}_i$}
+    \State $reusable\_prd \leftarrow \text{SearchPRDArchive}(\hat{I}_i, K)$
+    \If{$reusable\_prd \neq \emptyset$}
+        \State $\mathrm{PRD}_i \leftarrow reusable\_prd$
+    \Else
+        \State $\mathrm{PRD}_i \leftarrow \text{SynthesizePRD}(\hat{I}_i, K)$
+        \Comment{Generate structured requirements from extracted intent}
+    \EndIf
+    \State $\hat{I}_{\mathrm{PRD}_i} \leftarrow \text{ReExtractIntent}(\mathrm{PRD}_i)$
+    \Comment{Independent re-extraction from PRD artifact}
+    \State $\alpha_{\text{prd}} \leftarrow \text{EvalPRD}(\hat{I}_{\mathrm{PRD}_i}, I)$
+    \Comment{PRD cycle: evaluate PRD intents against original expression}
+    \While{$\alpha_{\text{prd}} < \tau_{\text{prd}}$}
+        \State $\mathrm{PRD}_i \leftarrow \text{RevisePRD}(\mathrm{PRD}_i, \hat{I}_{\mathrm{PRD}_i}, I)$
+        \Comment{Correct formalization drift}
+        \State $\hat{I}_{\mathrm{PRD}_i} \leftarrow \text{ReExtractIntent}(\mathrm{PRD}_i)$
+        \State $\alpha_{\text{prd}} \leftarrow \text{EvalPRD}(\hat{I}_{\mathrm{PRD}_i}, I)$
+    \EndWhile
+\EndFor
+\State $\mathrm{PRD} \leftarrow \text{ComposePRDs}(\mathrm{PRD}_1, \ldots, \mathrm{PRD}_n)$
+
+\Statex
+\State \textbf{Phase 3: Software Synthesis}
+\For{each $\mathrm{PRD}_i$}
+    \State $reusable\_sw \leftarrow \text{SearchSWArchive}(\mathrm{PRD}_i, K)$
+    \If{$reusable\_sw \neq \emptyset$}
+        \State $S_i \leftarrow reusable\_sw$
+    \Else
+        \State $S_i \leftarrow \text{SynthesizeSW}(\mathrm{PRD}_i, K)$
+        \Comment{Generate code, data connectors, tests from PRD}
+    \EndIf
+\EndFor
+\State $S \leftarrow \text{ComposeSW}(S_1, \ldots, S_n)$
+
+\Statex
+\State \textbf{Phase 4: Execution and Verification [Inner Cycle]}
+\State $data \leftarrow \text{AcquireData}(S.D, \mathrm{PRD}, E)$
+\Comment{Data sources specified in PRD; DP6 sandbox enforces PRD access policy}
+\State $R_{raw} \leftarrow \text{ExecuteSandboxed}(S, data, E)$
+\Comment{DP6: Safe execution}
+\State $\alpha_{\text{in}} \leftarrow \text{EvalInner}(S, \mathrm{PRD})$
+\Comment{Inner cycle: evaluate software behavior against PRD acceptance conditions}
+\If{$\alpha_{\text{in}} < \tau_{\text{in}}$}
+    \State $diagnostics \leftarrow \text{DiagnosePRDViolation}(S, \mathrm{PRD})$
+    \Comment{Identify which PRD requirements are violated}
+    \State \textbf{return to} Phase 3 with $diagnostics$
+    \Comment{Targeted resynthesis of violated PRD components}
+\EndIf
+
+\Statex
+\State \textbf{Phase 5: Result Delivery}
+\State $R \leftarrow \text{FormatResult}(R_{raw}, \mathrm{PRD})$
+\Comment{Format per PRD output specifications; DP1}
+\State $explanation \leftarrow \text{Explain}(I, \hat{I}, \mathrm{PRD}, S, R, \alpha_{\text{out}}, \alpha_{\text{prd}}, \alpha_{\text{in}})$
+\State \text{DeliverToUser}($R$, $explanation$)
+\Comment{DP2: Artifacts invisible}
+
+\Statex
+\State \textbf{Phase 6: Disposition}
+\State $prov \leftarrow \text{RecordProvenance}(I, \hat{I}, \mathrm{PRD}, S, R, \alpha_{\text{out}}, \alpha_{\text{prd}}, \alpha_{\text{in}})$
+\Comment{DP5}
+\State $\delta(S) \leftarrow \text{DispositionCalculus}(S, I, K)$
+\State $\delta(\mathrm{PRD}) \leftarrow \text{DispositionCalculus}(\mathrm{PRD}, I, K)$
+\Comment{PRD disposition evaluated separately from SW disposition}
+\If{$\delta(S) = \text{archive}$}
+    \State \text{IndexSWForReuse}($S$, $\mathrm{PRD}$, $prov$)
+\Else
+    \State \text{SecureDelete}($S$)
+    \Comment{DP3: Ephemeral by default}
+\EndIf
+\If{$\delta(\mathrm{PRD}) = \text{archive}$}
+    \State \text{IndexPRDForReuse}($\mathrm{PRD}$, $\hat{I}$, $prov$)
+\EndIf
+
+\State \Return $\langle R, \delta(S) \rangle$
+\end{algorithmic}
+\end{algorithm}
+
+% =============================================================================
+% 5. THE DISPOSITION CALCULUS
+% =============================================================================
+\section{The Disposition Calculus}
+
+A distinctive feature of the ephemeral software paradigm is the explicit \term{disposition decision}: after producing a result, the system determines whether to discard or retain both the synthesized software and the PRD. These two decisions are made separately because they have different economic structures.
+
+\subsection{Disposition as an Economic Decision}
+
+Let:
+
+\begin{itemize}[leftmargin=0.75in]
+    \item $c_r(S)$ = cost of regenerating $S$ from scratch (i.e., from $I$ through $\mathrm{PRD}$ to code)
+    \item $c_r'(S | \mathrm{PRD})$ = cost of regenerating $S$ from an archived $\mathrm{PRD}$ (lower than $c_r(S)$)
+    \item $c_a(S, t)$ = cost of \term{adapting} archived $S$ at time $t$: analyzing the existing code, understanding its structure and dependencies, and modifying it to accommodate changed requirements, updated regulations, or evolved data schemas
+    \item $c_s(S)$ = cost of storing $S$ per unit time
+    \item $p(S, t)$ = probability that $S$ will be needed again within horizon $t$
+    \item $d(t)$ = \term{drift rate}: the probability that requirements have changed since archival, making direct reuse impossible and adaptation necessary
+    \item $v_t(S)$ = time value of immediate availability versus regeneration
+\end{itemize}
+
+\noindent
+The effective cost of reusing archived software at time $t$ is not simply zero; it depends on whether the archived artifact still matches current requirements. With probability $1 - d(t)$, the archived software can be reused directly (saving the regeneration cost). With probability $d(t)$, the archived software must be \textit{adapted}---analyzed, understood, and modified---at cost $c_a(S,t)$. Adaptation cost typically grows with time because the gap between archived assumptions and current requirements widens, and because understanding legacy code becomes harder as organizational context is lost. The archive strategy is rational only when the expected savings from direct reuse outweigh the expected adaptation costs plus storage costs:
+
+\begin{equation}
+\delta(S) = \begin{cases}
+\text{archive} & \text{if } \displaystyle\int_0^T p(S, t) \cdot \bigl[(1-d(t)) \cdot [c_r'(S | \mathrm{PRD}) + v_t(S)] - d(t) \cdot c_a(S,t)\bigr] \, dt > \int_0^T c_s(S) \, dt \\[12pt]
+\text{discard} & \text{otherwise}
+\end{cases}
+\label{eq:disposition}
+\end{equation}
+
+\noindent
+This formulation reveals a critical \concept{adaptation crossover}: when drift is high and adaptation cost exceeds regeneration cost ($c_a(S,t) > c_r'(S|\mathrm{PRD})$), archiving becomes \textit{worse} than discarding even at high reuse probabilities. Analyzing, understanding, and modifying archived software to meet changed requirements can cost more than synthesizing fresh software from an updated PRD. This crossover is the economic engine of the ephemeral software paradigm.
+
+\noindent
+The PRD disposition function uses a similar structure but with fundamentally different economics. PRDs are cheaper to store ($c_s(\mathrm{PRD}) \ll c_s(S)$), cheaper to adapt (modifying a requirements specification is far simpler than modifying code), and more domain-stable (requirements evolve more slowly than implementations):
+
+\begin{equation}
+\delta(\mathrm{PRD}) = \begin{cases}
+\text{archive} & \text{if } \displaystyle\int_0^{T'} p(\mathrm{PRD}, t) \cdot \bigl[(1-d'(t)) \cdot [c_r(\mathrm{PRD}) + v_t(\mathrm{PRD})] - d'(t) \cdot c_a(\mathrm{PRD},t)\bigr] \, dt > \int_0^{T'} c_s(\mathrm{PRD}) \, dt \\[12pt]
+\text{discard} & \text{otherwise}
+\end{cases}
+\label{eq:prd-disposition}
+\end{equation}
+
+\noindent
+where $d'(t)$ is the PRD drift rate (typically $d'(t) \ll d(t)$ because requirements are more stable than implementations) and $c_a(\mathrm{PRD},t)$ is the cost of adapting an archived PRD (typically $c_a(\mathrm{PRD},t) \ll c_a(S,t)$ because adapting a requirements document does not require understanding legacy code). These three asymmetries---lower storage cost, lower drift, and lower adaptation cost---mean that PRDs almost always satisfy the archive condition. The adaptation crossover that makes software archiving irrational at high drift rates rarely applies to PRDs.
+
+\subsection{Disposition Spectrum}
+
+In practice, disposition is not binary. Table~\ref{tab:disposition} identifies a spectrum.
+
+\begin{table}[H]
+\centering
+\caption{Disposition Spectrum for Software and PRD Artifacts}
+\label{tab:disposition}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Disposition} & \textbf{Description} & \textbf{When Appropriate} \\
+\midrule
+Immediate discard & Software and PRD deleted after execution & One-time query, low complexity, no recurrence expected \\
+\addlinespace
+Provenance-only & Software discarded, PRD and provenance retained & Moderate complexity; PRD reuse possible \\
+\addlinespace
+PRD archive only & Software discarded, PRD archived for synthesis acceleration & Recurring domain task; faster resynthesis more valuable than SW reuse \\
+\addlinespace
+Time-limited archive & Software and PRD retained with expiration & Recurring but evolving intents \\
+\addlinespace
+Indefinite archive & Software retained until explicitly purged & High reuse, high regeneration cost \\
+\addlinespace
+Promotion to service & Software deployed as persistent service; PRD as service specification & Very high reuse, real-time access needed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+The final category, \textit{promotion to service}, represents the boundary condition where ephemeral software \textit{becomes} durable software. This occurs when an intent proves so recurring and stable that maintaining a persistent service is more efficient than repeated synthesis from the PRD. Importantly, this is the exception, not the default.
+
+\subsection{Monte Carlo Validation of the Disposition Calculus}
+
+The disposition functions in Eqs.~(\ref{eq:disposition})--(\ref{eq:prd-disposition}) define the archive-discard boundary analytically. To demonstrate that the calculus produces sensible decisions under realistic uncertainty and to characterize the sensitivity of the disposition boundary to key parameters, we conduct a Monte Carlo simulation.
+
+\subsubsection{Simulation Design}
+
+We model the reuse probability as an exponential process $p(S,t) = \lambda e^{-\lambda t}$, where $\lambda$ governs the expected reuse rate. The requirements drift probability follows a saturating exponential $d(t) = 1 - e^{-\gamma t}$, where $\gamma$ is the drift rate; adaptation cost grows exponentially with time as $c_a(S,t) = c_a \cdot e^{\gamma t}$, reflecting the compounding difficulty of modifying stale software: each regulatory or schema change interacts with previous changes, organizational knowledge about implementation decisions decays, and accumulated adaptations introduce structural debt that makes subsequent modifications increasingly costly. All cost parameters---regeneration cost $c_r'(S|\mathrm{PRD})$, storage cost $c_s(S)$, time-value premium $v_t(S)$, adaptation cost $c_a$, and drift rate $\gamma$---are drawn from log-normal distributions with a coefficient of variation of 20\% around their nominal values, reflecting real-world estimation uncertainty. For each parameter configuration, we draw $N = 10{,}000$ Monte Carlo samples and compute the net archive value from Eq.~(\ref{eq:disposition}):
+\[
+V = \int_0^T p(S,t) \cdot \bigl[(1-d(t)) \cdot [c_r'(S|\mathrm{PRD}) + v_t(S)] \;-\; d(t) \cdot c_a(S,t)\bigr] \, dt \;-\; \int_0^T c_s(S) \, dt
+\]
+The disposition decision is $\delta(S) = \text{archive}$ when $V > 0$. The planning horizon is $T = 12$ months. Confidence intervals are computed via bootstrap resampling ($n_{\text{boot}} = 2{,}000$, 95\% CI). All simulations incorporate drift and adaptation cost at realistic levels; Sections~5.3.2--5.3.3 ground the disposition calculus in token-denominated economics, comparing generation vs.\ adaptation costs and situating the ephemeral software paradigm within the traditional make-vs-buy decision; Sections~5.3.4--5.3.5 then vary the drift rate itself to reveal the adaptation crossover and the cost comparison between reuse and regeneration strategies.
+
+\subsubsection{Generation vs.\ Adaptation: Token-Based Comparison}
+
+The disposition calculus in the preceding section uses normalized cost units. We now ground the core tradeoff---full generation vs.\ adaptation of archived software---in concrete token-based economics. The key structural insight is that the two strategies are denominated in \textit{different cost units} with \textit{opposite trajectories}: generation cost is measured in AI tokens (declining $\sim$60\%/yr with compute cost trends), while adaptation cost is measured in developer hours (growing $\sim$3.5\%/yr with salary inflation). Figure~\ref{fig:gen-vs-reuse} compares the per-use cost of both strategies for each domain on a log-scale.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_gen_vs_reuse.pdf}
+\caption{Per-use cost comparison: token-based generation (blue, declining) vs.\ developer-hour-based adaptation (red, stable) on log-scale. Generation is already 449$\times$ to 6{,}936$\times$ cheaper than adaptation across all four domains at 2025 token prices.}
+\label{fig:gen-vs-reuse}
+\end{figure}
+
+The cost ratios are striking: generation is already 449$\times$ cheaper than adaptation for Enterprise Financial, 743$\times$ for Scientific Computing, 6{,}936$\times$ for Business Analytics, and 974$\times$ for Personal Productivity. These ratios reflect current (2025) token prices and will widen further as token costs decline. This asymmetry---declining generation cost, rising adaptation cost---is the economic engine of the ephemeral software paradigm and provides the quantitative foundation for Design Principle~3 (Ephemeral by Default).
+
+\subsubsection{Make vs.\ Buy vs.\ Generate}
+
+The generation-vs-adaptation comparison addresses the disposition decision for \textit{existing} software. A complementary question is how the ephemeral software paradigm compares with the two traditional enterprise software strategies: \textit{Make} (develop in-house with a development team) and \textit{Buy} (license from a vendor). Section~7.1 presents a detailed annual cost comparison and trajectory analysis (Table~\ref{tab:make-buy-gen} and Figure~\ref{fig:make-buy-gen}); here we summarize the key finding. The Generate strategy costs three to four orders of magnitude less than Buy annually: at 2025 prices, the annual token cost for quarterly IFRS synthesis is $\sim$\$224 versus \$1.2M in license fees, a ratio exceeding 5{,}000$\times$. This ratio widens exponentially as token costs decline while license fees grow with vendor price increases.
+
+\subsubsection{The Adaptation Crossover}
+
+The preceding results use a fixed, moderate drift rate. A natural question is: \textit{how sensitive is the disposition decision to the drift rate itself?} Figure~\ref{fig:adaptation-crossover} answers this by varying $\gamma$ as the independent variable, with reuse probability held at a high level ($\lambda = 0.25$, corresponding to approximately 95\% reuse probability within the planning horizon).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_adaptation_crossover.pdf}
+\caption{Archive probability as a function of requirements drift rate under three adaptation cost regimes ($N = 10{,}000$ draws per point, 95\% CI). Even with near-certain reuse, archiving becomes irrational once drift exceeds a threshold that depends on adaptation cost. At high adaptation cost ($c_a = 30$), a drift rate of just 0.10 suffices to make archiving irrational. The green-shaded region indicates the drift-immune alternative: regenerating fresh software from an archived PRD.}
+\label{fig:adaptation-crossover}
+\end{figure}
+
+At high adaptation cost ($c_a = 30$), archiving drops below 0.5 at a drift rate of approximately 0.08. At medium adaptation cost ($c_a = 15$), the crossover occurs at approximately 0.14. Only at low adaptation cost ($c_a = 5$) does archiving remain rational beyond a drift rate of 0.3. The convergence to zero at moderate drift rates is robust across all cost regimes.
+
+\subsubsection{Cost Comparison: Adaptation vs.\ Regeneration}
+
+Figure~\ref{fig:adaptation-crossover} shows \textit{whether} archiving is rational; Figure~\ref{fig:cost-comparison} shows \textit{why}, by comparing the expected per-reuse cost of three strategies: (1)~regenerating from scratch through the full synthesis pipeline ($c_r = 40$, constant), (2)~regenerating from an archived PRD ($c_r' = 15$, constant), and (3)~adapting archived software ($c_a = 12$ base cost, growing with drift).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_cost_comparison.pdf}
+\caption{Expected cost per reuse event for three strategies as a function of requirements drift rate. Adapting archived software (red) is cheapest at very low drift but crosses the regenerate-from-PRD cost (blue dashed) at drift rate $\approx 0.17$ and eventually exceeds even the full from-scratch cost (gray dotted). This crossover defines the \textit{adaptation sweet spot}: the narrow drift-rate window in which software reuse is economically rational.}
+\label{fig:cost-comparison}
+\end{figure}
+
+The crossover occurs at a drift rate of approximately 0.17. Below this threshold, adapting archived software costs less than regenerating from the PRD; above it, adaptation is more expensive---and the cost gap widens rapidly, reaching $4\times$ at drift rate 0.6 and exceeding even full from-scratch cost at 1.0. This unbounded growth reflects the well-known phenomenon that understanding and modifying legacy code grows superlinearly with the gap between the code's assumptions and current requirements.
+
+The narrow width of the reuse-favored region (drift rate $< 0.17$) provides the quantitative foundation for the ephemeral software paradigm. In domains with even moderate regulatory change, evolving data schemas, or shifting business requirements, the drift rate routinely exceeds this threshold, making regeneration from an archived PRD the \textit{economically dominant} strategy.
+
+\subsubsection{Implications for Practice}
+
+The simulation results have four practical implications. First, organizations need not estimate disposition parameters precisely: the decision is robust within broad cost regimes (the confidence bands are narrow). Second, the crossover thresholds provide actionable decision rules: for a given estimate of regeneration cost, there is a clear reuse probability below which archiving is wasteful. Third, the software-PRD asymmetry is not merely a qualitative intuition but a quantitative consequence of the differential cost structure---a finding that reinforces the architectural decision to treat PRDs as the primary durable specification assets under the ephemeral software paradigm. Fourth, the adaptation crossover reveals that the traditional software reuse strategy is rational only in a narrow band of low-drift conditions; outside this band, the economically dominant strategy is to discard software and regenerate from an updated PRD---the core economic logic of the ephemeral software paradigm.
+
+% =============================================================================
+% 6. CROSS-DOMAIN APPLICATION
+% =============================================================================
+\section{Cross-Domain Demonstration}
+
+Following the DSR process outlined in Section~3, this section \textit{demonstrates} the design theory across four domains that differ in organizational context, regulatory complexity, data heterogeneity, and cost structure. For each domain, we describe the current organizational practice, show how the synthesis pipeline applies, identify domain-specific challenges, and connect the qualitative analysis to the token-based economics from Section~2.6. The demonstration establishes that the three-cycle architecture is domain-general; the subsequent disposition analysis (Section~6.6) provides quantitative validation using the disposition calculus.
+
+\subsection{Enterprise Financial Reporting}
+
+\noindent
+\textbf{Current practice.} IFRS-compliant consolidated financial reporting is among the most costly recurring software tasks in large organizations. A typical multinational maintains a team of 10--15 specialists (IFRS accountants, consolidation developers, data engineers) working for 4--6~weeks each quarter using platforms such as SAP BPC or Oracle FCCS, at an annual cost of \$2--5M (Make) or \$0.5--2M in license, maintenance, and consulting fees (Buy). The IASB issues 4--6 amendment packages per year, requiring ongoing adaptation of consolidation logic, data mappings, and report templates.
+
+\vspace{6pt}
+\noindent
+\textbf{Intent:} ``Generate our IFRS-compliant consolidated financial statements for all EU subsidiaries for Q3 2026.''
+
+\vspace{6pt}
+\noindent
+\textbf{Synthesis pipeline.} The outer cycle extracts: reporting scope (all EU subsidiaries), standard (IFRS), period (Q3 2026), output type (consolidated financial statements). Evaluation against $I$ confirms completeness; no clarification required. The PRD cycle synthesizes specifications for data source requirements (subsidiary general ledgers, ECB exchange rate API, intercompany transaction data lake), processing requirements (IAS~21 currency translation, IFRS~10 consolidation with intercompany elimination, IAS~36 goodwill impairment, IFRS~16 lease adjustments), human feedback requirements (fair value estimates, materiality thresholds, going-concern assessments), output requirements (IFRS-compliant statement templates, XBRL tagging), and acceptance conditions (consolidation balanced, all subsidiaries included, exchange rates dated). The inner cycle synthesizes connectors, consolidation logic, human feedback interfaces, and audit trail, then evaluates against PRD acceptance conditions.
+
+\vspace{6pt}
+\noindent
+\textbf{Token economics.} The synthesis requires approximately 200K~output tokens and 400K~input tokens (Table~\ref{tab:token-profiles}), costing $\sim$\$56 per synthesis at 2025 prices. At quarterly frequency, the annual Generate cost is $\sim$\$224---a ratio of 1:5{,}357 against the \$1.2M Buy alternative. However, the current success rate for this complexity level is approximately 0.30 (Table~\ref{tab:token-profiles}), placing this domain in Phase~2 of the evolution path.
+
+\vspace{6pt}
+\noindent
+\textbf{Organizational implications.} The ephemeral software paradigm does not merely replace software; it restructures the finance team. The consolidation developer role is eliminated; the IFRS specialist role shifts from configuring software to curating PRD templates and validating results. The vendor relationship (SAP/Oracle) transforms from license-and-maintenance to knowledge-base provision (machine-readable IFRS rules). The binding constraint is not cost but the availability of machine-readable regulatory knowledge enabling reliable PRD synthesis.
+
+\noindent
+\textbf{Disposition:} Software: provenance-only discard. PRD: archive (reused and updated next quarter with revised IFRS rules). The statements are the persistent artifact.
+
+\subsection{Scientific Computing}
+
+\noindent
+\textbf{Current practice.} A typical genomics lab employs 1--2 bioinformaticians (\$150--300K/year) to build and maintain analysis pipelines. Pipeline development takes 2--6 person-weeks; maintenance consumes 0.5--2~FTEs \citep{huber2015orchestrating}. Only approximately 50\% of published bioinformatics tools are installable from their published instructions \citep{mangul2019systematic}, and computational workflows frequently break within months without containerization \citep{beaulieu2017reproducibility}.
+
+\vspace{6pt}
+\noindent
+\textbf{Intent:} ``Run a differential expression analysis on our RNA-seq dataset using DESeq2 methodology, with multiple testing correction, and produce a volcano plot of significant genes.''
+
+\vspace{6pt}
+\noindent
+\textbf{Synthesis pipeline.} The outer cycle extracts: analysis type (differential expression), method (DESeq2), correction (Benjamini-Hochberg), output (volcano plot, significant gene list). The PRD cycle specifies data source (genomics data lake), quality filtering parameters, normalization requirements, DESeq2 model specification, correction method, output format, and reproducibility requirements for publication---including the reproducibility requirement that was implicit in the intent but correctly identified. The inner cycle synthesizes the complete pipeline and validates against PRD acceptance conditions.
+
+\vspace{6pt}
+\noindent
+\textbf{Token economics.} Approximately 25K~output tokens and 75K~input tokens, costing $\sim$\$2 per synthesis at 2025 prices. At monthly frequency, the annual Generate cost is $\sim$\$24---compared to \$35K in commercial pipeline licenses (Buy) or \$225K for a bioinformatician (Make). Current success rate: 0.60. Ephemeral software eliminates the reproducibility crisis for computational biology: every analysis is synthesized fresh from a validated PRD, with no dependency on stale environments.
+
+\vspace{6pt}
+\noindent
+\textbf{Organizational implications.} The bioinformatician role shifts from pipeline development and maintenance to PRD curation, method validation, and result interpretation---work that requires domain expertise but not software engineering skill. The lab's computational capability scales with token budgets rather than headcount.
+
+\noindent
+\textbf{Disposition:} Software: time-limited archive (retained during publication review). PRD: indefinite archive (reusable for future RNA-seq analyses).
+
+\subsection{Business Analytics}
+
+\noindent
+\textbf{Current practice.} Analytics teams of 2--3 data scientists (\$200--500K/year) spend 60--80\% of their time on data preparation rather than analysis. CRM platforms ship 3~major releases per year with schema changes; ML models suffer concept drift within weeks to months \citep{gama2014concept}; and teams spend 25--50\% of engineering time on pipeline maintenance \citep{paleyes2022challenges}. The analytics question itself changes each quarter, making code reuse rare.
+
+\vspace{6pt}
+\noindent
+\textbf{Intent:} ``What is driving the increase in customer churn this quarter compared to last? Show me key factors with benchmarks.''
+
+\vspace{6pt}
+\noindent
+\textbf{Synthesis pipeline.} The outer cycle extracts: analytical goal (churn driver attribution), temporal scope (this quarter vs.\ last), required context (industry benchmarks). Clarification sought: should benchmarks be industry-wide or segment-specific? The PRD cycle specifies CRM database and support ticketing connectors, external benchmark API, feature engineering requirements, model type (classification), and output format. The intermediate cycle confirms that ``actionable recommendations'' implicit in the intent are captured in PRD output requirements. The inner cycle synthesizes connectors, feature engineering, model, and visualization.
+
+\vspace{6pt}
+\noindent
+\textbf{Token economics.} Approximately 12K~output tokens and 50K~input tokens, costing $\sim$\$1 per synthesis. At bi-weekly frequency, the annual Generate cost is $\sim$\$24---compared to \$125K in analytics platform licenses (Buy) or \$350K for a data science team (Make). The ratio exceeds 5{,}000$\times$. Current success rate: 0.70. This domain has the highest drift rate ($\gamma = 0.45$) and the highest generate-vs-adapt cost ratio (6{,}936$\times$), making it the strongest case for ephemeral software.
+
+\vspace{6pt}
+\noindent
+\textbf{Organizational implications.} The data scientist role shifts from pipeline engineering to intent formulation and result interpretation. The ``80\% of time on data preparation'' problem vanishes: data preparation logic is synthesized fresh from the PRD for each analysis, always reflecting current schemas. The analytics function becomes bounded by the quality of questions asked (intent), not by engineering capacity.
+
+\noindent
+\textbf{Disposition:} Software: immediate discard (the insight is the value; the code is trivially regenerable from the PRD). PRD: archive.
+
+\subsection{Personal Productivity}
+
+\noindent
+\textbf{Current practice.} Knowledge workers spend 15--25\% of their time on information management tasks---searching for information, compiling status reports, transforming data between formats. These tasks are too idiosyncratic for commercial software (which offers generic features, not personalized workflows) and too small to justify custom development. The current alternatives are manual effort or rudimentary automation through macros and templates.
+
+\vspace{6pt}
+\noindent
+\textbf{Intent:} ``Convert all my meeting notes from the last month into a structured project status report grouped by workstream.''
+
+\vspace{6pt}
+\noindent
+\textbf{Synthesis pipeline.} The outer cycle extracts: source (meeting notes, last month), output (project status report), structure (grouped by workstream). The PRD cycle specifies document parser source, NLP extraction requirements (action items, decisions, owners), classification taxonomy (workstream ontology), and output format. The inner cycle synthesizes document parser, NLP extraction pipeline, workstream classifier, and report formatter.
+
+\vspace{6pt}
+\noindent
+\textbf{Token economics.} Approximately 5K~output tokens and 20K~input tokens, costing $\sim$\$0.16 per synthesis. At weekly frequency, the annual Generate cost is $\sim$\$8---compared to \$300 for productivity app subscriptions (Buy) or \$25K in manual labor equivalent (Make). This is the simplest domain with the highest success rate (0.90), placing it squarely in Phase~1. Paradoxically, it is the \textit{last} domain where ephemeral software becomes cheaper than adaptation (crossover year $\sim$2032), because adaptation of simple code is so cheap that generation must become nearly free to compete.
+
+\vspace{6pt}
+\noindent
+\textbf{Organizational implications.} The ephemeral software paradigm dissolves the distinction between ``using an app'' and ``programming a solution.'' The user who says ``convert my meeting notes into a status report'' is programming in the literal sense of Section~9.3. No IT department is involved; no software is procured. Computational capability becomes a function of intent quality, not technical skill.
+
+\noindent
+\textbf{Disposition:} Software: provenance-only if one-time; promotion to service if weekly. PRD: archive.
+
+\subsection{Cross-Domain Summary}
+
+Table~\ref{tab:domains} summarizes the analysis including cycle behavior across domains.
+
+\begin{table}[H]
+\centering
+\caption{Ephemeral Software Across Domains}
+\label{tab:domains}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimension} & \textbf{Enterprise} & \textbf{Scientific} & \textbf{Analytics} & \textbf{Productivity} \\
+\midrule
+Data sources & Many, heterogeneous & Specialized & Multiple & Few \\
+Outer cycle & Typically clean & Clean & Clarification common & Clean \\
+PRD complexity & Very high & High & Moderate & Low \\
+PRD drift risk & High (regulatory nuance) & Moderate & Low & Low \\
+Inner cycle fails & Rare (verification intensive) & Moderate & Low & Low \\
+SW disposition & Provenance-only & Time-limited & Discard & Varies \\
+PRD disposition & Archive (reused quarterly) & Archive & Archive & Archive \\
+Human feedback & Required & Rare & Rare & None \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+The analysis confirms that the paradigm is domain-general. The three-cycle architecture applies uniformly; what varies is the likelihood and severity of misalignment at each cycle level, reflecting domain complexity and formalization difficulty.
+
+\subsection{Cross-Domain Disposition Analysis}
+
+The qualitative disposition recommendations above (``provenance-only discard,'' ``time-limited archive'') follow from domain intuition. We now ground them quantitatively by instantiating the disposition calculus from Section~5 with domain-specific cost parameters and running the Monte Carlo simulation for each domain.
+
+\subsubsection{Domain Cost Profiles}
+
+Table~\ref{tab:domain-params} presents the cost parameters for each domain. Costs are in normalized units (1~unit $\approx$ the cost of synthesizing a simple single-purpose script). Parameters are calibrated from published empirical data rather than assumed:
+
+\begin{table}[H]
+\centering
+\caption{Domain-Specific Disposition Parameters}
+\label{tab:domain-params}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Parameter} & \textbf{Enterprise Financial} & \textbf{Scientific Computing} & \textbf{Business Analytics} & \textbf{Personal Productivity} \\
+\midrule
+$c_r$ (from scratch) & 50 (high) & 25 (medium) & 18 (low--med) & 6 (low) \\
+$c_r'$ (from PRD) & 30 & 12 & 8 & 3 \\
+$c_s$ (storage/month) & 1.5 & 0.5 & 0.3 & 0.1 \\
+$c_a$ (adaptation) & 25 (high) & 10 (medium) & 10 (medium) & 2 (low) \\
+$\gamma$ (drift rate) & 0.35 (high) & 0.08 (low) & 0.45 (high) & 0.05 (v.\ low) \\
+$\lambda$ (reuse rate) & 0.33 & 0.15 & 0.06 & 0.50 \\
+$P(\text{reuse in 12m})$ & 98\% & 83\% & 51\% & 99.7\% \\
+\addlinespace
+\textit{Drift rationale} & \textit{IFRS updates, new subsidiaries, schema changes} & \textit{Stable methods (DESeq2), slow tool evolution} & \textit{Rapidly changing questions, CRM schema drift} & \textit{Stable personal workflows and formats} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+\textbf{Calibration rationale.} The drift rates are grounded in published change frequencies for each domain's governing standards and data infrastructure:
+
+\begin{itemize}[leftmargin=0.75in]
+    \item \textbf{Enterprise Financial} ($\gamma = 0.35$): The IASB issues 4--6 distinct IFRS amendment packages per year, with a major new standard roughly every 2--3 years (e.g., IFRS~9 in 2014, IFRS~16 in 2016, IFRS~17 in 2017). Enterprise database schemas change approximately every 2--3 weeks in mature systems \citep{curino2008schema}. Maintenance consumes 60--80\% of software lifecycle costs \citep{lientz1980software}, with the adaptive (regulatory-driven) share rising to 30--40\% in regulated financial software \citep{jones2007estimating}.
+    \item \textbf{Scientific Computing} ($\gamma = 0.08$): Bioconductor releases on a semi-annual cycle, but core methods like DESeq2 are remarkably stable \citep{huber2015orchestrating}. The binding constraint is environment drift: \citet{mangul2019systematic} found that only approximately 50\% of bioinformatics tools were installable from published instructions, and \citet{beaulieu2017reproducibility} showed that workflows frequently break within months without containerization.
+    \item \textbf{Business Analytics} ($\gamma = 0.45$): CRM platforms such as Salesforce ship 3 major releases per year with schema modifications. Enterprise database schemas evolve at approximately 38 changes per year \citep{curino2008schema}. ML models suffer concept drift, with performance degrading within weeks to months without retraining \citep{gama2014concept}. Teams spend 25--50\% of engineering time on ML pipeline maintenance \citep{paleyes2022challenges}, and ML technical debt is harder to detect and more costly than traditional software debt \citep{sculley2015debt}.
+    \item \textbf{Personal Productivity} ($\gamma = 0.05$): Office document formats (OOXML, ODF) undergo substantive specification changes only every 4--5 years. Personal workflows and document taxonomies are inherently stable.
+\end{itemize}
+
+\noindent
+Regeneration costs are calibrated relative to domain complexity: enterprise consolidation systems require 6--12 months and multi-million-dollar investments \citep{jones2007estimating}; business analytics pipelines require 1--3 months with 60--80\% of time on data preparation; scientific pipelines require 2--6 person-weeks for an experienced bioinformatician; and personal productivity tools require days. The normalized cost scale preserves these ratios. Adaptation costs reflect the well-established finding that maintenance-to-development cost ratios range from 1.5$\times$ to 4$\times$ over a five-year horizon \citep{lientz1980software, erlikh2000leveraging}, with higher ratios in regulated domains.
+
+The key insight from the parameter profiles is that regeneration cost and drift rate are not correlated across domains. Enterprise financial reporting has both high regeneration cost \textit{and} high drift---the most complex software to build is also the most likely to require adaptation. Business analytics has low regeneration cost but high drift. Scientific computing and personal productivity both have low drift but for different reasons: methodological stability in one case, workflow stability in the other.
+
+\subsubsection{Domain-Specific Archive Probability}
+
+Figure~\ref{fig:domain-archive} shows the archive probability curve for each domain using its domain-specific drift rate and adaptation cost. The filled circles mark each domain's actual operating point (its estimated reuse probability).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_domain_archive_prob.pdf}
+\caption{Software archive probability by domain, each using domain-specific drift and adaptation cost parameters from Table~\ref{tab:domain-params}. Filled circles mark actual domain operating points. Enterprise Financial (red) and Business Analytics (green) remain near zero across the entire reuse probability range---high drift makes archiving irrational regardless of reuse frequency. Scientific Computing (blue) reaches the archive threshold only at very high reuse probability. Personal Productivity (orange) is the only domain where archiving is clearly rational, driven by very low drift and cheap adaptation.}
+\label{fig:domain-archive}
+\end{figure}
+
+The results partition the four domains into two distinct disposition regimes. In \textit{high-drift domains} (Enterprise Financial, Business Analytics), software archiving is never rational: the operating points sit near zero archive probability despite high (98\%) and moderate (51\%) reuse probability respectively. The adaptation cost overwhelms the regeneration savings. In \textit{low-drift domains} (Scientific Computing, Personal Productivity), archiving can be rational, but the two cases differ: Personal Productivity reaches near-certain archiving because of its extremely low adaptation cost ($c_a = 2$), while Scientific Computing's operating point sits at only 35\% archive probability because its higher adaptation cost ($c_a = 10$) partially offsets the benefit of low drift.
+
+\subsubsection{Domain-Specific Cost Comparison: Adaptation vs.\ Regeneration}
+
+Figure~\ref{fig:domain-cost} compares the three disposition strategies for each domain, with vertical markers at each domain's actual drift rate.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_domain_cost_comparison.pdf}
+\caption{Expected cost per reuse event for three strategies across requirements drift rate, by domain. Each panel uses domain-specific cost parameters from Table~\ref{tab:domain-params}. The vertical dotted line marks the domain's estimated drift rate $\gamma$. Enterprise Financial and Business Analytics operate well beyond the adaptation crossover: regeneration from PRD is the dominant strategy. Scientific Computing and Personal Productivity operate below the crossover: reuse of archived software remains viable.}
+\label{fig:domain-cost}
+\end{figure}
+
+The four-panel comparison reveals strikingly different disposition economics:
+
+\begin{itemize}[leftmargin=0.75in]
+    \item \textbf{Enterprise Financial} ($\gamma = 0.35$): At its operating drift rate, adaptation cost exceeds the from-PRD regeneration cost by more than $2\times$. The rational strategy is unambiguous: discard software, archive the PRD, regenerate each quarter from the updated PRD incorporating new IFRS rules.
+    \item \textbf{Scientific Computing} ($\gamma = 0.08$): Operates just below the crossover. Adaptation cost is slightly below regeneration-from-PRD cost, making time-limited archiving rational---consistent with the qualitative recommendation in Section~6.2 (retain during publication review).
+    \item \textbf{Business Analytics} ($\gamma = 0.45$): Despite lower absolute costs, the high drift rate places this domain far beyond the crossover. Adaptation cost exceeds from-PRD cost by approximately $1.5\times$. Immediate discard is rational---consistent with the qualitative recommendation in Section~6.3.
+    \item \textbf{Personal Productivity} ($\gamma = 0.05$): Operates well below the crossover. Adaptation cost is far below regeneration-from-PRD cost. Archiving is rational, and promotion to service (for weekly recurring intents) is economically justified---consistent with Section~6.4.
+\end{itemize}
+
+\noindent
+These quantitative results confirm and refine the qualitative disposition recommendations from Sections~6.1--6.4. More importantly, they reveal that the disposition decision is determined primarily by the \textit{drift rate}, not by regeneration cost or reuse probability alone. The two domains with the highest reuse probability (Enterprise Financial at 98\%, Personal Productivity at 99.7\%) receive opposite disposition recommendations because their drift rates differ by $7\times$. This finding reinforces the centrality of drift and adaptation cost in the extended disposition calculus.
+
+\subsubsection{Why Organizations Have Not Yet Adopted Ephemeral Software}
+
+The token-based analysis in Section~5.4 shows that generation is already 449$\times$ to 6{,}936$\times$ cheaper than adaptation at 2025 prices. A natural question arises: if the economics already favor ephemeral software, why have organizations not adopted it? Three barriers explain this gap between economic rationality and observed behavior:
+
+\begin{enumerate}[leftmargin=0.75in]
+    \item \textbf{Synthesis reliability gap.} The cost formula (Eq.~\ref{eq:token-cost}) includes a success rate $r_{\text{success}}$ that varies from 0.30 (enterprise systems) to 0.90 (simple tools). For complex, multi-source systems like IFRS consolidation, current AI agents cannot yet reliably synthesize correct software in a single pass. The effective cost is $c_{\text{synth}} / r_{\text{success}}$; at $r_{\text{success}} = 0.30$, the effective cost is 3.3$\times$ the raw token cost. As AI capability improves and success rates rise toward 1.0, this barrier diminishes.
+    \item \textbf{Institutional inertia.} Organizations have sunk costs in existing systems, multi-year vendor contracts, and organizational structures built around durable software (IT departments, vendor management offices, maintenance teams). The marginal synthesis cost may be near zero, but the total cost of switching includes contract renegotiation, staff retraining, and dismantling existing governance structures.
+    \item \textbf{Trust and governance deficit.} The three-cycle evaluation architecture that makes ephemeral software trustworthy (Section~4) does not yet exist in production. Regulated industries cannot adopt ephemeral software until they can demonstrate to auditors that synthesized software meets compliance requirements---a governance capability that requires the PRD validation and provenance infrastructure described in this paper.
+\end{enumerate}
+
+\noindent
+These barriers map directly to the evolution phases in Table~\ref{tab:phases}: Phase~1 (current) is limited to simple domains with high success rates; Phase~2 removes the synthesis reliability barrier through multi-agent architectures and explicit PRD infrastructure; Phase~3 removes the institutional and governance barriers as organizations build trust in the evaluation cycles.
+
+% =============================================================================
+% 7. ECONOMIC AND GOVERNANCE IMPLICATIONS
+% =============================================================================
+\section{Economic and Governance Implications}
+
+\subsection{The Economics of Ephemeral Software}
+
+\subsubsection{From Capital Expenditure to Operating Expenditure}
+
+Traditional software is a capital investment: large upfront costs amortized over years. The ephemeral software paradigm converts this to an operating cost, pay-per-synthesis, scaled to actual usage. This mirrors the cloud computing shift but extends it from infrastructure to application logic. The PRD becomes a reusable capital asset---a specification that can be archived and reused---even when the software it specifies is discarded.
+
+\subsubsection{The Collapse of the Software Maintenance Industry}
+
+Software maintenance consumes an estimated 60--80\% of total lifecycle costs \citep{lientz1980software}. If software is routinely discarded and regenerated from archived PRDs rather than maintained, this cost category largely disappears. The maintenance industry (bug fixing, patching, refactoring, migration) is replaced by PRD curation, synthesis quality improvement, and evaluation cycle calibration.
+
+\subsubsection{Value Migration}
+
+Table~\ref{tab:value} traces the migration of economic value.
+
+\begin{table}[H]
+\centering
+\caption{Value Migration Under the Ephemeral Software Paradigm}
+\label{tab:value}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Value Source} & \textbf{Current Paradigm} & \textbf{Ephemeral SW Paradigm} \\
+\midrule
+Software development & High (core industry) & Near zero (automated from PRD) \\
+Software maintenance & Very high (60--80\%) & Near zero (regenerate from PRD) \\
+Requirements engineering & Moderate (produces durable specs) & High (PRD curation is core) \\
+Domain knowledge & Embedded in developers & Externalized in knowledge bases \\
+Data infrastructure & Moderate & Very high (fuel for synthesis) \\
+Verification and audit & Moderate & High (three-cycle evaluation) \\
+Intent specification & Implicit & Central (the new ``programming'') \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+The most significant shifts: \term{PRD curation}, \term{domain knowledge curation}, and \term{data infrastructure} become the primary value-creating activities, replacing software development and maintenance.
+
+\subsubsection{Make vs.\ Buy vs.\ Generate}
+
+The traditional enterprise software decision is binary: \textit{Make} (develop in-house with a development team) or \textit{Buy} (license from a vendor and pay annual maintenance). Ephemeral software introduces a third option: \textit{Generate} (synthesize on demand from a PRD using AI tokens). Table~\ref{tab:make-buy-gen} compares the annual cost of all three strategies across the four domains.
+
+\begin{table}[H]
+\centering
+\caption{Annual Cost Comparison: Make vs.\ Buy vs.\ Generate (2025 Prices)}
+\label{tab:make-buy-gen}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.2cm}}
+\toprule
+\textbf{Domain} & \textbf{Make} (dev team) & \textbf{Buy} (license) & \textbf{Generate} (tokens $\times$ freq.) & \textbf{Gen/Buy ratio} \\
+\midrule
+Enterprise Financial & \$3.5M & \$1.2M & $\sim$\$224 (4$\times$/yr) & 1:5{,}357 \\
+Scientific Computing & \$225K & \$35K & $\sim$\$24 (12$\times$/yr) & 1:1{,}458 \\
+Business Analytics & \$350K & \$125K & $\sim$\$24 (24$\times$/yr) & 1:5{,}208 \\
+Personal Productivity & \$25K & \$300 & $\sim$\$8 (52$\times$/yr) & 1:38 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+The Generate strategy is already three to four orders of magnitude cheaper than Buy for enterprise and analytics domains, and roughly 38$\times$ cheaper for personal productivity. Figure~\ref{fig:make-buy-gen} shows how these costs evolve over time: Make and Buy grow with salaries and vendor price increases, while Generate declines with token prices.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_make_buy_generate.pdf}
+\caption{Annual cost trajectories for Make (dev team, growing $\sim$3.5\%/yr), Buy (license, growing $\sim$5\%/yr), and Generate (token-based ephemeral software synthesis, declining with token prices). Log-scale. The Generate strategy is already the cheapest option across all four domains at 2025 prices and the cost gap widens exponentially.}
+\label{fig:make-buy-gen}
+\end{figure}
+
+These figures carry a stark implication for the enterprise software industry. The annual license-and-maintenance cost for an ERP financial module (\$1.2M) purchases approximately 5{,}357 complete regenerations of equivalent software from a PRD at current token prices. As token costs continue to decline, this ratio will exceed 10{,}000$\times$ by 2027 and 50{,}000$\times$ by 2029. The software licensing model is predicated on the assumption that creating software is expensive; when synthesis cost approaches zero, the model collapses.
+
+The binding constraint on adoption is not cost but \textit{synthesis reliability}: the success rate $r_{\text{success}}$ in Eq.~(\ref{eq:token-cost}). At current AI capability levels, $r_{\text{success}}$ ranges from 0.30 (enterprise systems) to 0.90 (simple productivity tools). As AI synthesis capability improves and $r_{\text{success}}$ approaches 1.0, the effective cost---already low---will fall further, and the remaining barrier to adoption will shift from economics to institutional trust and governance (Section~7.2).
+
+\subsection{New Market Structure}
+
+\begin{enumerate}[leftmargin=0.75in]
+    \item \textbf{PRD template providers:} Maintaining validated, domain-specific PRD templates that can be instantiated for specific intents.
+    \item \textbf{Knowledge base providers:} Maintaining domain-specific, machine-readable knowledge (regulatory rules, scientific methods, industry standards) used in PRD synthesis.
+    \item \textbf{Synthesis engine providers:} AI infrastructure for intent extraction, PRD synthesis, code generation, and evaluation cycle management.
+    \item \textbf{Data platform providers:} Maintaining accessible, well-cataloged data infrastructure over which synthesized software operates.
+    \item \textbf{Verification services:} Certifying that evaluation thresholds $\tau_{\text{out}}$, $\tau_{\text{prd}}$, $\tau_{\text{in}}$ are appropriately set and that synthesized software meets domain-specific standards.
+    \item \textbf{Intent consultancies:} Helping organizations formulate high-value intents, the ephemeral software analog of management consulting.
+\end{enumerate}
+
+\subsection{Governance Challenges}
+
+\subsubsection{Liability for Ephemeral Software}
+
+When software is generated, used, and discarded, traditional liability frameworks struggle. We propose a \concept{provenance-based liability model}: liability attaches to the component in the provenance chain that introduced the error. With three evaluation cycles, the provenance record now specifies whether the error originated in intent extraction (outer cycle failure), PRD formalization (intermediate cycle failure), or software synthesis (inner cycle failure), enabling more precise liability attribution.
+
+\subsubsection{Regulatory Compliance}
+
+Regulated industries require demonstrating what software was running when a given output was produced. The ephemeral software paradigm addresses this through:
+
+\begin{enumerate}[leftmargin=0.75in]
+    \item \textbf{PRD-based reproducibility:} Archived PRDs enable regeneration of functionally equivalent software without retaining the code itself. The PRD is the durable specification; the code is ephemeral.
+    \item \textbf{Evaluation score auditing:} The provenance record includes evaluation scores from all three cycles, providing an audit trail of alignment assurance.
+    \item \textbf{Regulatory archival override:} For specific regulated outputs, the disposition calculus is overridden to mandate software archival alongside PRDs.
+\end{enumerate}
+
+\subsubsection{Security of Generated Code}
+
+AI-generated code may contain vulnerabilities that human review would catch. Under the ephemeral software paradigm, where users do not review code (DP2), security must be ensured through sandboxed execution (DP6), automated security scanning, least-privilege data access constrained by the PRD's data access specifications, and immutable audit logs.
+
+\subsubsection{Data Governance}
+
+Because ephemeral software systems dynamically access heterogeneous data sources per PRD specifications, data governance becomes critical. The PRD's data source specifications provide a declarative record of intended data access, against which actual access can be audited. The system must enforce access controls, respect data residency and privacy regulations (e.g., GDPR), log all data access in the provenance record, and ensure that sensitive data accessed during execution is not retained after disposition.
+
+% =============================================================================
+% 8. EVALUATION AND EVOLUTION
+% =============================================================================
+\section{Evaluation Framework and Evolution Path}
+
+\subsection{Evaluation Criteria}
+
+\begin{table}[H]
+\centering
+\caption{Evaluation Criteria for Ephemeral Software}
+\label{tab:evaluation}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Criterion} & \textbf{Definition} & \textbf{Measurement} \\
+\midrule
+Intent fidelity & Result correctly fulfills expressed intent & User satisfaction; automated alignment scoring across three cycles \\
+\addlinespace
+Outer cycle accuracy & Extracted intent $\hat{I}$ faithfully represents $I$ & Semantic similarity score $\alpha_{\text{out}}$; clarification rate \\
+\addlinespace
+PRD cycle accuracy & PRD intents $\hat{I}_{\mathrm{PRD}}$ faithfully represent $I$ & Semantic similarity score $\alpha_{\text{prd}}$; PRD revision rate \\
+\addlinespace
+Inner cycle accuracy & Software $S$ satisfies PRD acceptance conditions & Test pass rate $\alpha_{\text{in}}$; resynthesis rate \\
+\addlinespace
+Synthesis speed & Time from intent to result delivery & Wall-clock time per complexity class; contribution of each phase \\
+\addlinespace
+Result correctness & Factual and computational accuracy & Error rate against reference outputs \\
+\addlinespace
+Data orchestration & Ability to acquire and integrate data from heterogeneous sources per PRD & Source coverage; data quality metrics \\
+\addlinespace
+Safety & Absence of harmful side effects & Security scans; resource audits; PRD access policy compliance \\
+\addlinespace
+Generality & Range of intents fulfillable & Coverage across intent taxonomies \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Paradigm Comparison}
+
+\begin{table}[H]
+\centering
+\caption{Paradigm Comparison}
+\label{tab:comparison}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimension} & \textbf{Custom Dev.} & \textbf{Package (ERP)} & \textbf{AI-Assisted Dev.} & \textbf{Ephemeral Software} \\
+\midrule
+Software durability & Permanent & Permanent & Permanent & Ephemeral \\
+Requirements artifact & Durable (SRS) & Vendor spec & Informal & Ephemeral PRD (often archived) \\
+Alignment mechanism & Human review & Vendor testing & Developer review & Three-cycle eval \\
+Who writes code & Developers & Vendor & Developer + AI & AI agents \\
+User role & Specifier & Configurator & Reviewer & Intent expresser \\
+Time to result & Months & Months & Days--weeks & Minutes--hours \\
+Maintenance & Continuous & Vendor updates & Continuous & Regenerate from PRD \\
+Data integration & Manual coding & Pre-built & Manual + AI & Auto-generated per PRD \\
+Artifact visibility & Full & Partial & Full & None (default) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Testable Propositions}
+
+\vspace{12pt}
+
+\proposmark{1} \normalfont For intents of moderate complexity, ephemeral software synthesis will produce results faster than AI-assisted development while maintaining comparable result quality.
+
+\vspace{12pt}
+
+\proposmark{2} \normalfont The total cost of ownership for recurring computational tasks will be lower under the ephemeral software paradigm with regeneration from archived PRDs than under traditional development with maintenance, when synthesis cost falls below a threshold determined by task complexity and change frequency.
+
+\vspace{12pt}
+
+\proposmark{3} \normalfont Ephemeral software adoption will follow a complexity gradient: simple analytical intents first, then structured domain tasks (e.g., regulatory reporting), then complex multi-system integrations.
+
+\vspace{12pt}
+
+\proposmark{4} \normalfont Users will express intents at higher levels of abstraction over time as they learn the system's capabilities and trust its synthesis quality.
+
+\vspace{12pt}
+
+\proposmark{5} \normalfont The intermediate (PRD) cycle will exhibit higher misalignment rates in regulated domains than in analytical domains, confirming that regulatory knowledge formalization is the binding constraint on PRD quality.
+
+\vspace{12pt}
+
+\proposmark{6} \normalfont Systems employing all three evaluation cycles will produce results with higher user-rated intent fidelity than systems that verify only at the final output stage, controlling for synthesis quality.
+
+\vspace{12pt}
+
+\proposmark{7} \normalfont The disposition calculus will converge toward increased software discard rates and increased PRD archive rates over time as synthesis costs decrease, leading to a steady state where the vast majority of software is ephemeral but PRD specifications accumulate as reusable domain assets.
+
+\vspace{12pt}
+
+\subsection{Evolution Path}
+
+\begin{table}[H]
+\centering
+\caption{Evolution Phases of Ephemeral Software}
+\label{tab:phases}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Phase} & \textbf{Horizon} & \textbf{Capability} & \textbf{Prerequisite} \\
+\midrule
+Phase 1: Intent-to-Script & 2024--2027 & Single-purpose scripts generated from intent; implicit PRD; outer and inner cycles only; limited data source integration & Current LLM capabilities; sandboxed execution \\
+\addlinespace
+Phase 2: Intent-to-Module & 2027--2032 & Explicit PRD synthesis and intermediate cycle evaluation; multi-component systems with heterogeneous data orchestration; automated three-cycle verification; disposition management & Domain knowledge bases; reliable multi-agent synthesis; data catalog standards; PRD template libraries \\
+\addlinespace
+Phase 3: Intent-to-System & 2032+ & Complete applications generated on demand from validated PRDs; full three-cycle governance; self-governing disposition; cross-intent PRD learning & Comprehensive knowledge infrastructure; PRD governance frameworks; institutional trust in evaluation cycles \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+Phase~1 is already emerging: AI coding agents generate scripts from natural language with implicit inner-cycle verification. Phase~2 requires the explicit PRD infrastructure and three-cycle alignment architecture described in our design theory. Phase~3 represents the full ephemeral software paradigm, where the distinction between ``using a computer'' and ``programming a computer'' dissolves and PRD libraries accumulate as domain-specific organizational assets.
+
+\subsection{The Declining Synthesis Cost Frontier}
+
+The evolution phases in Table~\ref{tab:phases} are driven by a fundamental economic dynamic: AI synthesis costs are declining while adaptation costs remain stable. As synthesis-from-PRD becomes cheaper, the adaptation crossover identified in Section~5.3 sweeps across domains, converting each from a ``reuse-viable'' to a ``regeneration-favored'' regime.
+
+Figure~\ref{fig:declining} models this dynamic by applying an exponential cost decline to regeneration-from-PRD costs (half-life of 3~years, consistent with observed compute cost trends) while holding adaptation costs constant at each domain's operating point. The crossover year---when regeneration becomes cheaper than adaptation---marks the year ephemeral software becomes the economically dominant strategy for that domain.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_declining_synthesis.pdf}
+\caption{AI synthesis cost decline and domain-specific crossover years. Solid lines show adaptation cost (constant); dashed lines show regeneration-from-PRD cost (declining with AI progress, half-life 3~years). Enterprise Financial and Business Analytics are already past the crossover: their high drift rates make adaptation more expensive than regeneration even at current synthesis costs. Scientific Computing crosses in 2028; Personal Productivity---where adaptation is cheapest---crosses last, in 2032.}
+\label{fig:declining}
+\end{figure}
+
+The results reveal a \textit{domain-sequenced transition} to the ephemeral software paradigm:
+
+\begin{itemize}[leftmargin=0.75in]
+    \item \textbf{High-drift domains first} (Enterprise Financial, Business Analytics): Already past the crossover. For these domains, the binding constraint is not synthesis cost but the availability of machine-readable domain knowledge (regulatory rules, data catalogs) enabling reliable PRD synthesis. This explains why adoption in these domains depends on Phase~2 capabilities (explicit PRD infrastructure) rather than on further cost reduction.
+    \item \textbf{Medium-drift domains next} (Scientific Computing, $\sim$2028): The crossover coincides with the Phase~2 horizon in Table~\ref{tab:phases}, suggesting that scientific computing will transition to ephemeral software as both synthesis cost and PRD infrastructure mature simultaneously.
+    \item \textbf{Low-drift domains last} (Personal Productivity, $\sim$2032): Paradoxically, the domain with the simplest software is the last to benefit from ephemeral software, because adaptation of simple code is so cheap that regeneration must become nearly free to compete. This domain transitions only in Phase~3.
+\end{itemize}
+
+\noindent
+Critically, adaptation cost does not decline with AI synthesis improvements. Understanding legacy code, tracing the intent behind existing implementation decisions, and modifying software to accommodate changed requirements are fundamentally different tasks from generating new code from a validated specification. This asymmetry---declining synthesis cost, stable adaptation cost---is the economic engine that drives the transition to ephemeral software across all domains, with the transition speed determined by each domain's drift rate.
+
+% =============================================================================
+% 9. DISCUSSION
+% =============================================================================
+\section{Discussion}
+
+\subsection{Theoretical Contributions}
+
+This paper makes three contributions to information systems theory.
+
+\textbf{First}, we introduce the \concept{ephemeral software paradigm}. By questioning the assumption that software is durable, we open a new conceptual space. This extends the digital artifact literature \citep{kallinikos2013ambivalent, yoo2012organizing} by identifying conditions under which digital artifacts become disposable: when generation from a validated PRD is cheaper than maintenance. The construct has implications beyond software; any designed artifact whose regeneration cost drops below its maintenance cost may become ephemeral.
+
+\textbf{Second}, we provide a \concept{design theory for intent-driven software synthesis and disposition governed by three nested evaluation cycles}. The key architectural insight is that alignment between human intent and computational output cannot be guaranteed by a single verification step at the end of the pipeline. Instead, it must be enforced at every level of abstraction: the outer cycle prevents misinterpretation of intent, the intermediate cycle prevents formalization drift in the PRD, and the inner cycle prevents implementation divergence from requirements. This three-cycle architecture is the principal mechanism by which the paradigm achieves trustworthy output without human code review.
+
+\textbf{Third}, we reframe the \concept{binding constraint} on computational automation. The common assumption is that AI synthesis capability is the bottleneck. Our analysis reveals that the binding constraints are \textit{intent formalization quality} (captured in the outer cycle evaluation), \textit{PRD validity} (captured in the intermediate cycle), and \textit{knowledge formalization} (the availability of domain knowledge in machine-readable form enabling reliable PRD synthesis). This redirects attention from AI code generation research to evaluation methodology, requirements engineering for AI-synthesized software, and knowledge infrastructure.
+
+\subsection{The PRD as a New Theoretical Object}
+
+A key contribution of our design theory is elevating the Product Requirements Document from an implicit intermediate to a first-class theoretical object with its own lifecycle, evaluation semantics, and disposition calculus. In traditional software engineering, requirements documents are precursors to the ``real'' artifact (the software) and are often discarded or allowed to drift from the implementation. Under ephemeral software, the PRD is the primary durable specification: it is validated against the original intent expression, it governs software synthesis, it provides the reference for inner cycle evaluation, and it accumulates as a reusable domain asset even when the software it specifies is discarded.
+
+This has implications for requirements engineering theory. The paradigm suggests that the long-standing challenge of requirements drift---specifications diverging from user intent as they are formalized---is addressable through automated re-extraction and evaluation (the intermediate cycle), not only through human review and iteration. It also suggests that the value of a well-formed requirements specification is highest not at initial development but at repeated synthesis: a validated PRD is an organizational asset whose value accrues through reuse.
+
+\subsection{Implications for the Nature of Programming}
+
+The ephemeral software paradigm implies a reconceptualization of programming itself. If ``programming'' means translating human intent into machine-executable instructions, then under this paradigm, \textit{expressing intent becomes programming}. The CFO who says ``generate our IFRS-compliant financial statements'' is programming in the literal sense: their utterance triggers a pipeline that extracts structured intent, synthesizes a validated PRD, generates a full accounting system, acquires data from dozens of sources, and delivers verified results.
+
+This dissolves the programmer/user distinction that has structured computing since its inception. It also challenges the IS field to reconsider its categories: if there is no ``system development'' in the traditional sense, what replaces the system development lifecycle? What does ``IT governance'' mean when software is ephemeral and PRDs are the primary specification assets?
+
+We suggest that the IS professional's role shifts from \textit{building and maintaining systems} to \textit{curating PRD libraries, governing data ecosystems, calibrating evaluation thresholds, and verifying results}. The valuable expertise becomes: (1)~encoding domain knowledge in machine-readable form to enable reliable PRD synthesis; (2)~maintaining accessible data infrastructure; (3)~formulating high-value intents; and (4)~governing the three-cycle evaluation pipeline.
+
+\subsection{Implications for Practice}
+
+For \textbf{software vendors}, ephemeral software threatens the license-and-maintenance model. If software is generated on demand from PRDs, there is no license to sell. Vendors must pivot to PRD template provision, knowledge base operation, synthesis engine operation, or verification services.
+
+For \textbf{enterprises}, ephemeral software promises dramatic cost reductions and unprecedented agility. However, it requires investment in (1)~data infrastructure (accessible, well-cataloged data is the fuel for synthesis), (2)~domain knowledge formalization (enabling reliable PRD synthesis), and (3)~evaluation threshold calibration (ensuring the three cycles enforce appropriate alignment standards for the domain).
+
+For \textbf{regulators}, ephemeral software creates urgency for Rules-as-Code initiatives. Machine-readable regulation becomes PRD synthesis infrastructure: the quality of the PRD produced for a regulatory reporting intent depends directly on the machine-readability of the relevant standards.
+
+For \textbf{educators}, the paradigm implies a shift from ``how to write code'' to ``how to express intent, validate requirements, evaluate results, and govern computation.''
+
+\subsection{Limitations}
+
+Our design theory is conceptual and has not been empirically validated. We assume continued improvement in AI synthesis capabilities and in automated evaluation methods for the outer and intermediate cycles; current semantic similarity methods may not achieve the reliability required for high-stakes domains. We focus on computational intents; many organizational needs involve social or creative dimensions that resist formalization. The governance framework is preliminary. There are risks of over-reliance on ephemeral software, creating ``computational opacity'' where results are produced but not understood. Design Principle~5 (Provenance Persistence) partially addresses this, but deeper organizational implications require study.
+
+\subsection{Research Agenda}
+
+\begin{enumerate}[leftmargin=0.75in]
+    \item \textbf{Outer cycle evaluation methods:} How should extracted intent $\hat{I}$ be compared to intent expression $I$? What semantic similarity measures are appropriate for different intent types?
+    \item \textbf{PRD synthesis quality:} How can the intermediate cycle detect formalization drift reliably? What PRD structures minimize drift risk?
+    \item \textbf{Inner cycle automation:} What automated verification methods suffice to replace human code review for PRD-specified acceptance conditions?
+    \item \textbf{PRD template libraries:} How should domain-specific PRD templates be curated, versioned, and governed as organizational assets?
+    \item \textbf{Multi-source data orchestration:} How can synthesized software reliably acquire, reconcile, and integrate data from heterogeneous sources specified in PRDs?
+    \item \textbf{Threshold calibration:} How should $\tau_{\text{out}}$, $\tau_{\text{prd}}$, and $\tau_{\text{in}}$ be set and adapted across domains and intent types?
+    \item \textbf{Disposition optimization:} How can the differential disposition calculus for software and PRDs be learned from usage data?
+    \item \textbf{Governance of ephemeral computation:} What institutional structures are needed for liability, audit, and compliance when software is routinely generated from PRDs and discarded?
+    \item \textbf{Empirical evaluation:} Prototype implementations and field studies comparing ephemeral software with traditional development across the three evaluation cycle dimensions.
+\end{enumerate}
+
+% =============================================================================
+% 10. CONCLUSION
+% =============================================================================
+\section{Conclusion}
+
+We have challenged a foundational assumption of computing: that software is a durable artifact to be built and maintained. We proposed the Ephemeral Software paradigm, in which software is synthesized on demand from human intent, mediated by a validated Product Requirements Document, orchestrates data acquisition from heterogeneous sources, produces results, and is disposed of---discarded by default, archived by exception.
+
+The design theory presented here (the ephemeral software paradigm, a three-cycle architecture with shared data and knowledge infrastructure, eight design principles, a formal synthesis pipeline with explicit PRD synthesis and evaluation stages, and a differential disposition calculus for software and PRDs) provides a rigorous framework for understanding and building intent-driven computational systems. The cross-domain analysis demonstrates broad applicability.
+
+The three nested evaluation cycles are the architectural heart of the paradigm. The outer (intent) cycle ensures that the system correctly extracts what the user expressed. The intermediate (PRD) cycle ensures that formalization of intent into requirements preserves the user's original expression without drift. The inner (software) cycle ensures that synthesized software satisfies the validated requirements. Together, they provide defense-in-depth alignment assurance without requiring human review of software artifacts.
+
+The central insight is that the cost of generating software from a validated PRD is not merely approaching zero---it is already negligible. At 2025 token prices, synthesizing an enterprise-scale application costs approximately \$56, declining at $\sim$60\% per year. This is 450$\times$ to 7{,}000$\times$ cheaper than adapting archived software using developer hours, and three to four orders of magnitude cheaper than annual software license fees. The token-to-developer-hour cost ratio is diverging exponentially: token costs decline while developer salaries grow. This divergence means that the rational relationship between humans and software has already inverted for simple domains and will invert for complex domains as AI synthesis reliability improves. Software ceases to be a product and becomes a process---a transient transformation from intent to result, mediated by a requirements specification that accumulates as a reusable domain asset. The binding constraints are not synthesis cost but intent formalization quality, PRD validity, synthesis reliability, and institutional trust in evaluation cycles.
+
+For the information systems research community, the ephemeral software paradigm opens fundamental questions about the nature of computation, the governance of alignment across levels of abstraction, and the institutional structures appropriate for a world in which software is as ephemeral as the intent that creates it while requirements specifications accumulate as the enduring organizational memory.
+
+The future of software is not better code. It is better intent, better requirements, and better alignment between the two. The transition from durable to ephemeral software is not a question of whether, but when---and for a growing class of applications, the answer is now.
+
+% =============================================================================
+% REFERENCES
+% =============================================================================
+\newpage
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}
