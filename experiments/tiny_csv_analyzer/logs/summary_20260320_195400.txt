@@ -1,0 +1,83 @@
+================================================================
+SYNTHESIS EXPERIMENT SUMMARY — Tiny CSV Analyzer
+================================================================
+Timestamp:      20260320_195400
+Start:          2026-03-20 19:54:00
+End:            2026-03-20 19:57:24
+Wall-clock:     204s (3.4 min)
+API duration:   177.9s
+Attempts:       5 / 5
+Total turns:    61
+Success:        NO
+
+DELIVERABLES
+------------
+Lines of code:  267
+Output files:   4
+
+TOKEN USAGE (aggregated across all 5 attempts)
+-------------------------------------------------------
+Input tokens:               41
+Output tokens:              9663
+Total tokens:               9704
+Cache read tokens:          553182
+Cache creation tokens:      34865
+
+COST
+----
+Actual API cost (reported):       $.73627725000000002
+Estimated (Sonnet 4 $3/$15):
+  Input:   $0
+  Output:  $.14
+  Total:   $.14
+
+================================================================
+COMPARISON WITH TABLE 2 ESTIMATES (Tiny CSV Analyzer)
+================================================================
+                    Measured        Estimated       Ratio
+                    --------        ---------       -----
+Input tokens        41          1512000       0%
+Output tokens       9663          1288000       .7%
+Total tokens        9704          2800000       .3%
+Cost (Sonnet 4)     $.14            $24            .5%
+
+Table 2 parameters:
+  Coding tasks:     4 (3 easy + 1 medium)
+  Cost/task:        $3.50
+  Implied tokens:   2800000 (at $8.52/M blended rate)
+
+Interpretation:
+  >100% = measured exceeds estimate (table underestimates)
+  <100% = measured below estimate (table overestimates)
+  Within 50-200% = reasonable agreement given ±2-5x uncertainty
+================================================================
+
+LOG FILES
+---------
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/errors_20260320_195400_attempt1.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/errors_20260320_195400_attempt2.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/errors_20260320_195400_attempt3.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/errors_20260320_195400_attempt4.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/errors_20260320_195400_attempt5.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pipeline_20260320_195400_attempt1.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pipeline_20260320_195400_attempt2.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pipeline_20260320_195400_attempt3.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pipeline_20260320_195400_attempt4.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pipeline_20260320_195400_attempt5.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pytest_20260320_195400_attempt1.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pytest_20260320_195400_attempt2.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pytest_20260320_195400_attempt3.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pytest_20260320_195400_attempt4.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pytest_20260320_195400_attempt5.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/run_20260320_195400_attempt1.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/run_20260320_195400_attempt2.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/run_20260320_195400_attempt3.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/run_20260320_195400_attempt4.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/run_20260320_195400_attempt5.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/stderr_20260320_195400_attempt1.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/stderr_20260320_195400_attempt2.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/stderr_20260320_195400_attempt3.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/stderr_20260320_195400_attempt4.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/stderr_20260320_195400_attempt5.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/summary_20260320_195400.txt
+================================================================

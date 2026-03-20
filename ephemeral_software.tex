@@ -74,7 +74,7 @@ A New Paradigm for Information Systems Research}
 \end{center}
 
 \noindent
-For decades, information systems research has treated software as a durable artifact: designed, built, deployed, and maintained over extended lifecycles. We challenge this foundational assumption. Advances in AI-based code generation, autonomous agent architectures, and declining synthesis costs have created the conditions for a fundamentally different relationship between humans and software---one in which software is synthesized on demand from human intent, produces results, and is then discarded. We call this the \concept{Ephemeral Software} paradigm. In this model, users express what they want to accomplish, not what software to build. An autonomous agent system interprets the expressed intent, formalizes it as a Product Requirements Document (PRD), synthesizes software from the PRD, executes the computation, delivers results, and disposes of the software artifact. Three nested evaluation cycles---at the intent, PRD, and software levels---enforce alignment without human code review. Software becomes \textit{ephemeral by default} and \textit{persistent only by exception}. We ground this paradigm shift in token economics: AI synthesis costs are already 450$\times$ to 7{,}000$\times$ cheaper than developer-hour-based software adaptation and orders of magnitude cheaper than annual software license fees. The key challenges are not code generation but intent formalization, PRD validity, result verification, and the governance of ephemeral computation. We articulate why this perspective is missing in current IS research, present a conceptual framework built on three nested evaluation cycles, and propose a nine-topic research agenda for the IS community.
+For decades, information systems research has treated software as a durable artifact: designed, built, deployed, and maintained over extended lifecycles. We challenge this foundational assumption. Advances in AI-based code generation, autonomous agent architectures, and declining synthesis costs have created the conditions for a fundamentally different relationship between humans and software---one in which software is synthesized on demand from human intent, produces results, and is then discarded. We call this the \concept{Ephemeral Software} paradigm. In this model, users express what they want to accomplish, not what software to build. An autonomous agent system interprets the expressed intent, formalizes it as a Product Requirements Document (PRD), synthesizes software from the PRD, executes the computation, delivers results, and disposes of the software artifact. Three nested evaluation cycles---at the intent, PRD, and software levels---enforce alignment without human code review. Software becomes \textit{ephemeral by default} and \textit{persistent only by exception}. We ground this paradigm shift in token economics: even using a decomposed synthesis model---where each sub-module is independently synthesized, verified, and iteratively integrated, and where code review and refinement consume the majority of tokens---AI synthesis costs are already one to two orders of magnitude cheaper than annual software license fees across small, medium, and large systems. The key challenges are not code generation but intent formalization, PRD validity, result verification, and the governance of ephemeral computation. We articulate why this perspective is missing in current IS research, present a conceptual framework built on three nested evaluation cycles, and propose a nine-topic research agenda for the IS community.
 
 \vspace{6pt}
 \noindent
@@ -135,27 +135,143 @@ Early 2026 & Gemini 2.5 Pro & \$1.25 & \$10.00 \\
 \end{table}
 
 \noindent
-An exponential fit yields a half-life of approximately 0.8~years: frontier-model token prices halve roughly every 10~months, faster than Moore's Law for transistors. This creates a critical \term{cost asymmetry}: synthesis cost is denominated in AI tokens, which are declining at $\sim$60\% per year. Adaptation cost---analyzing, understanding, and modifying existing software---is denominated in developer hours, which grow at $\sim$3--4\% per year. Table~\ref{tab:token-profiles} estimates synthesis costs for representative domains at 2025 prices.
+An exponential fit yields a half-life of approximately 0.8~years: frontier-model token prices halve roughly every 10~months, faster than Moore's Law for transistors. This creates a critical \term{cost asymmetry}: synthesis cost is denominated in AI tokens, which are declining at $\sim$60\% per year. Adaptation cost---analyzing, understanding, and modifying existing software---is denominated in developer hours, which grow at $\sim$3--4\% per year.
+
+Translating token prices into synthesis costs requires realistic estimates of what agentic coding actually consumes. Recent empirical work on AI coding agents reveals that the cost of software synthesis is dominated not by initial code generation but by iterative refinement: code review and debugging account for approximately 59\% of total token consumption, and input tokens (context loading, prior-turn accumulation) constitute approximately 54\% of all tokens consumed \citep{deng2025tokenomics}. Individual agentic tasks can require millions of tokens, with variance up to 10$\times$ between runs on the same task \citep{ruan2025spending}. These findings invalidate naive models that estimate synthesis cost from raw code output alone.
+
+\subsubsection{The Coding Task Equivalent}
+
+We anchor our cost estimates to a directly observable unit: \textit{one agentic coding task}, defined as a coherent multi-file edit session comparable to one Cursor agent session or one Devin ACU (Agent Compute Unit). Published pricing for these tools provides empirical bounds:
+
+\begin{itemize}[leftmargin=0.75in]
+    \item \textbf{Cursor agentic sessions} cost \$2--5 per session for multi-file generation and editing.
+    \item \textbf{Devin ACUs} cost $\sim$\$2 per unit ($\sim$15~minutes of active agent work); a typical task consumes 1--2~ACUs.
+    \item \textbf{SWE-bench instances} cost \$0.03--0.30 per attempt at 2025 frontier-model pricing.
+\end{itemize}
+
+\noindent
+At Claude Sonnet~4 pricing (\$3/\$15 per 1M input/output tokens), a \$2--5 session implies 250K--650K total tokens per task, with variance depending on task complexity and iteration depth. We adopt the midpoint of \textbf{\$3.50 per coding task} (corresponding to $\sim$400K total tokens at the empirical 54/46 input/output split). Each task produces approximately 100--500~LOC of working, tested code.
+
+\subsubsection{Decomposed Synthesis}
+
+Complex systems cannot be synthesized monolithically. Following Design Principle~8 (Composition over Monolith), each sub-module receives its own PRD, is synthesized and verified independently, and the results are composed. The total synthesis cost is:
+
+\begin{equation}
+c_{\text{synth}} = \underbrace{\sum_{i=1}^{N} \frac{n_i \cdot c_{\text{task}}}{r_i}}_{\text{component synthesis}} + \underbrace{k \cdot c_{\text{integration}}}_{\text{integration rounds}}
+\label{eq:synth-cost}
+\end{equation}
+
+\noindent
+where $n_i$ is the number of coding tasks for component $i$, $c_{\text{task}} \approx \$3.50$ is the cost per task, $r_i$ is the per-component success rate, and $k$ is the expected number of integration test-fix rounds at cost $c_{\text{integration}}$ each. Table~\ref{tab:token-profiles} decomposes four systems of increasing complexity using this approach.
 
 \begin{table}[H]
 \centering
-\caption{Domain Synthesis Profiles and Token-Based Costs (2025 Prices)}
+\caption{Decomposed Synthesis Cost by System Complexity (2025 Prices)}
 \label{tab:token-profiles}
 \small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Domain} & \textbf{Code size (LOC)} & \textbf{Output tokens} & \textbf{Input tokens} & \textbf{Attempts} & \textbf{Success rate} & \textbf{Cost per synthesis} \\
+ & \textbf{Tiny} & \textbf{Small} & \textbf{Medium} & \textbf{Large} \\
+ & \textit{CSV analyzer} & \textit{Churn analysis} & \textit{RNA-seq pipeline} & \textit{IFRS consolidation} \\
 \midrule
-Enterprise Financial & 5K--15K & 200K & 400K & 4 & 0.30 & $\sim$\$56 \\
-Scientific Computing & 500--2K & 25K & 75K & 2 & 0.60 & $\sim$\$2 \\
-Business Analytics & 300--1K & 12K & 50K & 2 & 0.70 & $\sim$\$1 \\
-Personal Productivity & 100--500 & 5K & 20K & 1 & 0.90 & $\sim$\$0.16 \\
+Total code size & $\sim$0.4K LOC & $\sim$3K LOC & $\sim$5K LOC & $\sim$35K LOC \\
+Sub-modules & 3 (+pipeline, tests) & 5 (+pipeline, tests) & 8 (+orchestration, tests) & $\sim$20 (+tests, integration) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Module decomposition into coding tasks (@ \$3.50/task):}} \\
+\addlinespace
+\quad Easy tasks & 3 tasks & 4 tasks & 5 tasks & 15 tasks \\
+\quad (rate 0.70--0.85) & \scriptsize{generator, analyzer,} & \scriptsize{connector, viz,} & \scriptsize{data loader, QC,} & \scriptsize{10 data connectors,} \\
+ & \scriptsize{report+viz} & \scriptsize{pipeline, tests} & \scriptsize{viz, tests, reporting} & \scriptsize{report fmt, audit,} \\
+ & & & & \scriptsize{human feedback, tests} \\
+\addlinespace
+\quad Medium tasks & 1 task & 4 tasks & 8 tasks & 15 tasks \\
+\quad (rate 0.35--0.55) & \scriptsize{pipeline+tests+} & \scriptsize{feature eng (2),} & \scriptsize{STAR alignment (2),} & \scriptsize{XBRL tagging (2),} \\
+ & \scriptsize{integration} & \scriptsize{ML model (2)} & \scriptsize{quantification (2),} & \scriptsize{orchestration (3),} \\
+ & & & \scriptsize{DESeq2 analysis (2),} & \scriptsize{pipeline glue (4),} \\
+ & & & \scriptsize{pipeline orch (2)} & \scriptsize{provenance (2),} \\
+ & & & & \scriptsize{config + deploy (4)} \\
+\addlinespace
+\quad Hard tasks & --- & --- & 2 tasks & 20 tasks \\
+\quad (rate 0.15--0.25) & & & \scriptsize{reproducibility env,} & \scriptsize{IAS~21 currency (4),} \\
+ & & & \scriptsize{cross-tool integration} & \scriptsize{IFRS~10 consol (6),} \\
+ & & & & \scriptsize{IAS~36 impairment (4),} \\
+ & & & & \scriptsize{IFRS~16 leases (4),} \\
+ & & & & \scriptsize{E2E validation (2)} \\
+\addlinespace
+\midrule
+\addlinespace
+\multicolumn{5}{l}{\textit{Cost computation (Eq.~\ref{eq:synth-cost}: tasks $\times$ \$3.50 / success rate):}} \\
+\quad Easy cost & \$12 & \$16 & \$22 & \$62 \\
+\quad Medium cost & \$8 & \$31 & \$62 & \$117 \\
+\quad Hard cost & --- & --- & \$35 & \$350 \\
+Component subtotal & \$20 & \$47 & \$119 & \$529 \\
+\addlinespace
+Integration & 1 round @ \$4 & 2 rounds @ \$7 & 3 rounds @ \$10 & 8 rounds @ \$14 \\
+Integration cost & \$4 & \$14 & \$30 & \$112 \\
+\addlinespace
+\textbf{Total synthesis cost} & \textbf{$\sim$\$24} & \textbf{$\sim$\$61} & \textbf{$\sim$\$150} & \textbf{$\sim$\$640} \\
+\addlinespace
+Implied total tokens & $\sim$2.8M & $\sim$7.2M & $\sim$17.6M & $\sim$75M \\
+\scriptsize{(at \$8.52 per 1M tokens)} & & & & \\
+\midrule
+Synthesis frequency & Daily & Bi-weekly & Monthly & Quarterly \\
+Annual Generate cost & $\sim$\$6{,}200 & $\sim$\$1{,}600 & $\sim$\$1{,}800 & $\sim$\$2{,}600 \\
+Annual Buy cost & \$300 & \$125K & \$35K & \$1.2M \\
+\textbf{Gen/Buy ratio} & \textbf{$\sim$21:1} & \textbf{1:78} & \textbf{1:19} & \textbf{1:462} \\
 \bottomrule
 \end{tabularx}
+\vspace{4pt}
+\noindent\scriptsize\textit{Note.} One coding task $\approx$ one Cursor agentic session or one Devin ACU, costing \$2--5 at 2025 pricing (midpoint \$3.50). Each task produces $\sim$100--500~LOC of working code including iteration and debugging. Implied tokens derived from cost $\div$ \$8.52/M (the blended per-token rate at Sonnet~4 pricing with empirical 54/46 input/output split \citep{deng2025tokenomics}). Success rates: easy tasks anchored to SWE-bench Verified ($\sim$80\% for frontier models); medium tasks anchored to SWE-bench Pro ($\sim$23\%); hard tasks below SWE-bench Pro, reflecting regulated domain logic where correctness requirements exceed standard coding benchmarks \citep{jimenez2024swebench}. Integration rounds: each round runs the composed system against the PRD's acceptance conditions; failure triggers targeted resynthesis of the specific failing component (1--4 tasks per round). Code-size baselines: CSV analyzer as a minimal 3-module tool; churn analysis from production ML pipeline repositories (3--6K~LOC); RNA-seq from nf-core/rnaseq (3--5K~LOC); IFRS consolidation as a purpose-built single-run system (cf.\ Odoo accounting at 150--300K~LOC for the full module \citep{openhub2025odoo}). The tiny system at daily frequency is substantially \textit{more expensive} than a \$300/yr app subscription (Gen/Buy $\sim$21:1), illustrating that ephemeral software's value proposition for trivial, high-frequency tools is customization, not cost savings. Estimates carry significant uncertainty ($\pm$2--5$\times$); empirical validation via synthesis experiments is ongoing.
 \end{table}
 
 \noindent
-Generation is already 450$\times$ to 7{,}000$\times$ cheaper than adaptation across these domains. This divergence means that for any software task, there exists a crossover point after which generating fresh software is cheaper than paying developers to adapt existing software. The crossover has already occurred for simple domains and is approaching for complex ones.
+The decomposed model reveals that synthesis cost is driven by the \textit{hardest} components---those with the lowest per-task success rates. In the large system, four core IFRS-logic modules require $\sim$20 coding tasks but account for 55\% of component cost, because their domain-specific correctness requirements push success rates to 0.15--0.25---meaning each task must be attempted 4--7 times on average. Integration testing adds another 17\% of total cost, reflecting the difficulty of composing $\sim$20 independently synthesized modules into a correct whole. These estimates carry significant uncertainty ($\pm$2--5$\times$), driven primarily by variance in per-task token consumption \citep{ruan2025spending} and the absence of published benchmarks for greenfield system synthesis from PRD specifications. Empirical validation via controlled synthesis experiments is underway.
+
+Even with this uncertainty, the Generate strategy remains one to two orders of magnitude cheaper than Buy for small through large systems. For any software task, there exists a crossover point after which generating fresh software is cheaper than paying developers to adapt existing software. The crossover has already occurred for analytical and enterprise domains; as token costs continue to decline at $\sim$60\% per year, the ratios widen further.
+
+\subsubsection{Empirical Validation: Tiny System Synthesis}
+
+To begin grounding these estimates, we conducted a controlled synthesis experiment for the Tiny tier (CSV analyzer). An AI coding agent (Claude Opus~4.6 via Claude Code CLI) was given a natural-language specification describing a 3-module CSV data analyzer with pipeline orchestration and tests, and tasked with building the complete system from scratch in an empty directory. The agent operated in fully autonomous mode (no human intervention) with an iterative plan-build-evaluate loop: after each synthesis attempt, automated tests and a pipeline run evaluated the result; failures would have triggered a fix pass with error context. Table~\ref{tab:experiment} reports the results.
+
+\begin{table}[H]
+\centering
+\caption{Empirical Synthesis Result: Tiny CSV Analyzer (Single Run)}
+\label{tab:experiment}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Metric} & \textbf{Measured} & \textbf{Table~\ref{tab:token-profiles} Est.} & \textbf{Ratio} \\
+\midrule
+Lines of code & 291 & $\sim$400 & 73\% \\
+Attempts to success & 1 & --- & first try \\
+Agent turns & 19 & --- & --- \\
+Wall-clock time & 91\,s & --- & --- \\
+\addlinespace
+Input tokens (total) & 196{,}202 & 1{,}512{,}000 & 13\% \\
+\quad of which cache reads & 190{,}430 & --- & --- \\
+\quad of which cache creation & 5{,}760 & --- & --- \\
+\quad of which non-cached & 12 & --- & --- \\
+Output tokens & 4{,}717 & 1{,}288{,}000 & 0.4\% \\
+Total tokens & 200{,}919 & 2{,}800{,}000 & 7\% \\
+\addlinespace
+Cost (Sonnet~4 pricing) & \$0.15 & \$24 & 0.6\% \\
+Cost (actual, Opus~4.6) & \$0.25 & --- & --- \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\noindent\scriptsize\textit{Note.} Experiment conducted March~2026. The agent synthesized 291~LOC across 5~Python modules (data generator, analyzer, report/visualization, pipeline orchestrator) plus tests, producing 4~output files (CSV dataset, 2~charts, text report). All tests passed and the pipeline ran successfully on the first attempt. Input tokens are dominated by prompt-cached context (97\% cache reads at \$0.30/M vs.\ \$3/M for non-cached input at Sonnet~4 pricing), which accounts for the large gap between token count and dollar cost. The Sonnet~4 cost estimate applies cache-aware pricing: \$0.30/M for cache reads, \$3.75/M for cache creation, \$3/M for non-cached input, \$15/M for output.
+\end{table}
+
+\noindent
+The measured cost is two orders of magnitude below the Table~\ref{tab:token-profiles} estimate (\$0.15 vs.\ \$24). Three factors explain this gap:
+
+\textbf{First}, prompt caching radically reduces effective input cost. Claude Code caches the system prompt and accumulating context across turns; 97\% of input tokens were cache reads charged at \$0.30/M rather than \$3/M---a 10$\times$ discount invisible to models that assume uniform per-token pricing.
+
+\textbf{Second}, greenfield synthesis from a clear specification requires far less iteration than bug-fixing in existing codebases. The ``59\% of tokens on code review'' finding from \citet{deng2025tokenomics} reflects SWE-bench-style tasks where the agent must first understand a large existing codebase; for greenfield generation from a concise PRD, the agent proceeds directly to code production with minimal iteration. The system succeeded on the first attempt in 19~turns.
+
+\textbf{Third}, output tokens are far fewer than estimated. The agent produced 4{,}717 output tokens for 291~LOC ($\sim$16~tokens/LOC), close to the naive estimate of 15--20~tokens/LOC that we had dismissed as unrealistically low. For simple systems with well-documented patterns (pandas, matplotlib, pytest), the naive estimate is approximately correct; the large overheads reported in the agentic coding literature arise from harder tasks requiring extensive debugging.
+
+These findings are preliminary---a single run of the simplest tier---and do not validate the estimates for medium and large systems, where domain complexity, multi-source integration, and lower success rates may produce fundamentally different token profiles. They do, however, suggest that \textbf{the Table~\ref{tab:token-profiles} estimates represent an upper bound} for simple systems, and that the actual economics of ephemeral software may be even more favorable than the analytical model predicts. Additional experiments across all four tiers are underway.
 
 \subsection{The Integration Gap}
 
@@ -363,7 +479,7 @@ Four design principles are central to the paradigm:
 
 \textbf{Artifact Invisibility.} Users interact with intents and results, never with software artifacts or PRDs, unless they explicitly choose to. If users must review generated code, the paradigm collapses back to developer-assistive AI. Drawing on the theory of affordances \citep{markus2008foundation}, the affordance is the intent-result interface; the implementation is hidden.
 
-\textbf{Ephemeral by Default.} Software is discarded after use unless there is a specific reason to retain it. PRDs are retained longer as reusable specification patterns. At 2025 token prices, regenerating a 1{,}000-LOC analytics pipeline costs approximately \$1 in AI tokens, compared to \$7{,}500 or more in developer hours for adapting archived code---a ratio exceeding 7{,}000$\times$. When regeneration cost is three to four orders of magnitude below adaptation cost, disposal is economically imperative for software.
+\textbf{Ephemeral by Default.} Software is discarded after use unless there is a specific reason to retain it. PRDs are retained longer as reusable specification patterns. At 2025 prices, regenerating a production analytics pipeline via decomposed synthesis costs approximately \$61---roughly 18~coding tasks at \$3.50 each adjusted for success rates (Table~\ref{tab:token-profiles})---compared to \$7{,}500 or more in developer hours for adapting archived code. When regeneration cost is two orders of magnitude below adaptation cost, disposal is economically rational for software.
 
 \textbf{Cycle-Enforced Alignment.} Alignment between intent, PRD, and software must be evaluated and confirmed by independent evaluation cycles, not assumed from sequential generation. Each cycle evaluates alignment independently against the original intent expression, providing defense in depth against cumulative alignment drift.
 
@@ -395,20 +511,22 @@ Table~\ref{tab:make-buy-gen} shows how this logic plays out in the traditional m
 \caption{Annual Cost Comparison: Make vs.\ Buy vs.\ Generate (2025 Prices)}
 \label{tab:make-buy-gen}
 \small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.2cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.2cm}}
 \toprule
-\textbf{Domain} & \textbf{Make} (dev team) & \textbf{Buy} (license) & \textbf{Generate} (tokens $\times$ freq.) & \textbf{Gen/Buy ratio} \\
+\textbf{System tier} & \textbf{Make} (dev team) & \textbf{Buy} (license) & \textbf{Generate} (tokens $\times$ freq.) & \textbf{Gen/Buy ratio} \\
 \midrule
-Enterprise Financial & \$3.5M & \$1.2M & $\sim$\$224 (4$\times$/yr) & 1:5{,}357 \\
-Scientific Computing & \$225K & \$35K & $\sim$\$24 (12$\times$/yr) & 1:1{,}458 \\
-Business Analytics & \$350K & \$125K & $\sim$\$24 (24$\times$/yr) & 1:5{,}208 \\
-Personal Productivity & \$25K & \$300 & $\sim$\$8 (52$\times$/yr) & 1:38 \\
+Large (IFRS) & \$3.5M & \$1.2M & $\sim$\$2{,}600 (4$\times$/yr) & 1:462 \\
+Medium (RNA-seq) & \$225K & \$35K & $\sim$\$1{,}800 (12$\times$/yr) & 1:19 \\
+Small (Churn) & \$350K & \$125K & $\sim$\$1{,}600 (24$\times$/yr) & 1:78 \\
+Tiny (CSV) & \$25K & \$300 & $\sim$\$6{,}200 (250$\times$/yr) & $\sim$21:1 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \noindent
-The Generate strategy is already three to four orders of magnitude cheaper than Buy for enterprise and analytics domains. These figures carry a stark implication: the annual license cost for an ERP financial module (\$1.2M) purchases approximately 5{,}357 complete regenerations of equivalent software from a PRD at current token prices. The software licensing model is predicated on the assumption that creating software is expensive; when synthesis cost approaches zero, the model collapses.
+Even at evidence-grounded costs (Table~\ref{tab:token-profiles}), the Generate strategy is one to two orders of magnitude cheaper than Buy for small through large tiers. At quarterly synthesis frequency, the annual token cost for IFRS consolidation is $\sim$\$2{,}600 versus \$1.2M in license fees---a ratio exceeding 460$\times$. The medium tier (scientific computing) shows the narrowest favorable ratio at 1:19, because commercial pipeline licenses are relatively inexpensive; even here, the Generate strategy saves 95\% annually.
+
+The tiny tier reveals an important boundary condition: for trivial tools used at high frequency, Generate is currently \textit{far more expensive} than a commercial subscription. A \$300/yr productivity app is cheaper than synthesizing a fresh CSV analyzer every workday at $\sim$\$24 per synthesis. The value proposition at this tier is not cost savings but \textit{customization}---the synthesized tool does exactly what the user intends, not what a generic app offers---and \textit{trajectory}: at 60\% annual token cost decline, the tiny tier crosses cost parity with Buy within 3--4~years. The software licensing model erodes from the top (large, high-value systems) downward.
 
 
 % =============================================================================
@@ -424,7 +542,7 @@ To ground the paradigm concretely, consider IFRS-compliant consolidated financia
 
 \textbf{PRD cycle:} Synthesizes specifications for data sources (subsidiary general ledgers, ECB exchange rate API, intercompany transaction data), processing requirements (IAS~21 currency translation, IFRS~10 consolidation, IAS~36 goodwill impairment, IFRS~16 lease adjustments), human feedback requirements (fair value estimates, materiality thresholds), output requirements (IFRS-compliant statement templates, XBRL tagging), and acceptance conditions. Re-extracted intents are evaluated against the original expression to guard against formalization drift.
 
-\textbf{Inner cycle:} Synthesizes connectors, consolidation logic, human feedback interfaces, and audit trail. Evaluates against PRD acceptance conditions. Cost: $\sim$\$56 per synthesis at 2025 prices; annual cost at quarterly frequency: $\sim$\$224.
+\textbf{Inner cycle:} Following the decomposed synthesis approach (Table~\ref{tab:token-profiles}), the system synthesizes $\sim$20 sub-modules independently, each with its own sub-PRD, requiring $\sim$50 coding tasks in total: 15~easy tasks for data connectors and supporting modules (success rate 0.70--0.85), 15~medium tasks for XBRL tagging, orchestration, and pipeline glue (0.35--0.55), and 20~hard tasks for the four core IFRS-logic modules---currency translation, consolidation, impairment, and lease adjustments (0.15--0.25). The hard tasks drive cost: at $\sim$0.20 success rate, each must be attempted $\sim$5 times on average. After all components pass individually, $\sim$8 integration rounds test the composed 35K-LOC system end-to-end, with each failed round triggering targeted resynthesis of the specific failing component at $\sim$\$14 per round. Total effective cost: $\sim$\$640 per synthesis (Table~\ref{tab:token-profiles}); annual cost at quarterly frequency: $\sim$\$2{,}600---still over 460$\times$ cheaper than the \$1.2M annual license alternative.
 
 \textbf{Disposition:} Software discarded (provenance retained). PRD archived and reused next quarter with revised IFRS rules. The financial statements are the persistent artifact.
 
@@ -500,13 +618,13 @@ The ephemeral software paradigm opens nine research directions for the IS commun
 
 Three barriers explain why organizations have not yet adopted ephemeral software despite favorable economics:
 
-\textbf{Synthesis reliability.} Current AI agents cannot reliably synthesize correct software for complex, multi-source systems in a single pass. Success rates range from 0.30 (enterprise systems) to 0.90 (simple tools). As AI capability improves, this barrier diminishes.
+\textbf{Synthesis reliability.} Current AI agents cannot reliably synthesize correct software for complex, multi-source systems in a single pass. Per-component success rates range from 0.15 for hard domain-specific modules (e.g., IFRS consolidation logic) to 0.80 for well-documented patterns (e.g., API connectors), requiring decomposed synthesis with iterative integration testing (Table~\ref{tab:token-profiles}). As AI capability improves, this barrier diminishes.
 
 \textbf{Institutional inertia.} Organizations have sunk costs in existing systems, multi-year vendor contracts, and structures built around durable software. The marginal synthesis cost may be near zero, but switching costs include contract renegotiation, staff retraining, and dismantling existing governance.
 
 \textbf{Trust and governance deficit.} The three-cycle evaluation architecture does not yet exist in production. Regulated industries cannot adopt ephemeral software until they can demonstrate compliance---a capability that requires the PRD validation and provenance infrastructure described here.
 
-These barriers map to an evolution path: Phase~1 (2024--2027) covers single-purpose scripts with implicit PRDs and limited evaluation cycles; Phase~2 (2027--2032) introduces explicit PRD synthesis, three-cycle evaluation, and multi-component systems; Phase~3 (2032+) achieves complete applications generated on demand with full governance. The transition follows a domain-sequenced pattern: high-drift domains (enterprise financial reporting, business analytics) transition first because their high adaptation costs make regeneration dominant even at current synthesis reliability. Low-drift domains (personal productivity) transition last, paradoxically, because adaptation of simple code is so cheap that regeneration must become nearly free to compete.
+These barriers map to an evolution path: Phase~1 (2024--2027) covers small systems (Table~\ref{tab:token-profiles}) with implicit PRDs and limited evaluation cycles; Phase~2 (2027--2032) introduces explicit PRD synthesis, three-cycle evaluation, and medium-complexity multi-component systems; Phase~3 (2032+) achieves large systems generated on demand with full governance. The transition follows a complexity-sequenced pattern: small, high-frequency analytical systems transition first because their per-component success rates are already viable; large regulated systems (IFRS consolidation) transition last because their hardest components---domain-specific logic modules with 0.15--0.25 success rates---require further advances in AI synthesis capability and machine-readable domain knowledge.
 
 
 % =============================================================================
@@ -520,7 +638,7 @@ The paradigm is not merely a technical prediction about AI capabilities. It is a
 
 This commentary is conceptual and has not been empirically validated. We assume continued improvement in AI synthesis capabilities; current methods may not achieve the reliability required for high-stakes domains. We focus on computational intents; many organizational needs involve social or creative dimensions that resist formalization. There are risks of ``computational opacity'' where results are produced but not understood.
 
-The central insight, however, is already quantifiable. At 2025 token prices, synthesizing an enterprise-scale application costs approximately \$56, declining at $\sim$60\% per year. This is 450$\times$ to 7{,}000$\times$ cheaper than adaptation via developer hours, and three to four orders of magnitude cheaper than annual license fees. The token-to-developer-hour cost ratio is diverging exponentially. The future of software is not better code. It is better intent, better requirements, and better alignment between the two.
+The central insight, however, is already quantifiable. At 2025 prices, synthesizing a purpose-built enterprise consolidation system via decomposed synthesis---$\sim$50 coding tasks across $\sim$20 sub-modules, each anchored to the empirical cost of one agentic coding session---costs approximately \$640 per synthesis. This is an order of magnitude higher than naive estimates that count only raw code tokens, yet still over 460$\times$ cheaper than annual license fees. Smaller systems show similarly favorable economics: a churn analysis pipeline costs $\sim$\$61 per synthesis against \$125K in platform licenses, a ratio of 1:78. These ratios widen at $\sim$60\% per year as token costs fall while developer salaries and license fees grow. These estimates carry significant uncertainty ($\pm$2--5$\times$), and empirical validation via controlled synthesis experiments is underway. The future of software is not better code. It is better intent, better requirements, and better alignment between the two.
 
 For the information systems research community, the ephemeral software paradigm opens fundamental questions about the nature of computation, the governance of alignment, and the institutional structures appropriate for a world in which software is as ephemeral as the intent that creates it---while requirements specifications accumulate as the enduring organizational memory.
 

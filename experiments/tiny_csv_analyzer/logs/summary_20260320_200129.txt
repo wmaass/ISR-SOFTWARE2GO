@@ -1,0 +1,71 @@
+================================================================
+SYNTHESIS EXPERIMENT SUMMARY — Tiny CSV Analyzer
+================================================================
+Timestamp:      20260320_200129
+Start:          2026-03-20 20:01:36
+End:            2026-03-20 20:03:07
+Wall-clock:     91s (1.5 min)
+API duration:   78.7s
+Attempts:       1 / 5
+Total turns:    19
+Success:        YES
+
+DELIVERABLES
+------------
+Lines of code:  291
+Output files:   4
+
+TOKEN USAGE (aggregated across all 1 attempts)
+-------------------------------------------------------
+Input tokens (non-cached):  12
+Cache read tokens:          190430
+Cache creation tokens:      5760
+REAL INPUT (sum of above):  196202
+Output tokens:              4717
+REAL TOTAL:                 200919
+
+COST
+----
+Actual API cost (reported):       $.24919999999999998
+Estimated at Sonnet 4 pricing:
+  Non-cached input ($3/M):       $0
+  Cache read ($0.30/M):          $.0571
+  Cache creation ($3.75/M):      $.0216
+  Output ($15/M):                $.0707
+  TOTAL:                          $.1494
+
+================================================================
+COMPARISON WITH TABLE 2 ESTIMATES (Tiny CSV Analyzer)
+================================================================
+
+                    Measured        Estimated       Measured/Est.
+                    --------        ---------       -------------
+Input tokens        196202          1512000       12.9%
+Output tokens       4717          1288000       .3%
+Total tokens        200919          2800000       7.1%
+Cost (Sonnet 4)     $.1494            $24            .6%
+
+Table 2 parameters:
+  Coding tasks:     4 (3 easy + 1 medium)
+  Cost/task:        $3.50
+  Implied tokens:   2800000 (at $8.52/M blended rate)
+
+Interpretation:
+  >100% = measured EXCEEDS estimate (table underestimates)
+  <100% = measured BELOW estimate (table overestimates)
+  Within 50-200% = reasonable given stated ±2-5x uncertainty
+
+Note: "Real input" = non-cached + cache_read + cache_creation.
+Claude Code uses prompt caching aggressively, so most input tokens
+appear as cache_read (charged at $0.30/M instead of $3/M for Sonnet 4).
+This makes the dollar cost much lower than the token count implies.
+================================================================
+
+LOG FILES
+---------
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pipeline_20260320_200129_attempt1.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/pytest_20260320_200129_attempt1.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/run_20260320_200129_attempt1.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/stderr_20260320_200129_attempt1.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/summary_20260320_200129.txt
+================================================================
