@@ -1,0 +1,3 @@
+/Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/workspace/csv_profiler.py:143: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  parsed = pd.to_datetime(series, errors="coerce").dropna().sort_values()
+Report written to /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/workspace/output/profile_report.txt

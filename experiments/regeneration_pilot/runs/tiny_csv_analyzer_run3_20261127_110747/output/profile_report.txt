@@ -1,0 +1,82 @@
+================================================================
+DATA PROFILING REPORT
+================================================================
+File: hotel_bookings_eval.csv  |  Rows: 2,999  |  Columns: 17
+
+COLUMN PROFILE
+--------------
+hotel                      type: categorical         nulls: 0 (0.0%)    unique: 2   values: [City Hotel, Resort Hotel]
+is_canceled                type: boolean             nulls: 0 (0.0%)    true: 1095 (36.5%)
+lead_time                  type: integer             nulls: 0 (0.0%)    unique: 389
+                           mean: 105.24  std: 106.77  min: 0.00  max: 629.00
+                           skew: 1.29 (right-skewed)  kurtosis: 1.47  normality: non-normal (p=0.0000)
+arrival_date_year          type: encoded_categorical nulls: 0 (0.0%)    unique: 3   values: [2015, 2016, 2017]
+                           (integer column with <10 unique values — likely categorical)
+arrival_date_month         type: categorical         nulls: 0 (0.0%)    unique: 12   values: [April, August, December, February, January, July, June, March, May, November, October, September]
+stays_in_week_nights       type: integer             nulls: 0 (0.0%)    unique: 17
+                           mean: 2.50  std: 1.92  min: 0.00  max: 34.00
+                           skew: 3.00 (heavy-tailed)  kurtosis: 28.93  normality: non-normal (p=0.0000)
+adults                     type: encoded_categorical nulls: 0 (0.0%)    unique: 5   values: [0, 1, 2, 3, 4]
+                           (integer column with <10 unique values — likely categorical)
+children                   type: numeric             nulls: 0 (0.0%)    unique: 3
+                           mean: 0.10  std: 0.39  min: 0.00  max: 2.00
+                           skew: 3.94 (heavy-tailed)  kurtosis: 14.81  normality: non-normal (p=0.0000)
+meal                       type: categorical         nulls: 0 (0.0%)    unique: 5   values: [BB, FB, HB, SC, Undefined]
+country                    type: categorical         nulls: 14 (0.5%)    unique: 78   top 10: [PRT(1251), GBR(292), FRA(241), DEU(202), ESP(198), ITA(94), IRL(79), BEL(69), BRA(52), NLD(49)]
+market_segment             type: categorical         nulls: 0 (0.0%)    unique: 7   values: [Aviation, Complementary, Corporate, Direct, Groups, Offline TA/TO, Online TA]
+is_repeated_guest          type: boolean             nulls: 0 (0.0%)    true: 92 (3.1%)
+adr                        type: numeric             nulls: 0 (0.0%)    unique: 986
+                           mean: 101.15  std: 48.52  min: 0.00  max: 367.00
+                           skew: 0.98 (right-skewed)  kurtosis: 1.91  normality: non-normal (p=0.0000)
+total_of_special_requests  type: encoded_categorical nulls: 0 (0.0%)    unique: 5   values: [0, 1, 2, 3, 4]
+                           (integer column with <10 unique values — likely categorical)
+reservation_status_date    type: datetime            nulls: 0 (0.0%)    range: 2014-10-17 – 2017-09-10
+                           gaps: 275 missing dates
+agent                      type: numeric             nulls: 418 (13.9%)    unique: 167
+                           mean: 87.43  std: 110.13  min: 1.00  max: 531.00
+                           skew: 1.05 (right-skewed)  kurtosis: -0.09  normality: non-normal (p=0.0000)
+company                    type: numeric             nulls: 2823 (94.1%)    unique: 83
+                           mean: 197.03  std: 142.37  min: 9.00  max: 525.00
+                           skew: 0.55 (right-skewed)  kurtosis: -0.74  normality: non-normal (p=0.0000)
+
+CORRELATION MATRIX (numeric columns, |r| > 0.8 flagged)
+--------------------------------------------------------
+                                            lead_time         arrival_date_year      stays_in_week_nights                    adults                  children                       adr total_of_special_requests                     agent                   company
+lead_time                                       1.000                     0.134                     0.133                     0.069                    -0.088                    -0.062                    -0.146                    -0.116                     0.024
+arrival_date_year                               0.134                     1.000                    -0.013                     0.154                     0.078                     0.268                     0.132                    -0.003                     0.095
+stays_in_week_nights                            0.133                    -0.013                     1.000                     0.128                     0.014                     0.120                     0.128                    -0.040                     0.007
+adults                                          0.069                     0.154                     0.128                     1.000                     0.006                     0.298                     0.066                    -0.050                     0.067
+children                                       -0.088                     0.078                     0.014                     0.006                     1.000                     0.267                     0.203                    -0.022                    -0.004
+adr                                            -0.062                     0.268                     0.120                     0.298                     0.267                     1.000                     0.118                     0.014                     0.072
+total_of_special_requests                      -0.146                     0.132                     0.128                     0.066                     0.203                     0.118                     1.000                    -0.046                     0.029
+agent                                          -0.116                    -0.003                    -0.040                    -0.050                    -0.022                     0.014                    -0.046                     1.000                    -0.061
+company                                         0.024                     0.095                     0.007                     0.067                    -0.004                     0.072                     0.029                    -0.061                     1.000
+
+
+DUPLICATES
+----------
+Exact duplicate rows: 164 (5.5%)
+Near-duplicates (match on all columns except one): 14 (0.5%)
+Example:
+  Row 365 and Row 396 differ only in 'lead_time' (278 vs 279)
+
+ANOMALIES
+---------
+Outliers detected (IQR method):
+  lead_time: 68 rows (2.3%) — values below -197.00 or above 379.00
+  stays_in_week_nights: 88 rows (2.9%) — values below -2.00 or above 6.00
+  children: 219 rows (7.3%) — values below 0.00 or above 0.00
+  adr: 111 rows (3.7%) — values below -17.50 or above 210.50
+
+Null-containing cells: 3255 (6.4%)
+
+DATA QUALITY SCORECARD
+----------------------
+  Completeness:   93.6%   (1 − null cells / total cells)
+  Uniqueness:     94.5%   (1 − duplicate rows / total rows)
+  Consistency:    100.0%   (columns where inferred type matches >95% of values)
+  Composite:      96.0%
+
+Report generated: 2026-11-27 11:11:19
+
+Self-verification: PASSED (all columns present, null counts consistent, scores consistent)

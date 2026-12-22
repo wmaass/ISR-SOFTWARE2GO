@@ -1,0 +1,8 @@
+order_id,customer_email,return_reason,refund_amount,return_date
+1003,charlie@example.com,defective,8700.25,2023-02-01
+1006,eve@example.com,wrong_item,9800.00,2023-02-05
+1009,hank@example.com,not_as_described,3100.50,2023-02-10
+1014,mona@example.com,defective,3800.75,2023-02-15
+1018,quinn@example.com,wrong_item,8400.00,2023-02-20
+1023,victor@example.com,not_as_described,9200.00,2023-02-28
+1028,alice@example.com,defective,3600.50,2023-03-05

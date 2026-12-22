@@ -1,0 +1,212 @@
+========================================================
+CUSTOMER LIFETIME VALUE ANALYSIS REPORT
+========================================================
+Dataset:   Online Retail II (UCI)
+Period:    2010-12-01 - 2011-12-09
+Customers: 4338 unique customers with ID
+
+DATA QUALITY
+------------
+Raw transactions:         541909
+After cleaning:           397884
+  Cancellations removed:  9288  (matched: 3188, unmatched: 6100)
+  Missing customer ID:    135080
+  Negative/zero values:   40
+Single-purchase customers: 1493 (CLV estimates unreliable)
+
+RFM ANALYSIS
+------------
+Reference date: 2011-12-10
+                         Median       Mean        Std
+Recency (days)             51.0       92.5      100.0
+Frequency (orders)          2.0        4.3        7.7
+Monetary (GBP)            674.5     2054.3     8989.2
+
+CUSTOMER SEGMENTS
+-----------------
+Segment boundaries (percentile thresholds):
+  Champions:  R <= 13 days (top 20% recency), F >= 6 orders (80th pct), M >= GBP 2058 (80th pct)
+  Loyal:      F >= 3 orders (60th pct), M >= GBP 942 (60th pct), not Champion
+  At Risk:    R > 72 days (below 40th pct recency), F >= 2 orders (40th pct)
+  Recent:     R <= 33 days (top 60% recency), F < 2 orders
+  Lost:       R > 179 days (bottom 20% recency), F < 2 orders
+
+Segment          Customers   Avg Revenue  Avg Orders     Avg Recency
+Champions              348 GBP  11221.74       18.2          5.4 days
+Loyal                 1154 GBP   2890.61        6.2         45.4 days
+At Risk                536 GBP    664.79        2.5        167.0 days
+Recent                 242 GBP    349.08        1.0         19.2 days
+Lost                   621 GBP    437.21        1.0        279.7 days
+Other                 1437 GBP    666.79        2.0         55.2 days
+
+Segment migration (Year 1 -> Year 2):
+  Champions    -> Champions   : 65.2%
+  Champions    -> At Risk     : 3.0%
+  Champions    -> Loyal       : 27.3%
+  Loyal        -> Champions   : 33.5%
+  Loyal        -> At Risk     : 4.5%
+  At Risk      -> Lost        : 10.4%
+  At Risk      -> Champions   : 12.8%
+
+PROBABILISTIC CLV MODEL (BG/NBD + Gamma-Gamma)
+-----------------------------------------------
+BG/NBD parameters:
+  r: 0.8154, alpha: 67.6263, a: 0.0378, b: 8.1890
+  Log-likelihood: 61911.96
+
+Gamma-Gamma parameters:
+  p: 2.0262, q: 3.7834, v: 559.5279
+  Log-likelihood: 19008.07
+
+Margin assumption: 5% (configurable)
+
+Top 10 customers by estimated 12-month CLV:
+Rank   Customer ID   Historical Rev  Orders  Segment        Est. CLV (GBP)
+   1         14911  GBP   143825.06     131  Champions     GBP     5915.66
+   2         14646  GBP   280206.02      44  Champions     GBP     4324.04
+   3         14156  GBP   117379.63      42  Champions     GBP     3962.12
+   4         14096  GBP    65164.79      16  Champions     GBP     3869.10
+   5         16029  GBP    81024.84      38  Loyal         GBP     3079.69
+   6         13694  GBP    65039.62      34  Champions     GBP     2630.51
+   7         17511  GBP    91062.38      27  Champions     GBP     2527.96
+   8         15311  GBP    60767.90      89  Champions     GBP     2498.99
+   9         17450  GBP   194550.79      26  Champions     GBP     2465.28
+  10         13089  GBP    58825.83      65  Champions     GBP     2423.31
+
+CLV by segment (average 12-month):
+  Champions       GBP 409.47
+  Loyal           GBP 129.12
+  At Risk         GBP 36.00
+  Recent          GBP 0.00
+  Lost            GBP 0.00
+
+COHORT ANALYSIS
+---------------
+Cohort        M1 Ret%  M3 Ret%  M6 Ret%  M12 Ret%   Rev/Cust
+2010-12         36.6%    38.4%    36.3%     26.6% GBP  5098.47
+2011-01         22.1%    23.0%    24.7%      nan% GBP  2699.96
+2011-02         18.7%    28.4%    25.3%      nan% GBP  1562.83
+2011-03         15.0%    19.9%    26.8%      nan% GBP  1424.25
+2011-04         21.3%    21.0%    21.7%      nan% GBP  1088.74
+2011-05         19.0%    17.3%    26.4%      nan% GBP  1604.03
+2011-06         17.4%    26.4%     9.5%      nan% GBP  1129.98
+2011-07         18.1%    22.3%     nan%      nan% GBP   768.45
+2011-08         20.7%    24.3%     nan%      nan% GBP  1160.05
+2011-09         23.4%    11.4%     nan%      nan% GBP   780.26
+2011-10         24.0%     nan%     nan%      nan% GBP   635.11
+2011-11         11.1%     nan%     nan%      nan% GBP   470.21
+2011-12          nan%     nan%     nan%      nan% GBP   659.99
+
+REVENUE CONCENTRATION
+---------------------
+Pareto ratio: Top 26.1% of customers generate 80% of revenue
+Gini coefficient: 0.7151
+
+Revenue deciles:
+  Top 10%      GBP   5465733.36  (61.3% of total)
+  Decile 2     GBP   1181644.65  (13.3% of total)
+  Decile 3     GBP    729163.09  (8.2% of total)
+  Decile 4     GBP    492165.19  (5.5% of total)
+  Decile 5     GBP    344734.67  (3.9% of total)
+  Decile 6     GBP    252411.26  (2.8% of total)
+  Decile 7     GBP    179996.50  (2.0% of total)
+  Decile 8     GBP    132219.39  (1.5% of total)
+  Decile 9     GBP     87239.05  (1.0% of total)
+  Decile 10    GBP     46100.74  (0.5% of total)
+
+PRODUCT AFFINITY (by segment)
+-----------------------------
+Champions - Top 5 products:
+  1. JUMBO BAG RED RETROSPOT (StockCode: 85099B) — 722 purchases
+  2. WHITE HANGING HEART T-LIGHT HOLDER (StockCode: 85123A) — 665 purchases
+  3. REGENCY CAKESTAND 3 TIER (StockCode: 22423) — 572 purchases
+  4. LUNCH BAG RED RETROSPOT (StockCode: 20725) — 564 purchases
+  5. PARTY BUNTING (StockCode: 47566) — 482 purchases
+
+Loyal - Top 5 products:
+  1. WHITE HANGING HEART T-LIGHT HOLDER (StockCode: 85123A) — 861 purchases
+  2. REGENCY CAKESTAND 3 TIER (StockCode: 22423) — 703 purchases
+  3. JUMBO BAG RED RETROSPOT (StockCode: 85099B) — 644 purchases
+  4. ASSORTED COLOUR BIRD ORNAMENT (StockCode: 84879) — 633 purchases
+  5. LUNCH BAG RED RETROSPOT (StockCode: 20725) — 592 purchases
+
+At Risk - Top 5 products:
+  1. WHITE HANGING HEART T-LIGHT HOLDER (StockCode: 85123A) — 149 purchases
+  2. REGENCY CAKESTAND 3 TIER (StockCode: 22423) — 119 purchases
+  3. PARTY BUNTING (StockCode: 47566) — 100 purchases
+  4. ASSORTED COLOUR BIRD ORNAMENT (StockCode: 84879) — 85 purchases
+  5. REX CASH+CARRY JUMBO SHOPPER (StockCode: 21034) — 81 purchases
+
+Recent - Top 5 products:
+  1. REX CASH+CARRY JUMBO SHOPPER (StockCode: 21034) — 40 purchases
+  2. RABBIT NIGHT LIGHT (StockCode: 23084) — 39 purchases
+  3. HOT WATER BOTTLE KEEP CALM (StockCode: 23355) — 31 purchases
+  4. WOODEN STAR CHRISTMAS SCANDINAVIAN (StockCode: 22578) — 27 purchases
+  5. PAPER CHAIN KIT 50'S CHRISTMAS  (StockCode: 22086) — 26 purchases
+
+Lost - Top 5 products:
+  1. WHITE HANGING HEART T-LIGHT HOLDER (StockCode: 85123A) — 88 purchases
+  2. REGENCY CAKESTAND 3 TIER (StockCode: 22423) — 73 purchases
+  3. PARTY BUNTING (StockCode: 47566) — 57 purchases
+  4. NATURAL SLATE HEART CHALKBOARD  (StockCode: 22457) — 49 purchases
+  5. BAKING SET 9 PIECE RETROSPOT  (StockCode: 22138) — 47 purchases
+
+Product co-occurrence (top 5 pairs bought together):
+  ALARM CLOCK BAKELIKE GREEN + ALARM CLOCK BAKELIKE RED : 526 co-occurrences
+  JUMBO BAG PINK POLKADOT + JUMBO BAG RED RETROSPOT: 406 co-occurrences
+  ALARM CLOCK BAKELIKE PINK + ALARM CLOCK BAKELIKE RED : 393 co-occurrences
+  GARDENERS KNEELING PAD CUP OF TEA  + GARDENERS KNEELING PAD KEEP CALM : 356 co-occurrences
+  ALARM CLOCK BAKELIKE GREEN + ALARM CLOCK BAKELIKE PINK: 338 co-occurrences
+
+Average basket size by segment:
+  Champions       346.5 items, GBP 615.18
+  Loyal           271.9 items, GBP 466.80
+  At Risk         155.8 items, GBP 266.11
+  Recent          224.6 items, GBP 349.08
+  Lost            296.3 items, GBP 437.21
+
+GEOGRAPHIC ANALYSIS
+-------------------
+Top 10 countries by revenue:
+  United Kingdom            GBP   7308391.55   (82.0% of total)
+  Netherlands               GBP    285446.34   (3.2% of total)
+  EIRE                      GBP    265545.90   (3.0% of total)
+  Germany                   GBP    228867.14   (2.6% of total)
+  France                    GBP    209024.05   (2.3% of total)
+  Australia                 GBP    138521.31   (1.6% of total)
+  Spain                     GBP     61577.11   (0.7% of total)
+  Switzerland               GBP     56443.95   (0.6% of total)
+  Belgium                   GBP     41196.34   (0.5% of total)
+  Sweden                    GBP     38378.33   (0.4% of total)
+
+BUDGET ALLOCATION RECOMMENDATION
+---------------------------------
+Given total marketing budget: GBP 10,000 (configurable)
+Response rate assumptions: Champions 15%, Loyal 10%, At Risk 8%, Recent 5%, Lost 2%
+
+Optimal allocation (maximising expected incremental CLV):
+  Champions       GBP  5651.75  (56.5%)  — expected incremental CLV: GBP   21374.16
+  Loyal           GBP  3940.07  (39.4%)  — expected incremental CLV: GBP   14900.80
+  At Risk         GBP   408.18  (4.1%)  — expected incremental CLV: GBP    1543.68
+  Recent          GBP     0.00  (0.0%)  — expected incremental CLV: GBP       0.00
+  Lost            GBP     0.00  (0.0%)  — expected incremental CLV: GBP       0.00
+
+Sensitivity: if response rates vary +/-20%, allocation shifts by 0.0%
+
+KEY FINDINGS
+------------
+1. Champions are the most valuable segment (avg 12-month CLV: GBP 409.47). Prioritise retention and upselling campaigns for this group.
+2. 536 customers are At Risk — formerly active customers who have lapsed. Targeted win-back campaigns could recover significant revenue.
+3. Revenue is heavily concentrated in United Kingdom (82.0% of total). International expansion represents a growth opportunity.
+4. Top 26.1% of customers generate 80% of revenue (Gini: 0.7151). Focus acquisition spend on high-value lookalike profiles.
+
+VERIFICATION
+------------
+[PASS] Total revenue across segments equals total cleaned revenue (diff: GBP 0.00)
+[PASS] Customer counts across segments sum to total unique customers (4338 == 4338)
+[PASS] CLV estimates are non-negative
+[PASS] Cohort retention rates checked
+[PASS] BG/NBD model converged (4 parameters fitted)
+
+Report generated: 2026-03-30 17:11:41
+========================================================

@@ -1,0 +1,7 @@
+RUNTIME ERROR running: /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/.venv/bin/python analyze.py
+
+OUTPUT:
+Traceback (most recent call last):
+  File "/Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/workspace/analyze.py", line 19, in <module>
+    import shap
+ModuleNotFoundError: No module named 'shap'

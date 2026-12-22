@@ -1,0 +1,49 @@
+% ============================================================
+% DRAFT (2026-11-27): Regeneration pilot. Not yet in Overleaf.
+% Data: experiments/regeneration_pilot/{pilot_results.csv,key_figures.csv}
+% ============================================================
+
+% ---- (1) Replacement for the last two sentences of the §3.2 paragraph
+% "... with the expectation that the cost of multiple re-generations ..."
+As a preliminary indicator, there is potential economic value in using AI tools to generate software. To test whether this holds under repeated generation, we regenerated each application five times from the unchanged intent description (Appendix~\ref{app:regeneration}). All 20 regenerations passed their acceptance checks, at Sonnet~4 prices between \$0.63 and \$3.85 per run. \textit{This experiment illustrates initial support for an incentive to pursue an ephemeral decision strategy in software development.}
+
+% ---- (2) Replacement for the overestimation sentence (line ~436)
+In all cases, the decomposed model overestimates cost by one to two orders of magnitude. Taking the spread of generation costs over six runs per case into account (Appendix~\ref{app:regeneration}), the overestimation ratio ranges from 24$\times$ (CSV, most expensive run) to 196$\times$ (Credit, reported run).
+
+% ---- (3) New appendix
+\section{Regeneration Pilot}\label{app:regeneration}
+
+\paragraph{Design.} To examine whether a stored intent description suffices to regenerate an application, we regenerated each of the four applications five times. Prompts, harness, held-out evaluation data, and scorers were identical to the reported runs (Appendix~\ref{app:results}), and the model was pinned to the same version (\texttt{claude-opus-4-6}). The coding agent (Claude Code) was a newer release than in the reported runs. Each regeneration started from an empty workspace; no code from earlier runs was available to the agent. We recorded token consumption, cost, the number of generate--test attempts, and the size of the generated code. We then extracted the decision-relevant figures from each generated report and compared them with the reported run.
+
+\paragraph{Functional success and cost.} All 20 regenerations passed their acceptance checks (Table~\ref{tab:regen-cost}). The attempt pattern was stable: CSV and Credit always passed on the first attempt, while Churn and CLV always needed exactly one repair round, as in the reported runs. Costs were less stable. Pilot runs consumed on average 1.4 to 2.1 times the cost of the reported runs, partly because the newer agent release used more turns. The reported runs therefore lie at the lower end of the observed cost distribution. The generated code differed in every run (code size varied by up to 50\% within a case), which confirms that the code itself is not a stable artefact.
+
+\begin{table}[H]\centering\small
+\caption{Regeneration Pilot: Functional Success and Cost (Sonnet~4 pricing)}\label{tab:regen-cost}
+\begin{tabular}{lcccc}\toprule
+ & \textbf{Tiny CSV} & \textbf{Small Churn} & \textbf{Medium CLV} & \textbf{Large Credit}\\\midrule
+Acceptance checks passed (pilot) & 5/5 & 5/5 & 5/5 & 5/5\\
+Passed on first attempt (pilot) & 5/5 & 0/5 & 0/5 & 5/5\\
+Cost, reported run & \$0.39 & \$0.76 & \$1.20 & \$0.69\\
+Cost, pilot mean & \$0.81 & \$1.08 & \$2.50 & \$1.26\\
+Cost, range over all six runs & \$0.39--1.02 & \$0.63--1.41 & \$1.20--3.85 & \$0.69--1.59\\
+Tokens, pilot mean & 1.39M & 1.62M & 2.54M & 0.74M\\
+Generated LOC, range & 609--752 & 469--722 & 803--907 & 859--1{,}062\\
+Estimated decomposed cost & \$24 & \$61 & \$150 & \$135\\
+Overestimation, range & 24--62$\times$ & 43--97$\times$ & 39--125$\times$ & 85--196$\times$\\\bottomrule
+\end{tabular}\end{table}
+
+\paragraph{Output stability.} Passing the acceptance checks did not guarantee identical results (Table~\ref{tab:regen-outputs}). Figures that the intent description determines completely were reproduced exactly in all six runs per case. Examples are data-cleaning counts, descriptive statistics, segment churn rates, revenue concentration, and financial ratios. Figures that depend on choices the intent description leaves open diverged. In CSV, all five regenerations reported excess kurtosis, whereas the reported run reported Pearson kurtosis. In Churn, the selected best model switched between logistic regression and gradient boosting, although the tuned AUC was nearly constant (0.845--0.848). The SHAP-based ranking of churn drivers changed with it. In CLV, the runs differed in how purchase frequency was counted and whether the profit margin was applied, so the average 12-month CLV of the Champions segment ranged from GBP~39 to GBP~16{,}657. In Credit, the prompt permitted an override of the quantitative risk classification without stating when it applies. The reported run applied no override and recommended DECLINE. All five regenerations applied an override, citing lease accounting effects, and recommended APPROVE WITH CONDITIONS.
+
+\begin{table}[H]\centering\small
+\caption{Regeneration Pilot: Stability of Decision-Relevant Outputs (reported run and five regenerations)}\label{tab:regen-outputs}
+\begin{tabular}{llll}\toprule
+\textbf{Case} & \textbf{Identical in 6/6 runs} & \textbf{Divergent} & \textbf{Open choice in intent}\\\midrule
+Tiny CSV & rows, nulls, means, std. dev. & kurtosis (4.47 vs.\ 1.47) & kurtosis convention\\
+Small Churn & churn by contract, chi$^2$ tests & best model (LR 2/6, GB 4/6), top drivers & tie-breaking in model selection\\
+Medium CLV & cleaning counts, Pareto, Gini & BG/NBD parameters, segment CLV & frequency definition, margin use\\
+Large Credit & revenue, EBITDA, all ratios & recommendation (DECLINE 1/6, APPROVE w/ cond.\ 5/6) & override criteria\\\bottomrule
+\end{tabular}\end{table}
+
+\paragraph{Interpretation.} The pilot supports regeneration from stored intent, with one qualification. The intent description reliably reproduces what it specifies. Where it leaves a choice open, the generator resolves that choice anew in each run, and the acceptance checks used here did not detect the difference, because they tested structure and internal consistency rather than decision outcomes. For ephemeral software, this means that the stored intent must fix the conventions and decision rules that drive the outcome (e.g., override criteria, model-selection tie-breaking, metric definitions), and that its acceptance criteria must include reference values for decision-relevant outputs. In the terms of \citet{zave1997four}, the requirements~$R$ and the domain assumptions~$W$ must be complete enough that every specification~$S$ the generator produces yields the same decisions.
+
+\paragraph{Limitations.} The pilot uses five regenerations per case, a single model version, and a short time window. It therefore tests stability against the generator's sampling variance, not against model change over time, which is the harder case for ephemeral software.

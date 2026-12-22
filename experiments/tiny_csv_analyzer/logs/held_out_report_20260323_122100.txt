@@ -1,0 +1,22 @@
+=== DATA ANALYSIS REPORT ===
+File: sample_sales.csv  |  Rows: 15  |  Columns: 5
+
+COLUMN PROFILE
+--------------
+order_id        type: integer    nulls: 0 (0.0%)    unique: 15    mean: 1008.00    std: 4.32    min: 1001    max: 1015
+revenue         type: numeric    nulls: 1 (6.7%)    mean: 4668.66    std: 2694.74    min: 150.00    max: 9950.00
+region          type: categorical    nulls: 1 (6.7%)    unique: 4
+order_date      type: datetime    nulls: 1 (6.7%)    range: 2022-03-15 – 2023-06-30
+is_returned     type: boolean    nulls: 0 (0.0%)    true: 4 (26.7%)
+
+ANOMALIES
+---------
+Outliers detected (IQR method):
+  revenue: 3 rows (20.0%)
+
+Null-containing rows: 3 (20.0%)
+
+DATA QUALITY SCORE: 60.0%
+(percentage of rows free of nulls and outliers)
+
+Report generated: 2026-03-23 12:22:06

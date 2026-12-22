@@ -1,0 +1,54 @@
+================================================================
+DATA PROFILING REPORT
+================================================================
+File: test_data.csv  |  Rows: 25  |  Columns: 8
+
+COLUMN PROFILE
+--------------
+order_id            type: integer        nulls: 0 (0.0%)    unique: 25  mean: 1013.00  std: 7.36  min: 1001.00  max: 1025.00
+                    skew: 0.00 (normal)  kurtosis: -1.20  normality: normal (p=0.39)
+customer_email      type: email          nulls: 1 (4.0%)    unique: 14
+revenue             type: numeric        nulls: 1 (4.0%)    unique: 23  mean: 2288.23  std: 3181.14  min: 50.00  max: 10500.00
+                    skew: 1.64 (right-skewed)  kurtosis: 1.52  normality: right-skewed (p=0.00)
+quantity            type: integer        nulls: 0 (0.0%)    unique: 17  mean: 13.80  std: 15.35  min: 1.00  max: 55.00
+                    skew: 1.63 (right-skewed)  kurtosis: 1.70  normality: right-skewed (p=0.00)
+region              type: categorical    nulls: 0 (0.0%)    unique: 4   values: [North, South, East, West]
+order_date          type: datetime       nulls: 1 (4.0%)    unique: 23   range: 2023-01-15 – 2023-02-16
+                    gaps: 10 missing dates
+is_returned         type: boolean        nulls: 0 (0.0%)    unique: 2   true: 5 (20.0%)
+status_code         type: integer        nulls: 0 (0.0%)    unique: 3  mean: 1.72  std: 0.79  min: 1.00  max: 3.00
+                    skew: 0.56 (right-skewed)  kurtosis: -1.14  normality: right-skewed (p=0.00)
+
+CORRELATION MATRIX (numeric columns, |r| > 0.8 flagged)
+--------------------------------------------------------
+                    order_id     revenue    quantity status_code
+order_id               1.000       0.019       0.012       0.079
+revenue                0.019       1.000     0.995 ⚠       0.297
+quantity               0.012     0.995 ⚠       1.000       0.287
+status_code            0.079       0.297       0.287       1.000
+
+  ⚠ High correlation: revenue × quantity (r=0.995) — potential redundancy
+
+DUPLICATES
+----------
+Exact duplicate rows: 0 (0.0%)
+Near-duplicates (match on all columns except one): 1 (4.0%)
+Example:
+  Row 1 and Row 21 differ only in 'order_id' (1001 vs 1021)
+
+ANOMALIES
+---------
+Outliers detected (IQR method):
+  revenue:  3 rows (12.5%)  — values below -4122.44 or above 7674.06
+  quantity:  3 rows (12.0%)  — values below -17.00 or above 39.00
+
+Null-containing rows: 3 (12.0%)
+
+DATA QUALITY SCORECARD
+----------------------
+  Completeness:   98.5%   (1 − null cells / total cells)
+  Uniqueness:     100.0%   (1 − duplicate rows / total rows)
+  Consistency:    100.0%   (columns where inferred type matches >95% of values)
+  Composite:      99.5%
+
+Report generated: 2026-11-27 11:18:14

@@ -1,0 +1,338 @@
+% =============================================================================
+% DRAFT INSERT for "Enabling Ephemeral Software" (ISR version)
+%
+%   Part A: new subsection for Section 3, to be placed AFTER the opening
+%           "freedom of on-demand generation" discussion and BEFORE the
+%           token-economics material (Table 1 onward).
+%   Part B: full replacement for Section 5.
+%
+% NOTE ON TABLE NUMBERING: inserting Part A ahead of the economics material
+% shifts the existing Table 1 (token pricing) to Table 2, etc. All references
+% here use \label/\ref so renumbering is automatic.
+%
+% NOTE ON CITATION KEYS: keys below follow the ISR draft's visible
+% bibliography. Keys already present in references.bib are marked [OK];
+% keys that must be added are marked [ADD]. See docs/ note at end of file.
+% =============================================================================
+
+
+% =============================================================================
+% PART A --- SECTION 3 SUBSECTION
+% =============================================================================
+
+\subsection{What Persists: The Synthesis Specification}
+\label{sec:synthspec}
+
+The freedom described above carries an obligation that is easy to overlook. If
+software is generated, used, and then discarded, then the next time the same
+need arises the software must be produced again. Something must survive the
+disposal, and that surviving thing must be sufficient to reconstitute a working
+system without repeating the human work that produced the first one. The
+economics of ephemerality, which we develop in the remainder of this section,
+are meaningful only relative to what regeneration actually consumes as input.
+We therefore begin by naming that input.
+
+The obvious candidate is the Product Requirements Document. In the vibe coding
+scenario sketched in Figure~\ref{fig:promise}, the AI drafts a PRD from the
+user's first prompt and refines it across turns, and it is natural to treat the
+resulting document as the durable residue of the interaction. We argue that the
+PRD is the wrong abstraction for this role, on both conceptual and empirical
+grounds. Conceptually, a PRD is a genre: a product-management document that
+enumerates functional and non-functional requirements for a system that a
+development organization intends to build and own. It presupposes a human
+reader who can interrogate its author, tolerate its ambiguities, and supply the
+domain understanding it leaves implicit. None of those presuppositions hold when
+the reader is a synthesis agent operating without recourse to the people who
+formed the intent. Empirically, the PRD is not what our own experiments
+persisted. In each of the four cases reported in Appendix~\ref{app:details},
+the agent received a target artifact expressing the desired output structure, a
+description of the data schema, and an execution harness that ran the synthesized
+program and returned errors for repair. No PRD was written, stored, or inspected;
+whatever requirements representation the agent formed remained internal to its
+reasoning. The artifacts that actually made regeneration possible sit outside the
+PRD abstraction entirely.
+
+Requirements engineering offers a more precise vocabulary for what is going on
+here. \citet{zave1997four} distinguish three things that specification practice
+routinely conflates: \emph{requirements}, which express optative conditions in
+the environment---what stakeholders want to be true; \emph{domain knowledge},
+which expresses indicative conditions---what is true of the environment
+regardless of what anyone wants; and the \emph{specification} proper, which
+describes machine behavior at the interface between the machine and its
+environment. Correctness on this account is an entailment: the specification,
+taken together with domain knowledge, must entail the requirements. The
+distinction is not scholastic. It explains why a requirements document alone is
+never sufficient to rebuild a system, and why the tacit domain understanding
+carried by the people who wrote it does so much silent work.
+
+Ephemeral software inherits this structure but changes one term in it. In
+conventional practice the specification is the durable, human-authored artifact
+and the entailment is checked by human judgment. Under ephemerality the
+specification is synthesized on demand and discarded after use, which shifts the
+entire burden onto the other two terms and onto whatever machinery can check the
+entailment without a human in the loop. This motivates our central construct.
+
+\begin{definition}[Synthesis Specification]
+\label{def:synthspec}
+A \emph{synthesis specification} $S = \langle I, C, O, E, B \rangle$ is the
+persistent, layered representation from which an ephemeral software artifact is
+regenerated. Its five components are the intent expression $I$, the conceptual
+model $C$, the output artifact specification $O$, the evaluation harness $E$,
+and the capability bindings $B$.
+\end{definition}
+
+\noindent\textbf{Intent expression ($I$).} The optative layer: what outcome the
+stakeholders want, retained in the natural language in which it was expressed
+rather than in a formalized paraphrase. Retaining the raw expression matters
+because every downstream formalization is a lossy interpretation whose fidelity
+must remain auditable against something that is not itself an interpretation.
+This is the layer that carries the human work of reaching agreement, and it is
+the layer with the longest revision cycle: it changes when goals change.
+
+\noindent\textbf{Conceptual model ($C$).} The indicative layer: what is true of
+the domain irrespective of what anyone wants. Entities and their relations,
+constraints, the schema and semantics of the data, the vocabulary in which the
+domain is described. This is conceptual modeling in the established sense
+\citep{wandweber1990, wandweber2002}, and it is the layer for which the IS
+literature already supplies both representational theory and quality criteria
+\citep{lindland1994understanding, moody2005theoretical}. In our experiments this
+layer appears as the knowledge context supplied with each dataset. It changes
+when the world changes, not when the request does.
+
+\noindent\textbf{Output artifact specification ($O$).} What a correct result
+looks like: the structure, content, and form of the deliverable the computation
+is meant to produce. In our experiments this is the target artifact---an example
+report showing column profiling, or a credit memorandum of the kind an analyst
+would submit to committee. The output artifact specification is the layer most
+distinctive to ephemerality, because it is the only one that survives unchanged
+while both the software and its requirements representation are discarded. It
+answers the question that the disposal of code makes urgent: if the program is
+gone, on what basis do we say the next program is the right one?
+
+\noindent\textbf{Evaluation harness ($E$).} How correctness is decided: the
+executable criteria, thresholds, and scoring procedures by which a candidate
+result is accepted or rejected, together with the execution scaffolding that
+runs a synthesized program and returns diagnostics on failure. Where
+conventional practice discharges the entailment obligation through human review,
+ephemeral software must discharge it mechanically, and $E$ is where that
+obligation is made operational.
+
+\noindent\textbf{Capability bindings ($B$).} What methods and instruments are
+available to the synthesizing agent: tool access, data connections, reusable
+procedural packages, and standing methodological commitments---that survival
+analysis is the accepted approach for this class of churn problem, or that
+EBITDA is to be reconstructed from component line items under a stated
+convention. These are neither requirements nor domain facts but accumulated
+know-how about how work of this kind is properly done.
+
+Table~\ref{tab:layers} summarizes the five layers, the question each answers,
+and the revision cadence each exhibits.
+
+\begin{table}[htbp]
+\centering
+\caption{Layers of the Synthesis Specification}
+\label{tab:layers}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Layer & Question answered & Revised when & Authorship \\
+\midrule
+Intent $I$              & Why: what outcome is wanted   & Goals change        & Human \\
+Conceptual model $C$    & What the domain is            & The world changes   & Human with AI \\
+Output artifact spec.\ $O$ & What a correct result is   & Deliverable changes & Human with AI \\
+Evaluation harness $E$  & How correctness is decided    & $C$ or $O$ change   & AI, human-audited \\
+Capability bindings $B$ & What methods are available    & Tooling evolves     & AI \\
+\midrule
+\multicolumn{4}{@{}l@{}}{\emph{Not persisted:}} \\
+PRD                     & What to build, this cycle     & Every regeneration  & AI \\
+Software artifact       & How it is computed            & Every regeneration  & AI \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two consequences follow, and both are consequential for the argument of this
+paper.
+
+First, \emph{the PRD is itself ephemeral}. On this account the requirements
+document is not the durable residue of the interaction but a derived, disposable
+intermediate: synthesized afresh from $S$ on each regeneration, used to guide
+that synthesis, and discarded alongside the code it produced. This is the
+paper's own thesis applied reflexively, and it resolves an ambiguity that would
+otherwise sit at the center of the framework. It also explains a design property
+of the evaluation architecture we develop in Section~\ref{sec:validation}: a
+regenerated PRD must be validated against the durable intent expression $I$
+rather than against any previously extracted requirements representation, since
+validating one disposable artifact against another provides no purchase on
+drift.
+
+Second, disposition ceases to be a binary choice. The formulation that software
+is ephemeral by default and persistent by exception is more precisely stated as
+a \emph{gradient}: layers differ in revision cadence, in the cost of
+reconstructing them, and in how much irreplaceable human work they embody. The
+disposition decision we take up in Section~\ref{sec:boundaries} is therefore not
+one decision but a set of per-layer decisions about what to retain, at what
+fidelity, and at what refresh interval.
+
+This raises the question of when a synthesis specification is complete. We
+propose a criterion that is both principled and empirically testable.
+
+\begin{definition}[Regeneration Closure]
+\label{def:closure}
+A synthesis specification $S$ is \emph{closed} with respect to a synthesis agent
+$A$ if $A$, supplied with $S$ alone and no other context, produces an artifact
+whose output is accepted by $E$ and consistent with $O$, with acceptance
+probability at least $\tau_{\text{reg}}$ across independent regeneration runs.
+\end{definition}
+
+Closure gives the five-layer decomposition a generating principle rather than
+leaving it an enumeration: a layer belongs in $S$ if removing it breaks closure.
+It is also directly measurable by ablation. Holding a task fixed, one withholds
+a layer, regenerates repeatedly, and observes the degradation in acceptance
+rate---a design that additionally yields the run-to-run variance estimates that
+the disposition decision requires. We return to this in
+Section~\ref{sec:intent}.
+
+
+% =============================================================================
+% PART B --- REPLACEMENT FOR SECTION 5
+% =============================================================================
+
+\section{Challenge: Constructing and Sustaining the Synthesis Specification}
+\label{sec:intent}
+
+Section~\ref{sec:synthspec} defined the synthesis specification as the
+persistent input from which ephemeral software is regenerated. Naming it does
+not construct it. Each of the five layers raises distinct problems of
+elicitation, representation, maintenance, and division of labor between humans
+and AI, and it is these problems, rather than code generation, that we take to
+constitute the first major challenge area for research on ephemeral software.
+
+Throughout, we are guided by a pair of goals in tension: to retain as much as
+possible of the human work embodied in the upper layers, and to delegate as much
+as possible of everything else to the AI. The research questions below are
+organized around that tension.
+
+\subsection{Completeness: What Must Be Retained}
+
+The five-layer decomposition of Definition~\ref{def:synthspec} is a conjecture,
+and regeneration closure (Definition~\ref{def:closure}) is the criterion by
+which it can be tested. The immediate empirical question is whether all five
+layers are load-bearing, whether the set is exhaustive, and whether the answer
+varies with the complexity of the task or the maturity of the domain. A layer
+that proves dispensable for a data profiling task may be indispensable for a
+regulated financial computation, in which case completeness is not a property of
+the framework but a function of the application.
+
+\vspace{2pt}\noindent\textbf{RQ1.} \emph{Which layers of the synthesis
+specification are necessary for regeneration closure, and how does the minimal
+sufficient specification vary with task complexity, domain regulation, and the
+tacitness of the knowledge involved?}
+
+Closure is a probabilistic criterion, which raises a second question the
+literature does not currently answer. Regeneration is a stochastic process:
+identical inputs yield different programs, and agentic coding tasks exhibit
+substantial run-to-run variance \citep{ruan2025spending}. A specification that
+closes at $\tau_{\text{reg}} = 0.8$ is a different asset from one that closes at
+$0.99$, and organizations will need to know which they hold.
+
+\vspace{2pt}\noindent\textbf{RQ2.} \emph{How stable is regeneration from a fixed
+synthesis specification? What variance in functional behavior, output structure,
+and result quality arises across independent regenerations, and what
+specification properties reduce it?}
+
+\subsection{Formation: Eliciting the Upper Layers}
+
+The intent expression and conceptual model layers carry the human work that
+ephemerality is meant to preserve. The IS literature is unambiguous that this
+work is difficult, that shallow efforts to describe requirements rarely suffice
+\citep{krogstie2001, wandweber2002}, and that the value of conceptual modeling
+lies substantially in the reflection and shared understanding the activity
+produces rather than in the document it emits \citep{wandweber1990, jarke1998}.
+
+This creates a problem that ephemeral software cannot avoid and that has no
+counterpart in conventional practice. Conventional specification is a
+human-to-human act: the artifact can be thin because the reader can ask, infer,
+and draw on shared organizational context \citep{winograd1986understanding}. A
+synthesis specification is read by an agent with none of those resources. The
+question is therefore not whether intent formation is valuable---the literature
+settles that---but how much of its value is constituted in the process itself
+and is consequently lost when only its output is serialized.
+
+\vspace{2pt}\noindent\textbf{RQ3.} \emph{What is lost when intent and domain
+understanding, whose value in conventional practice is partly constituted in the
+social process of their formation, are serialized into an artifact read by a
+machine? Which representational choices preserve the most, and how would we
+detect what has been lost?}
+
+The framing of intent as singular is itself a simplification. Organizational
+software serves multiple stakeholders whose intents diverge, and reconciling
+them is much of what requirements practice exists to do
+\citep{nuseibeh2000requirements}. Where conventional practice resolves conflict
+through negotiation before specification, a synthesis specification must either
+encode the resolution or encode the conflict.
+
+\vspace{2pt}\noindent\textbf{RQ4.} \emph{How should a synthesis specification
+represent divergent or conflicting stakeholder intent? Should conflict be
+resolved prior to persistence, or represented explicitly so that regeneration
+can surface it?}
+
+\subsection{Maintenance: Drift, Versioning, and Ownership}
+
+A synthesis specification is not written once. Goals change, domains change,
+tooling changes, and the layers change at different rates, which means the
+specification can lose internal coherence in ways that no single layer's
+maintenance would reveal. A conceptual model that no longer matches the data it
+describes will produce software that runs correctly and computes the wrong
+thing---a failure mode analogous to schema evolution and concept drift in
+data-intensive systems \citep{curino2008schema, gama2014concept}, but here
+propagating silently through synthesis rather than through a maintained
+codebase. The paradox is that removing the durable software artifact also
+removes the object in which such misalignment conventionally becomes visible.
+
+\vspace{2pt}\noindent\textbf{RQ5.} \emph{How does misalignment among the layers
+of a synthesis specification arise and propagate, and how can it be detected
+when there is no persistent software artifact in which it would ordinarily
+manifest?}
+
+Finally, the layers differ in who is competent to author and warrant them.
+Intent is the stakeholders' and cannot be delegated without defeating the
+purpose. Capability bindings are properly the AI's, accumulated across
+regenerations. The conceptual model, the output artifact specification, and the
+evaluation harness are contested: each can be drafted by an agent and reviewed
+by a human, and where the division of labor should fall is an open question with
+direct governance consequences, since an organization that cannot warrant its
+evaluation harness cannot warrant any result the harness accepted.
+
+\vspace{2pt}\noindent\textbf{RQ6.} \emph{How should authorship and warrant be
+divided between humans and AI across the layers of a synthesis specification,
+and what review obligations attach to layers that are AI-authored but
+human-warranted?}
+
+
+% =============================================================================
+% CITATION KEY RECONCILIATION
+% =============================================================================
+% Checked against references.bib on the branch as of this draft.
+%
+% [OK ] already in references.bib -- no action needed:
+%        zave1997four  lindland1994understanding  moody2005theoretical
+%        winograd1986understanding  nuseibeh2000requirements
+%        curino2008schema  gama2014concept  ruan2025spending
+%
+% [ADD] cited here, present in the ISR draft's own bibliography but NOT in
+%       this repo's references.bib -- keys below assume the ISR draft's
+%       naming; reconcile before compiling:
+%        wandweber1990   Wand & Weber (1990), IEEE TSE 16(11)
+%        wandweber2002   Wand & Weber (2002), ISR 13(4)
+%        krogstie2001    Krogstie (2001), Inf. & Software Technology 43(15)
+%        jarke1998       Jarke, Bui & Carroll (1998), Requirements Engineering
+%
+% Requires \usepackage{amsthm} plus:
+%        \newtheorem{definition}{Definition}
+%
+% Labels referenced but defined elsewhere in the manuscript:
+%        fig:promise      -> Figure 1 (Promise of AI: Code Generation)
+%        app:details      -> Appendix A (Illustrative Experiment Details)
+%        sec:validation   -> Section 6 (validation challenge)
+%        sec:boundaries   -> Section 7 (decision criteria / boundary conditions)
+% =============================================================================

@@ -1,0 +1,69 @@
+================================================================
+SYNTHESIS EXPERIMENT SUMMARY — Credit Analysis (Option 2, Large)
+================================================================
+Timestamp:      20261127_111220
+Start:          2026-11-27 11:12:20
+End:            2026-11-27 11:23:56
+Wall-clock:     696s (11.6 min)
+API duration:   693.6s
+Attempts:       1 / 5
+Total turns:    12
+Phase 1:        YES
+
+ARCHITECTURE (agent decisions — not prescribed)
+------------------------------------------------
+Files created:
+./generate_memo.py
+Lines of code:  956
+
+PHASE 2: STRUCTURAL + ANALYTICAL EVALUATION
+--------------------------------------------
+Dataset:        SEC EDGAR (5 retailers, FY2021–2023)
+alpha_in:       1.0
+
+TOKEN USAGE (aggregated across all 1 attempts)
+-------------------------------------------------------
+Input tokens (non-cached):  12
+Cache read tokens:          566492
+Cache creation tokens:      62199
+REAL INPUT (sum of above):  628703
+Output tokens:              42254
+REAL TOTAL:                 670957
+
+COST
+----
+Actual API cost (reported):       $1.961646
+Estimated at Sonnet 4 pricing:
+  Non-cached input ($3/M):       $0
+  Cache read ($0.30/M):          $.1699
+  Cache creation ($3.75/M):      $.2332
+  Output ($15/M):                $.6338
+  TOTAL:                          $1.0369
+
+================================================================
+COMPARISON WITH TABLE 2 ESTIMATES (Large)
+================================================================
+
+                    Measured        Estimated       Measured/Est.
+                    --------        ---------       -------------
+Input tokens        628703          40500000       1.5%
+Output tokens       42254          34500000       .1%
+Total tokens        670957          75000000       .8%
+Cost (Sonnet 4)     $1.0369            $640            .1%
+
+Table 2 parameters:
+  Coding tasks:     50
+  Total cost est:   $640
+  Implied tokens:   75000000 (at $8.52/M blended rate)
+
+================================================================
+
+LOG FILES
+---------
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/credit_analysis/logs/credit_memo_20261127_111220.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/credit_analysis/logs/phase1_output_20261127_111220_attempt1.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/credit_analysis/logs/phase2_stdout_20261127_111220.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/credit_analysis/logs/run_20261127_111220_attempt1.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/credit_analysis/logs/stderr_20261127_111220_attempt1.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/credit_analysis/logs/summary_20261127_111220.txt
+================================================================

@@ -1,0 +1,129 @@
+=======================================================
+CUSTOMER CHURN ANALYSIS REPORT
+=======================================================
+Dataset: customers.csv
+Customers: 7,043  |  Churned: 1,869 (26.5%)
+
+MODEL COMPARISON (5-fold stratified cross-validation)
+-------------------------------------------------------
+                     AUC-ROC        Precision      Recall         F1            
+                     mean +/- std   mean +/- std   mean +/- std   mean +/- std  
+Logistic Regression  0.845+/-0.013  0.658+/-0.022  0.553+/-0.031  0.601+/-0.027 
+Random Forest        0.823+/-0.013  0.627+/-0.021  0.491+/-0.039  0.550+/-0.032 
+Gradient Boosting    0.844+/-0.011  0.662+/-0.013  0.540+/-0.027  0.595+/-0.020 
+                                                     Best model: Gradient Boosting
+
+Tuned hyperparameters (Gradient Boosting):
+  n_estimators: 100, max_depth: 3, learning_rate: 0.1, min_samples_leaf: 5
+  Tuned AUC-ROC: 0.847+/-0.012
+
+Calibration (tuned model):
+  Brier score:                    0.1347
+  Expected calibration error:     0.0258
+
+TOP CHURN DRIVERS (feature importance)
+-------------------------------------------------------
+ 1. contract_Month-to-month          0.3889  (+) increases churn
+ 2. tenure_months                    0.1564  (-) reduces churn
+ 3. internet_service_Fiber           0.0864  (+) increases churn
+ 4. total_charges                    0.0809  (-) reduces churn
+ 5. monthly_charges                  0.0682  (+) increases churn
+ 6. online_security_No               0.0674  (+) increases churn
+ 7. tech_support_No                  0.0435  (+) increases churn
+ 8. payment_Electronic check         0.0400  (+) increases churn
+ 9. paperless_billing                0.0172  (+) increases churn
+10. multiple_lines_No                0.0095  (-) reduces churn
+
+Top 3 interaction effects:
+  contract x tenure_months             0.2296
+  internet_service x monthly           0.2554
+  tech_support x online_security       0.5525
+
+CHURN BY SEGMENT (with 95% confidence intervals)
+-------------------------------------------------------
+Contract type:               Churn %     95% CI           n
+  Month-to-month          42.7%     (41.2-44.3%)      3,875
+  One year                11.3%     (9.8-13.0%)       1,473
+  Two year                 2.8%     (2.1-3.7%)        1,695
+
+Tenure bucket:               Churn %     95% CI           n
+  0-12 months             47.4%     (45.4-49.5%)      2,186
+  13-24 months            28.7%     (26.0-31.6%)      1,024
+  25-48 months            20.4%     (18.5-22.4%)      1,594
+  49-72 months             9.5%     (8.4-10.8%)       2,239
+
+Internet service:               Churn %     95% CI           n
+  Fiber optic             41.9%     (40.2-43.6%)      3,096
+  DSL                     19.0%     (17.4-20.6%)      2,421
+  No internet              7.4%     (6.2-8.8%)        1,526
+
+Statistical tests:
+  Contract type x churn          chi2 = 1184.6, p < 0.001
+  Internet service x churn       chi2 = 732.3, p < 0.001
+  Tenure bucket x churn          chi2 = 856.1, p < 0.001
+
+CUSTOMER-LEVEL SCORES (written to output/churn_scores.csv)
+-------------------------------------------------------
+Scored customers:   7,043
+Risk tiers:
+  High (p >= 0.60)      997 (14.2%)  -- avg monthly revenue: $79.29
+  Medium (0.30-0.60)    1,631 (23.2%)  -- avg monthly revenue: $72.89
+  Low (p < 0.30)     4,415 (62.7%)  -- avg monthly revenue: $58.48
+
+Total monthly revenue at risk (sum of p x monthly_charges):  $138,753.79
+
+RETENTION ROI ANALYSIS
+-------------------------------------------------------
+Assumptions:
+  Average customer lifetime remaining: 24 months
+  Retention intervention cost per customer: $50
+  Intervention success rate: 30%
+
+High-risk customers (n=997):
+  Revenue at risk (24 months):    $1,897,225.20
+  Intervention cost:              $49,850.00
+  Expected retained revenue:      $569,167.56
+  Expected ROI:                   1041.8%
+
+Break-even intervention cost:     $570.88 per customer
+
+SEGMENT ACTION RECOMMENDATIONS
+-------------------------------------------------------
+1. Month-to-month fiber optic (n=2,128, 54.6% churn rate):
+   $99,791 monthly revenue at risk. Recommend 12-month contract
+   incentive -- breaks even at 11.0% conversion.
+
+2. New customers, 0-12 months tenure (n=2,186, 47.4% churn rate):
+   Early tenure is the critical retention window. Each 1pp churn
+   reduction saves $14,716 annually.
+
+3. Customers without security/support add-ons (n=2,553, 49.0% churn):
+   Bundled service adoption reduces churn by ~40pp. Recommend
+   free trial programme for online security + tech support.
+
+KEY FINDINGS
+-------------------------------------------------------
+1. Month-to-month contracts are the strongest churn predictor
+   (importance 0.3889). Customers on month-to-month contracts churn at
+   3.8x the rate of annual contract holders (42.7% vs 11.3%,
+   chi2=1184.6, p<0.001).
+
+2. Early tenure is critical. Nearly half of all churn occurs in
+   the first 12 months (55.5%, 95% CI: 45.4-49.5%).
+
+3. Fiber optic customers churn at 2.2x the rate of DSL customers
+   (41.9% vs 19.0%), suggesting a price-value gap.
+
+4. Targeting High-risk customers with a $50 intervention yields
+   expected ROI of 1041.8% assuming 30% success rate. Break-even
+   intervention cost is $570.88 per customer.
+
+VERIFICATION
+-------------------------------------------------------
+[check] All customers scored (sum = total customers)
+[check] Sum of churn probabilities approx equals observed churners (1869 vs 1869)
+[check] Segment churn rates weighted-average to overall rate
+[check] Cross-validation folds are disjoint and complete
+
+Report generated: 2026-11-27 11:31:59
+=======================================================

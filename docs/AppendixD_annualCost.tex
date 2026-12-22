@@ -1,0 +1,27 @@
+% =============================================================================
+% APPENDIX D: Annualized Results
+% =============================================================================
+
+\section{Annualized Comparison Results}
+\label{app:comparison}
+
+Table~\ref{tab:gen-buy} provides a comparison of actual generation costs (based on experimental results reported in Appendix~\ref{app:results}) to annual subscription costs for commercial versions of each experimental case. 
+
+\begin{table}[htbp] 
+    \centering 
+    \caption{Annual Economics and Generate-vs-Buy Comparison} 
+    \label{tab:gen-buy} 
+    \scriptsize 
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X} 
+    \toprule & \textbf{Tiny} & \textbf{Small} & \textbf{Medium} & \textbf{Large} \\ & \textit{CSV analyzer} & \textit{Churn analysis} & \textit{CLV analysis} & \textit{Credit analysis} \\ 
+    \midrule Synthesis frequency & Daily & Bi-weekly & Monthly & Monthly \\ 
+    Annual Generate cost (emp.) & $\sim$\$98 & $\sim$\$18 & $\sim$\$14 & $\sim$\$8 \\ 
+    Annual Buy cost & \$300 & \$125K & \$1{,}790--2{,}150 & \$25K \\ 
+    \textbf{Gen/Buy ratio (emp.)} & \textbf{1:3.1} & \textbf{1:6{,}944} & \textbf{1:128--1:154} & \textbf{1:3{,}125} \\ 
+    \bottomrule 
+    \end{tabularx} 
+\end{table}
+
+The synthesis frequency refers to how often the software is used, requiring re-generation under an ephemeral choice. The annual generate cost (emp.) describes the annual generation cost based on experimental results: generation cost $\times$ generation count per year. The annual buy cost represents the cost of commercial software providing equivalent functionality, on an annual basis [Needs sources citations for numbers]. For CLV analysis, the annual buy cost is the published list price of retention-analytics tools that cover LTV, cohort, and RFM analysis at the dataset's scale of about 1{,}700 orders per month: Lifetimely, M tier (\$149/month, up to 3{,}000 orders, monthly billing; \citealp{lifetimely2026pricing}), and Peel Insights, Core tier (\$179/month billed annually, up to 16{,}000 orders; \citealp{peel2026pricing}); prices retrieved October 2026.
+Gen/Buy ratio (emp.): cost differential for ephemeral choice, described as a ratio: experimental generate : annual buy cost.
+

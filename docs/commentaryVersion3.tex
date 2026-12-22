@@ -1,0 +1,634 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%	Author Submission Template for Information Systems Research (ISRE)
+%%	INFORMS, <informs@informs.org>
+%%	Ver. 1.00, June 2024
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Use dblanonrev for Double Anonymous Review submission
+% Use sglanonrev for Single Anonymous Review submission
+% For example, submission to Operations Research, OPRE will have
+% \documentclass[opre,dblanonrev]{informs4}
+%
+% \documentclass[isre,dblanonrev]{informs4}
+\documentclass[isre,sglanonrev]{informs4}
+\usepackage{eqndefns-left} % For checking the display equation width and equation environment definitions %
+\RequirePackage{tgtermes}
+\RequirePackage{newtxtext}
+\RequirePackage{newtxmath}
+\RequirePackage{bm}
+\RequirePackage{endnotes}
+
+%\OneAndAHalfSpacedXI
+\OneAndAHalfSpacedXII % Current default line spacing
+%%\DoubleSpacedXI
+%%\DoubleSpacedXII
+
+% Optional LaTeX Packages
+\usepackage{setspace}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usepackage{booktabs}
+
+
+\usepackage{tabularx} \usepackage{float}
+
+% Private macros here (check that there is no clash with the style)
+
+% Natbib setup for author-number style
+\usepackage{natbib}
+ \bibpunct[, ]{(}{)}{,}{a}{}{,}%
+ \def\bibfont{\small}%
+ \def\bibsep{\smallskipamount}%
+ \def\bibhang{24pt}%
+ \def\newblock{\ }%
+ \def\BIBand{and}%
+
+
+%% Setup of the equation numbering system. Outcomment only one.
+%% Preferred default is the first option.
+\EquationsNumberedThrough    % Default: (1), (2), ...
+%\EquationsNumberedBySection % (1.1), (1.2), ...
+
+%% Setup of theorem styles. Outcomment only one.
+%% Preferred default is the first option.
+\TheoremsNumberedThrough     % Preferred (Theorem 1, Lemma 1, Theorem 2)
+%\TheoremsNumberedByChapter  % (Theorem 1.1, Lema 1.1, Theorem 1.2)
+\ECRepeatTheorems  %  
+
+% For new submissions, leave this number blank.
+% For revisions, input the manuscript number assigned by the on-line
+% system along with a suffix ".Rx" where x is the revision number.
+\MANUSCRIPTNO{} %{ISRE-0001-2024.00}
+
+%%%%%%%%%%%%%%%%
+\begin{document}
+%%%%%%%%%%%%%%%%
+
+% Outcomment only when entries are known. Otherwise leave as is and
+%   default values will be used.
+%\setcounter{page}{1}
+%\VOLUME{00}%
+%\NO{0}%
+%\MONTH{Xxxxx}% (month or a similar seasonal id)
+%\YEAR{0000}% e.g., 2005
+%\FIRSTPAGE{000}%
+%\LASTPAGE{000}%
+%\SHORTYEAR{00}% shortened year (two-digit)
+%\ISSUE{0000} %
+%\LONGFIRSTPAGE{0001} %
+%\DOI{10.1287/xxxx.0000.0000}%
+
+% Author's names for the running heads
+% Sample depending on the number of authors;
+% \RUNAUTHOR{Jones}
+% \RUNAUTHOR{Jones and Wilson}
+% \RUNAUTHOR{Jones, Miller, and Wilson}
+% \RUNAUTHOR{Jones et al.} % for four or more authors
+% Enter authors following the given pattern:
+%\RUNAUTHOR{}
+\RUNAUTHOR{Authors withheld}
+
+% Title or shortened title suitable for running heads. Sample:
+% \RUNTITLE{Predictive Maintenance in Manufacturing}
+% Enter the (shortened) title:
+\RUNTITLE{Ephemeral Software}
+
+% Full title. Sample:
+% \TITLE{Optimal Resource Allocation in Humanitarian Logistics: A Stochastic Programming Approach}
+% Enter the full title:
+\TITLE{Enabling Ephemeral Software: Possibilities, Significance, and Implications}
+
+% Block of authors and their affiliations starts here:
+% NOTE: Authors with same affiliation, if the order of authors allows,
+%   should be entered in ONE field, separated by a comma.
+%   \EMAIL field can be repeated if more than one author
+\ARTICLEAUTHORS{%
+%\AUTHOR{John Doe,\textsuperscript{a} Jane Smith,\textsuperscript{b}}
+%\AFF{\textsuperscript{a}Department of Industrial Engineering, University of XYZ, \EMAIL{john.doe@xyz.edu; \textsuperscript{b}Department of Computer Science, University of ABC, \EMAIL{jane.smith@abc.edu}} 
+\AUTHOR{Author One}
+\AFF{Department,
+University of XYZ, \EMAIL{author.one@xyz.edu}}
+
+\AUTHOR{Author Two}
+\AFF{Department,
+University of ABC, \EMAIL{author.two@abc.edu}}
+
+\AUTHOR{Author Three}
+\AFF{Department,
+University of PQR, \EMAIL{author.three@pqr.edu}}
+% Enter all authors
+} % end of the block
+
+\ABSTRACT{%
+% Enter your abstract
+\include{abstract}
+}%
+
+\FUNDING{This research was supported by [grant number, funding agency].}
+
+%Supplemental Material:
+%Data Ethics & Reproducibility Note:
+
+% Sample
+%\KEYWORDS{Stochastic programming, Decision support,Uncertainty, Disaster response, Optimization}
+
+% Fill in data. If unknown, outcomment the field
+\KEYWORDS{ephemeral software, transient software. durable software, intent-driven software generation, intent validation, disposition decision, boundary conditions, AI-based software generation, vibe coding, product requirements document (PRD), generative AI, } 
+%\HISTORY{Received: Month DD, YYYY; Accepted: Month DD, YYYY; Published Online: Month DD, YYYY}
+
+\maketitle
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Text of your paper here
+
+% =============================================================================
+% 1. INTRODUCTION
+% =============================================================================
+
+\section{INTRODUCTION AND MOTIVATION}
+
+
+The progression of software development continues to both progress and be challenging as the size and complexity of software requirements increase. 
+% I added the above sentence because I didn't want to start with a reference to someone else's work. 
+Large language models trained on code \citep{chen2021evaluating,
+li2023starcoder} are progressing from coding assistants capable of low-level development tasks to near-peer AI coding agents capable of resolving complex real-world software engineering tasks \citep{jimenez2024swebench,
+yang2024swe}. Autonomous AI agents are being designed to manage complex goals, invoke
+tools, and coordinate workflows, including those that manage the work of other AI agents \citep{wang2024survey}. 
+
+The emergence of these capabilities marks a profound advance in the complexity of the work that can be addressed by AI agents.
+When combined with cloud-based infrastructures,
+%(decoupling computing needs from capital expenditures)
+and rich APIs,
+% ecosystems 
+%(providing a wide variety of generalized, reusable logic), 
+the result is the creation of a set of technical conditions that forms a fundamentally different basis for 
+the relationship between humans and software. 
+
+
+This change in relationship  is still in flux. The shift in AI capabilities is relatively new, providing change that is 
+% and the scale of capability change  
+so massive that the disruptive transformation of current human activities is inevitable. Building this new human-software relationship will include fundamental reconsidering of the general ways of working that we had assumed to be mature and settled. One important consideration is: what will the practice of software development be in the era of AI? 
+
+\textcolor{red}{In eras of rapid change in technology, knowledge, understanding, and best practices emerge from experience. This period is marked by a lack of information and understanding up front, because we simply have not yet fully engaged with the coming changes. During this time of upheaval and change, there are large volumes of valuable information, questionable opinion, and outright hype available online, in the media, and across more informal communications channels. One clear area of focus considers the possibilities for the future of software development: what will this look like in the AI era?  DELETE this PARA??]}
+
+Figure \ref{fig:promiseOfAI} illustrates a stylized interpretation of the current promise of AI-enabled code generation (for software development). This is depicted as a UML activity model, where the human participant asks the AI for code via a natural language prompt, the AI delivers the code, and the human uses the code to generate desired outputs. 
+\begin{figure}
+    \centering
+    \includegraphics[width=1.75in, keepaspectratio]{Current.png} %Callout External Image
+    \caption{Promise of AI: Code Generation. \label{fig:promiseOfAI}}
+    % Text of the notes.
+{Text of the notes.}
+\end{figure}
+
+While the simplicity of this model clearly over-promises (not every software application can be generated using such a simple process), there is new truth here: code can be generated from human words, with little, or in some cases, even no  additional effort from the human. 
+
+In this environment, we pose a further explorative question: \textit{if we can now reconstitute software as needed from such prompts, do we even need to retain the generated code, once the humans have received the output required for their current needs? Can we consider the possibility of \textbf{ephemeral software}, marked by transience, that is generated when needed and discarded after use?} 
+
+The notion of transience development for software emerged from early work in intent-based system design~\citep{Anand2025IntentBasedSystems} and goal-oriented requirements engineering~\citep{Horkoff2019GORE}. These approaches aim to focus software development on human needs and requirements, rather than the technical details of producing code. Within this larger stream of research, the notion of ephemerality for software has recently received attention in the literature. \citet{deCaminoBeck2026EphemeralSoftware} summarizes the development and progression of current work
+%addressing ephemerality
+%in software,
+and proposes relevant concepts that can be applied to ephemerality in software development.
+
+The idea of transience for software questions a foundational assumption underlying virtually all delivered software products and services:  software is a \textit{durable artifact} that must be constructed and maintained over an extended lifecycle. Virtually all current and prior software development methods accept this assumption of durability. Developers and users optimize the lifecycle of building the software artifact, but do not question whether the artifact even needs to persist. 
+
+This paper seeks to propose a blue-sky research agenda for ephemeral software.  To do so, we consider the concept of \textit{transience} for software.  explore the implications of this idea, and describe significant emerging research challenges associated with validating the concept and working toward practical implementation.
+
+The remainder of our paper is organized as follows. Section~\ref{sec:ephemeralTech} explores the notion of ephemerality in the broad  technology sphere, to demonstrate a foundation for our work. Section~\ref{sec:whyEphemeral} introduces the idea of ephemeral software, with its roots in intent-driven development practices. Section~\ref{sec:challenges} explores the idea of ephemeral software in greater detail, from both practical and theoretical perspectives, and identifies three major research challenges. Sections~\ref{sec:intent},~\ref{sec:ephemeralProcess}, and~\ref{sec:decisionCriteria} explore each of these challenge areas, with specific research agendas proposed for each area. Section~\ref{sec:discussion} discusses further implications and limitations. Section~\ref{sec:conclusion} concludes the paper.
+
+\section{Ephemerality in Technology}
+\label{sec:ephemeralTech}
+The notion of ephemerality in digital technology is not new; indeed, the term has been applied in many domains over the course of several decades~\citep{Doyle2022EphemeralIS}. In this section, we place our work in the progression of software development practices over time, with a focus on where we can identify examples of elements of ephemerality in other areas of technology.  
+
+\subsection{Ephemeral Process}
+
+Much of the history of change in software development practices \citep{siau2022information} reflects decisions aimed at gaining efficiencies in reaching desired results. These efficiencies were enacted through \textit{removal}, rather than addition. For example, in moving from waterfall to more agile and iterative practices \citep{boehm1988spiral, beck2001manifesto}, project managers removed long plan-oriented wait times to allow for earlier feedback on prototypes \citep{cockburn2001agile}. Removing expectations for such long waits, particularly through iterative cycles, provided a number of benefits: faster agreement on requirements and changes to requirements, greater stakeholder engagement, and overall reduced expenditures, team effort, and project timelines \citep{deotighare2025agile} for higher-quality products \citep{li2023starcoder}. 
+
+Later trends in software development reflect similar removal strategies. DevOps emerged as a practice that removed organizational barriers between development and operations teams to increase team coordination \citep{smeds2015devops,debois2009devopsdays}. This has provided benefits to projects: greater automation of code-to-deploy workflows, faster iteration cycles, and higher-quality products \citep{almeida2022exploring}. 
+
+The emergence of low-code and no-code development environments, powered by backend AI code generation tools, enable less-technical personnel to participate in code creation activities. This increases the potential to scale human resources while reducing development timelines and costs \citep{binzer2024lowcode}. 
+
+We take a further step, and question the need to retain the software artifact itself: software may be disposed of, and regenerated if or when needed. For this to succeed, we need to be able to describe what specifically is removed in the development process. 
+
+\subsection{Ephemeral Infrastructure: Rethinking local ownership}
+
+Cloud infrastructures (hardware, infrastructure to support hardware (cooling, power)) are now available as transient resources, providing an alternative to local ownership \citep{buyya2009cloud, armbrust2009above}. We can deploy software and input data to a short-term rental of a virtual infrastructure stack (CPU, memory, storage) with an operating system, run the logic, and remove all proprietary software and data (input and results) from the rented data center instance. Infrastructure is now ephemeral: we can make a decision of whether to keep internal infrastructure (own and operate hardware and operating system instances) versus simply deploying our business logic to a cloud instance on demand (or reservation), and letting it go when our needed computation is complete. 
+
+We extend this notion from hardware and operating system infrastructure to software: by choosing to retain or dispose of software, the logic becomes ephemeral. It need not necessarily be persisted.
+
+\section{Why Ephemeral Software?}
+\label{sec:whyEphemeral}
+ What if the promise of Figure~\ref{fig:promiseOfAI} holds true? What if we can generate software simply by typing a prompt, and running the code that the AI generates in response? 
+
+ There is a sense of freedom in the idea of generating software on demand. Under traditional software development assumptions, code is expensive: it takes time and not-inexpensive human resources with significant technical expertise and substantial development experience to produce durable software deliverables. Once delivered, the software remains in use in its executable form. Over time, technical debt accumulates as the organizational environment changes, but the software remains in its durable form. This continues until there is a conscious effort to start a new project to update the logic. Once a project is conceived,  there is a schedule to be negotiated: where does this new project fit in the organization's development priority list? If the priority is not near the top, there may be a significant period until the technical resources are available to address the changes needed. 
+
+In contrast, the promise of AI-generated transient software creates a new software development space, where stakeholders of many kinds can work with an AI to produce software on more dynamic basis. This allows for greater responsiveness to changes in the organizational environment and the subsequent new software requirements those changes generate. Here, everyone from the C-suite strategists to the newly-hired marketing interns can generate software, and re-generate it with changes as needed. This software can serve individual productivity needs (e.g., prioritizing email, maintaining a to-do list), support organizational processes (e.g., helping to clean data for subsequent machine learning model-building), or support  brainstorming in corporate strategy sessions. There is untapped potential here, as well as space for exploration. Removing the assumption of developer-based development, combined with the freedom implied in software ephemerality, creates the potential for an entirely new way of looking at software logic. 
+
+While these potential benefits are tantalizing, the ephemerality decision to choose to generate, use, and then delete software is a relatively new concept. Making this requires a proactive decision supported by sound reasoning, and agreed upon by both stakeholders and technical staff. Why might an organization choose a transient approach? AI code generation tools offer the promise of less expensive software arising from the ephemeral choice. In the remainder of this section, we explore the economics of software development under ephemeral and durable decisions. 
+
+\subsection{Token Costs}
+What are the cost differences in a durable software choice versus a transient one? Economically, ephemeral software has become feasible due to the expanding capabilities available from generative artificial intelligence models. AI costs are declining over time. These costs are expressed in terms of \textit{tokens}: AI pricing models incorporate both input tokens (prompting text, input data, and conversational history) and output tokens (text provided by the AI, based on a prompt) [NEEDS CITATION]. Table~\ref{tab:token-pricing} summarizes the prices of AI models
+ as obtained from public reports and genAI tools themselves [NEEDS CITATIONS]. 
+
+\begin{table}[H]
+\centering
+\caption{Token Pricing Trajectory for State-of-the-Art AI Models (\$/1M tokens)}
+\label{tab:token-pricing}
+\small
+\begin{tabular}{l l r r}
+\toprule
+\textbf{Date} & \textbf{Model} & \textbf{Input} & \textbf{Output} \\
+\midrule
+Mar 2023   & GPT-4              & \$30.00 & \$60.00 \\
+Nov 2023   & GPT-4 Turbo        & \$10.00 & \$30.00 \\
+May 2024   & GPT-4o             & \$5.00  & \$15.00 \\
+Jan 2025   & Claude 3.5 Sonnet  & \$3.00  & \$15.00 \\
+Mar 2025   & GPT-4.1            & \$2.00  & \$8.00  \\
+Mid 2025   & Claude Sonnet 4    & \$3.00  & \$15.00 \\
+Early 2026 & Gemini 2.5 Pro     & \$1.25  & \$10.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+%An exponential fit yields a half-life of approximately 0.8~years: 
+Token prices for state-of-the-art AI models halve approximately every 10~months, which is even faster than Moore's Law for transistors. This creates an interesting \textit{cost asymmetry}. Generation cost is the highest in terms of AI tokens,
+which are declining at $\sim$60\% per year. Adaptation cost (analyzing, understanding, and modifying existing software)   consumes the most developer costs, growing at $\sim$3--4\% per year. [CITE, or look through Wolfgang's]
+
+\subsection{Cost of Transience}
+
+To illustrate the token costs of generating software using an AI coding tool, we conducted an experiment in generating software for common data-management tasks withing an accounting domain. We designed a set of four target applications designed to mimic functionality needed to support common accounting functions (i.e., applications to be built or generated). The first application is a CSV analyzer, capable of simple data cleaning tasks for comma-separated data. The second application is a straightforward churn prediction model. The third supports a more complex data cleaning task, where the AI is given the input and expected output, and needs to determine which input features need cleaning, based solely on the expected output. The fourth application is expected to produce a set of complex credit rating analyses, suitable for submission to a corporate credit committee. Full details for these applications are provided in Appendix~\ref{app:details}. 
+
+Table~\ref{tab:experiment-results-token-summary} shows the raw token consumption for each experimental case, and the corresponding token cost using both Opus and Sonnet pricing schemes from the time of the experiment. (Appendix~\ref{app:results} provides implementation details and full experimental data.)
+
+\begin{table}[H] \centering \caption{Token Cost: Experimental Application Code Generation Results} \label{tab:experiment-results-token-summary} \small \begin{tabularx}{\textwidth}{ >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X } \toprule \textbf{Metric} & \textbf{Tiny CSV} & \textbf{Small Churn} & \textbf{Medium CLV} & \textbf{Large Credit} \\  Total tokens & 453{,}752 & 987{,}415 & 810{,}143 & 726{,}628 \\ \addlinespace  Experimental Build Cost (Opus~4.6 pricing) & \$0.64 & \$1.26 & \$2.00 & \$1.15 \\ Experimental Build Cost (Sonnet~4 pricing) & \$0.39 & \$0.76 & \$1.20 & \$0.69 \\ 
+\bottomrule \end{tabularx} \vspace{4pt} \noindent\scriptsize\textit{Note.} \end{table}
+
+The experimental results, demonstrating token consumption across the four experimental applications, are reported in Appendix~\ref{app:results}. These results show that, clearly,  code generation via AI is inexpensive, based on raw token costs. As a preliminary indicator, there is potential economic value in using AI tools to generate software, with the expectation that the cost of multiple re-generations of transient, ephemeral software would be similarly inexpensive. \textit{This experiment illustrates initial support for an incentive to pursue an ephemeral decision strategy in software development. }
+
+
+\section{Identifying the Challenges of Ephemeral Software}
+\label{sec:challenges}
+In this section, we explore the notion of ephemeral software in greater detail. We begin with an exploration of the differences between the code generation 
+%paradigm
+approach
+promised by AI and code generation as practiced more traditionally. We develop this discussion as an investigation with evidence from existing work on success factors in software development, as well as theoretical perspectives. From this exploration, we identify three major research challenge areas for further discussion and development. 
+
+In traditional software development, projects proceed through specification, design, and development phases. Stakeholders and designers/developers discuss expectations and reach agreement on requirements. Designers/developers then build prototypes to serve as the basis of further discussion and refinement of requirements agreements. This discuss and build iteration cycle continues until both parties agree that the software meets requirements.
+%
+% Deb: is "discuss-build iteration cycle " a well-known thing? 
+%
+The designers/developers then release the software for stakeholders' use. This process is illustrated in Figure~\ref{fig:tradVsHype}A as a UML activity model, where the responsibilities of the stakeholders and technical staff are shown within their respective swimlanes.
+
+\begin{figure}[hb]
+    \FIGURE
+    {
+        \begin{tabular}{c @{\hspace{0.5in}} c}
+            \begin{tabular}{c}
+                \includegraphics[height=2.5in, keepaspectratio]{Traditional.png} \\
+                \small [A] Traditional development
+            \end{tabular}
+            &
+            \begin{tabular}{c}
+                \includegraphics[width=1.75in, keepaspectratio]{Current.png} \\
+                \small [B] Promise of AI Code Generation
+            \end{tabular}
+        \end{tabular}
+    }
+    {Contrasting Traditional Development with the Promise of AI-based Software Generation. \label{fig:tradVsHype}}
+    {Text of the notes.}
+\end{figure}
+
+In contrast, Figure \ref{fig:tradVsHype}B (which replicates Figure~\ref{fig:promiseOfAI}) illustrates the current promise of AI code generation, exemplified in its vibe coding form. Here, a (potentially non-technical) human prompts the AI for desired logic, iteratively as needed, until the AI generates code that behaves as the prompter intends. With the first prompt, the AI creates a Product Requirements Document (PRD) that summarizes the expected functional and non-functional requirements. The human considers the generated code, and prompts the AI with modified requirements, which the AI incorporates in the PRD and uses the PRD to provide a new version of the desired code. This iteration continues until the human is satisfied with the code and begins to use the software. 
+
+While this vibe coding scenario can work well for less-complex logic needs, it currently faces challenges as a project becomes larger, with more complicated requirements proposed by a multi-faceted set of stakeholders. \citet{sarkar2025vibecoding} found that although vibe coding can speed initial conceptual development and provide code for less complex needs, there is still a need for technologically trained humans in the loop as projects become larger and more complicated, potentially addressing the needs of multifaceted stakeholders. 
+
+Studies of vibe coding describe quality-oriented challenges as well. \citet{fawzy2026vibecoding} found that vibe coding encouraged a greater focus on speed of delivery, at the cost of quality assurance, testing, and validation. \citet{li2026productteams} found that vibe coding produces higher rates of integration and reliability issues. 
+
+In an attempt to balance the trade-off between the promises and risks of vibe coding, organizations are currently engaged deeply in the process of incorporating AI into their processes and workflows. The actual usage of AI in code-building falls on a continuum, spanning (as example scenarios) from full delegation to the AI, to team-in-the loop to individual AI-assisted code generation. These example cases are illustrated in Figures \ref{fig:tradDev}[A], \ref{fig:tradDev}[B], and \ref{fig:tradDev}[C] (where Figure \ref{fig:tradVsHype}[C] replicates Figure \ref{fig:tradDev}[B]). Note, these are  illustrative cases only, and  not intended to represent the full spectrum of possibilities.
+
+\begin{figure}[hb] 
+    \FIGURE 
+    {
+        \centering 
+        \begin{minipage}[t]{2in} 
+            \centering 
+            \includegraphics[width=\linewidth]{DevAssistIndividual.png}\\[2pt] \small [A] Developer and stakeholder teams engage AI 
+        \end{minipage} 
+        \hspace{0.3in} 
+        \begin{minipage}[t]{2in} 
+            \centering 
+            \includegraphics[width=\linewidth]{DevAssistGroup.png}\\[2pt] \small [B] Development team in the loop    
+        \end{minipage} 
+        \hspace{0.3in} 
+        \begin{minipage}[t]{1.25in} 
+            \centering 
+            \includegraphics[width=\linewidth]{Current.png}\\[2pt] \small [C] Vibe coding 
+        \end{minipage} 
+    } 
+    {A continuum of possible AI-human coding delegation.\label{fig:tradDev}} 
+    {Text of the notes.} 
+\end{figure}
+
+ 
+
+For this tradeoff space,  recognizing simplicity of interaction as one of the promises of AI,  we consider the question of what is needed to support transience for software. How can we dispose of software, and easily regenerate it at a later time? To explore this question, we first seek to identify the core elements common to the tradeoff and the promise of simplicity. In all cases, the common element: the need to capture and communicate the \textit{human intent} to the AI. The more clearly this intent can be captured and exploited by the AI, the more likely it is that that the AI will produce code that meets human needs. 
+
+In the tradeoff space, the promise of AI, particularly in the case of vibe coding, tends to downplay the importance of this human intent, suggesting that useful software can be reached by iterative prompting and reaction to generated code. Yet, the IS literature places great emphasis on this intent, particularly in the literature on conceptual modeling. 
+
+In traditional software development practice (see, e.g., Figure~\ref{fig:tradVsHype}[A]), conceptual modeling occurs in the activities related to specifying and documenting requirements. Historically, this phase of software development has proven to be challenging. Research in software development shows that reaching agreement on the nature of the problem domain and the requirements of a software solution to address the problem is not easy, and that shallow efforts to describe requirements rarely suffice \citep{krogstie2006quality, wand2002research}. Further, research also shows that the process of conceptual model promotes deep thinking and reflection among team members, helping to uncover important requirements and identify critical characteristics of the problem domain \citep{wand1990ontological}. In fact, the findings in the literature demonstrate that this deep reflection and engagement, to the point of establishing a shared mental model, is critical: without such reflection and engagement, important aspects of the problem remain buried, and crucial requirements may be overlooked \citep{jarke1993requirements}. 
+
+% Have we noted  IS (information systems) somewhere?
+
+The broader IS literature emphasizes the critical importance of this deep reflection and shared mental model-building. The influential work of \citep{orlikowski2000practice} and \citep{orlikowski2001itartifact} show that technology is not an isolated artifact within an organization. In fact, technology shapes the organization as much as the organization shapes technology. 
+
+Clearly, building a shared concept of intent requires time and effort, and yields significant value in the software development process. In any human-AI code generation collaboration, this notion of human intent must be transferred to the AI, so that the AI can develop specific requirements from the intent, and then generate software. 
+
+Supporting transience for ephemeral software introduces a further requirement. If we dispose of generated software after use, then we must re-generate the software when the need for it again arises. Considering the time and effort required to reach consensus on intent, we clearly do not want to repeat the intent-building process every time the software is needed. Therefore, we need to \textit{retain intent} over multiple use cycles, updating it as needed when new requirements for the software arise. {\bf Challenge 1:} How do we address the problem of transferring and managing intent over time? 
+
+
+If we can overcome the challenge of managing intent, a second challenge arises. {\bf Challenge 2}: how do we validate the outcome, i.e., how do we ensure that what the AI produces matches the human intent? This will likely require validation at multiple points, once for each point where a transformation occurs. For example, the AI must transform the input human intent into a set of specific requirements (one point of validation) and then turn those requirements into code (another point of validation). 
+
+
+If we can overcome these first two challenges in enabling transience for software, then the final step is a disposition decision. {\bf Challenge 3}: Should the software be transient or durable? If so, on what basis should we make this decision?
+%\textit{Our third challenge explores boundary conditions for this decision in greater detail.} 
+%
+Therefore, we need to identify boundary conditions for this decision in great detail, including metrics to be used as a basis for making the decision.
+
+We explore these three challenges and develop associated research agendas in the next three sections. In this process, we are guided with a set of dual goals: 1) retain as much as possible the value of the human work of developing intent, and 2) delegat  as much work as possible to the AI. 
+
+
+\section{Challenge: Capturing and Transferring Human Intent to the AI}
+\label{sec:intent}
+
+Given the importance of intent, we focus our first challenge on managing intent, and the role it plays in supporting transience for generated software. We present a set of relevant research areas below. 
+
+\textbf{Capturing intent:} The literature holds a long history of research on intent, from the perspective of humans deciding what a prospective software system should be able to do. The scope of this challenge covers software development as a whole. Many of the difficulties are documented in requirements engineering, conceptual modeling, and even project management. 
+
+Since intent is a critical part of any software development project, this challenge clearly extends to the ephemeral software space. \textit{RQ: Does support for software transience change or add new requirements to the problem of capturing intent, or is this the development and capture of human intent independent of the later decision on software disposition?}
+
+\textbf{Transferring intent from human to AI:} The problem of transferring human intent to the AI has deep roots in meaning. The literature documents a vast array of human tools, models, and processes designed to support the development of shared mental models and human agreement. These representation mechanisms drive human value, but do not translate well to machine processing. Since transferring intent from human to AI is required for any AI code-generation scenario, this challenge area is broader than, and includes, the ephemeral software space. \textit{RQ: Does support for software transience change or add new requirements to the problem of transferring intent from human to AI, or is this the development of human intent independent of the later decision on software disposition?}
+
+\textcolor{red}{PRD -- Do we need more earlier onthis?]]}
+
+\textbf{Regenerating software:} For ephemeral software problem space, where a decision has been made to dispose of software after generation and use, there is a requirement for rebuilding code anew when needed again. {\textcolor{red}{[ADD REFERENCE TO STRAWMAN PROCESS HERE]} Is it sufficient to build this code from the PRD, which captures technical requirements, including functional and non-functional requirements? Or is there a need to work directly from human intent? (One or the other must be stored for iterative code generation over time.) 
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1.75in, keepaspectratio]{Process.png} %Callout External Image
+    \caption{Transitioning intent; validation; disposal decision. \label{fig:challenges}}
+    % Text of the notes.
+{Text of the notes.}
+\end{figure}
+
+\textbf{Documenting intent:} If we need human intent, this implies a need for the AI to document intent, and maintain an archive of this information. What would this contain? In what format? Is there a need for a designed encoding process for the AI to use in storing and processing intent information?
+
+\textit{RQ: What type of stored information is required to support re-generation of code over time? What does that stored information contain? }
+
+[Need to incorporate Wolfgang's table. Use table headers (scope, frequency, etc.) to modify full questions.]
+
+\section{Challenge: Validating Human Intent in the Code Generation Process}
+\label{sec:ephemeralProcess}
+
+Where the task of generating document and software artifacts is delegated to an AI, validation becomes critical to ensure that the AI's output meets requirements. 
+
+Under the assumption that the AI's work needs to be checked, this validation is likely required for every step [refer to new figure] where the AI generates an output that will be used in the code-generation process. 
+
+While validation generally is an important and wide-ranging problem in software development in general, we consider specific problems associated with enabling ephemeral software. In this section, we describe the specific challenges associated with each generation-validation step.
+
+\textbf{Validation requirements:} How much validation is actually required? The simple model put forward in industry marketing efforts and social media rarely discusses validation. If we need to validate everything that the AI generates, then we need to validate the intent representation, the PRD, and the generated software itself. \textit{RQ: Can validation be skipped (under specific conditions, if needed) for any of these generation steps?}
+
+\textbf{Validation goals:} How to define goals for validation? Validation metrics are often described as "passing" some threshold, implying a binary decision. In fact, some metrics may represent a continuum of possible results, rather than presenting a simple binary variable. Further, defining multiple validation metrics raises the possibility of conflicting goals, where it may not be possible for the AI to resolve the conflict. \textit{RQ: How do we know that the AI has successfully (enough) "passed" a validation milestone? }
+
+\textbf{Resolving validation failure:} If validation for a generation step does not pass, how does the AI proceed? There is a need for additional information and confirmation, which implies a need to iterate further with humans. How do the humans and AI communicate? Can the AI request additional information, confirmation, and direction? This does not seem to be and easily supported mode of communication. Can the AI initiate a new conversation with humans, to resolve open questions? This raises a larger question: how to treat AI as something of a peer (able to initiate communication), rather than an entity generally expected only to respond? {RQ: How can we enable AI-human and human-AI communication, to allow all participants to fully participate in the software development process?}
+
+[Check Wolfgang's process picture. There is a very clear point where he specifies that the PRD be checked against the natural language version of intent (raw documents provided by humans), rather than the intent document. How can this be supported? ]
+
+
+\section{Challenge: Defining Boundary Conditions and Decision Criteria}
+\label{sec:decisionCriteria}
+
+In this section, we consider when it makes sense to choose an ephemeral approach. Such a decision requires ways to characterize the decision context. Such descriptions or metrics can serve to inform decision-makers on selecting boundary conditions (i.e., when is it (not) appropriate to choose an ephemeral approach for a specific application context?) and making a choice for (against) ephemerality (within the selected boundaries, what is the threshold or tipping point of a particular variable to lead to a positive decision to pursue an ephemeral approach?). 
+
+\textbf{Defining boundary conditions:} What will qualify a proposed software application for a transient approach? In many organizations, there may be specific characteristics of the desired code or functionality that involve mission-critical domains or safety concerns that would disqualify an application for transience, so that a more traditional approach would be followed. For example, some organizations may decide that software expected to interact with an organization's cybersecurity defenses would require greater oversight than an ephemeral approach would allow. A domain with substantial regulatory oversight (e.g., healthcare, nuclear power generation) would require a similar approach. Other organizations (perhaps those focused on identifying new threat vectors) might encourage an ephemeral approach to respond to the dynamic nature of the threat environment. \textit{RQ1: How can a decision-maker organize and prioritize context characteristics to ensure that the selected boundary conditions for a software project make sense for the organization's goals and strategy?}
+
+
+
+\textbf{Identifying candidate metrics and thresholds:} There may be many options for measuring how well an ephemerality decision metric will work for a particular problem space and organization. Thus far, we have considered an economic metric as an example. Specifically, we have analyzed the direct cost of token consumption, and compared this to the estimated cost of traditional development in-house or software purchase from a vendor. In many cases, considering solely token cost as a metric may be too simplistic, omitting important aspects of cost present in a development project. For example, there may be significant effort involved in communicating requirements via prompt engineering. There may also be substantial work involved in communicating the novel aspects of a project to an AI coding tool. {RQ2: How should decision-makers identify candidate metrics, and choose a metric that aligns to the organization's priorities?}
+
+
+
+\textbf{Evaluate the quality and utility of available comparison metrics:} In order to make a comparison, a decision-maker must define a comparison case from among the available existing metrics. In the example case of token economics, the values for comparison case represent the cost of a software project using traditional development practices. These use estimation models [cite, cite, cite]. These models are known to overestimate development costs, in many cases significantly [cite, cite, cite]. In our token value case, if the comparison metric does not provide a sufficiently accurate comparison case, the cost savings in choosing a transience approach may be substantially overestimated, with actual savings accrued over time returning less than expected. There is room here for two research streams: improving the comparison metrics themselves, and developing new risk models to account for the possibility of over- or under-estimation of comparison values (particularly when improving the metrics themselves is not a viable or feasible option). 
+
+
+
+\subsection{Text on overestimation and purchase costs: needs work}
+
+\textcolor{red}{This subsection contains data and text based on Wolfang's original draft. This needs to be consolidated into a short explanation of the data and potential impacts, and the data and explanations need to be moved to appendices.}
+
+\subsubsection{Overestimation}
+Overestimation: Synthesis cost is driven by the \textit{hardest} components: in the large system, 20 hard tasks with 
+domain-specific correctness requirements account for 72\% of software costs. 
+These estimates exhibit significant uncertainty ($\pm$2--5$\times$), with the software cost estimation literature showing systematic overestimation in decomposition-based models \citep{jorgensen2007systematic, jorgensen2004review}. (Overestimation is a broader problem than ephemerality, but it exists and deserves mention.) 
+
+Table~\ref{tab:overestimation} repeats the experimental costs and estimated decomposition costs from Table~\ref{tab:cross-track-transposed}, with the addition of an overestimation rate. In all cases, the decomposed model overestimates by one to two orders of magnitude on cost. The overestimation ratio ranges from 62$\times$ (CSV) to 196$\times$ (Credit).
+
+\begin{table}[H] \centering \caption{Experimental Results} \label{tab:overestimation} \small \begin{tabular}{lcccc} \toprule \textbf{Metric} & \textbf{Tiny CSV} & \textbf{Small Churn} & \textbf{Medium CLV} & \textbf{Large Credit} \\  Experimental Token Cost & \$0.39 & \$0.76 & \$1.20 & \$0.69 \\ Estimated Decomposed Task Cost & \$24 & \$61 & \$150 & \$135 \\ Overestimation & 62$\times$ & 80$\times$ & 125$\times$ & 196$\times$ \\ \bottomrule \end{tabular} \end{table}
+    
+\subsubsection{Other ideas to include somewhere} 
+
+Individual agentic tasks (e.g., for generating software) can require millions of tokens, with variance up to 10$\times$
+between runs on the same task \citep{ruan2025spending}. 
+
+What real option theory says about decision-making, as applied to token costs 
+    
+
+\subsubsection{Converting Tokens to Traditional Build Costs}
+
+In practice, raw token counts do not capture all the work in generating code. Translating token prices more realistic into code generation costs requires objective estimates of what agentic coding actually consumes, taking into account the full complexity of the generation process. To provide such an estimate, we present an estimated cost comparison to the traditional build decision case, using commonly accepted task decomposition methods, e.g., COCOMO [needs citation]. These methods analyze the requirements for a proposed application, and break down the work structure into tasks of equivalent relative size for tasks of the same complexity (e.g., easy, medium, hard). Appendix~\ref{app:decomp} provides a task decomposition for each experimental application, and a description of common tasks pricing methods to allow for a comparison to the estimated decomposition case. 
+
+\subsubsection{Measures of AI effort}
+
+We define a per-task cost, based on common current measures of AI effort. Table~\ref{tab:agent-costs} describes a set of common methods for estimating software build costs, based on task decomposition. 
+
+\begin{table}[htbp] \centering \caption{Approximate costs of a generic agentic AI task, based on task decomposition methods } \label{tab:agent-costs} \scriptsize \begin{tabularx}{\textwidth}{ >{\raggedright\arraybackslash}p{3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.5cm} } \toprule \textbf{Workflow} & \textbf{Description} & \textbf{Cost} \\ \midrule Cursor agentic session & Multi-file code generation and editing performed by the Cursor agent in the Cursor IDE & \$2--5 per session \\ Devin ACU & Billing unit for Cognition agents: One unit of active autonomous work by Devin (approximately 15 minutes)& $\sim$\$2 per ACU \\ SWE-bench instance & Single benchmark attempt on a SWE-bench task using state-of-the-art models & \$0.03--0.30 per attempt \\ \bottomrule \end{tabularx} \end{table}
+
+In Table~\ref{tab:agent-costs}, the Cursor and Devin pricing estimates refer to cost examples for commercial AI tools. The SWE benchmark provides an estimation of task costs, based on reported experiments of AI tools resolving issues in code uploaded to source code repositories, such as GitHub. 
+
+Based on Cursor pricing for the Claude Sonnet~4 AI model (\$3/\$15 per 1M input/output tokens) (cite), a \$2--5 session
+implies 250K--650K total tokens per task, which varies depending on task complexity and
+iteration depth. We used the midpoint of
+\$3.50 per coding task (corresponding
+to $\sim$400K total tokens). Each task
+produces approximately 100--500~lines of working, tested code. [ADD CITATIONS or URLs in notes]
+
+From the application task decomposition (Appendix~\ref{app:decomp}) and the per-task cost of \$3.50 per tasks, we can compute an estimated decomposition cost, and compare it to raw token costs. Table~\ref{tab:synthesis-cost} presents a summary of computed estimated generation costs, compared to raw token costs alone. Estimated token counts are based on pricing of \$8.52 per 1M tokens. This pricing is based on the cost of tokens at the time the experiments were run (see Table~\ref{tab:token-pricing} for the decomposed cost source details. The experimental token costs in Table~\ref{tab:synthesis-cost} are repeated from Table~\ref{tab:experiment-results-token-summary}).
+
+\begin{table}[htbp] \centering \caption{Comparison: Experimental versus Estimated Costs via Decomposition} \label{tab:synthesis-cost} \scriptsize \begin{tabularx}{\textwidth}{ >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X } \toprule & \textbf{Tiny CSV} & \textbf{Small Churn} & \textbf{Medium CLV} & \textbf{Large Credit} \\  \midrule {\textit{Actual Experimental Costs:}} \\
+Total tokens & 453{,}752 & 987{,}415 & 810{,}143 & 726{,}628 \\ \\
+Experimental Token Cost (Opus token pricing)  & \$0.64 & \$1.26 & \$2.00 & \$1.15  \\Experimental Token Cost (Sonnet token pricing)  & \$0.39 & \$0.76 & \$1.20 & \$0.69 \\
+\midrule 
+\multicolumn{5}{l}{\textit{Cost computation via decomposition:}} \\ 
+Estimated input tokens & $\sim$1.512M & $\sim$3.888M & $\sim$9.504M & $\sim$8.56M \\   
+Estimated output tokens & $\sim$1.288M & $\sim$3.312M & $\sim$8.096M & $\sim$7.29M \\  
+Estimated total tokens & $\sim$2.8M & $\sim$7.2M & $\sim$17.600M & $\sim$15.85M \\ 
+\\
+\quad Easy cost & \$12 & \$16 & \$23 & \$23 \\ \quad Medium cost & \$8 & \$31 & \$54 & \$47 \\ \quad Hard cost & --- & --- & \$53 & \$35 \\ Component subtotal & \$20 & \$47 & \$130 & \$105 \\ \addlinespace Integration & 1 round @ \$4 & 2 rounds @ \$7 & 3 rounds @ \$7 & 3 rounds @ \$10 \\ Integration cost & \$4 & \$14 & \$21 & \$30 \\ \addlinespace \textbf{Total synthesis cost} & \textbf{$\sim$\$24} & \textbf{$\sim$\$61} & \textbf{$\sim$\$150} & \textbf{$\sim$\$135} \\ \addlinespace 
+\bottomrule \end{tabularx} \end{table}
+
+To fully appreciate the cost differences, we consider the experimental costs as compared to actual software licensing costs for commercial versions of the experimental applications. 
+
+Table~\ref{tab:gen-buy} provides a comparison of actual generation costs (based on experimental results reported in Appendix~\ref{app:results} to annual subscription costs for commercial versions of each experimental case. Commercial subscription costs are provided on an annual basis, so the experimental costs are converted to include expected regeneration costs on an annualized basis. 
+
+\begin{table}[htbp] 
+    \centering 
+    \caption{Annual Economics and Generate-vs-Buy Comparison} 
+    \label{tab:gen-buy} 
+    \scriptsize 
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X} 
+    \toprule & \textbf{Tiny} & \textbf{Small} & \textbf{Medium} & \textbf{Large} \\ & \textit{CSV analyzer} & \textit{Churn analysis} & \textit{CLV analysis} & \textit{Credit analysis} \\ 
+    \midrule Synthesis frequency & Daily & Bi-weekly & Monthly & Monthly \\ 
+    Annual Generate cost (est.) & $\sim$\$6{,}200 & $\sim$\$1{,}460 & $\sim$\$1{,}800 & $\sim$\$1{,}600 \\ 
+    Annual Generate cost (emp.) & $\sim$\$98 & $\sim$\$18 & $\sim$\$14 & $\sim$\$8 \\ 
+    Annual Buy cost & \$300 & \$125K & \$1{,}790--2{,}150 & \$25K \\ 
+    \textbf{Gen/Buy ratio (emp.)} & \textbf{1:3.1} & \textbf{1:6{,}944} & \textbf{1:128--1:154} & \textbf{1:3{,}125} \\ 
+    \bottomrule 
+    \end{tabularx} 
+\end{table}
+
+The synthesis frequency refers to how often the software is used, requiring re-generation under an ephemeral choice. The annual generate cost (est.) is the estimated annual generation cost, as computed by the task decomposition for each application case (see Appendix~\ref{app:decomp}) and the estimated per-task cost models described in Table~\ref{tab:agent-costs}: estimated generation cost $=$ task count $\times$ estimated cost per task / test case pass rate. The annual generate cost (emp.) describes the annual generation cost based on experimental results: generation cost $\times$ generation count per year. The annual buy cost represents the cost of commercial software providing equivalent functionality, on an annual basis [Needs sources citations for numbers].
+Gen/Buy ratio (emp.): cost differential for ephemeral choice, described as a ratio: experimental generate : annual buy cost.
+
+
+\section{Discussion and Implications}
+\label{sec:discussion}
+
+Advances in AI have led to the suggestion that it might be feasible to have ephemeral software. 
+
+\begin{table}[ht] 
+\centering 
+\caption{Research Topics, Questions, and Challenges} 
+\begin{tabular}{|p{3.5cm}|p{5.5cm}|p{5.5cm}|} 
+    \hline \textbf{Research Topic} & \textbf{Research Question} & \textbf{Challenges in Addressing Question} \\ 
+    \hline Capturing intent & & \\ 
+    \hline & & \\ 
+    \hline Validating generated & & \\ 
+    \hline & & \\ 
+    \hline Identifying target application characteristics & & \\ 
+    \hline & & \\ 
+    \hline 
+\end{tabular} 
+\label{tab:research_topics} 
+\end{table}
+
+
+The benefits are obvious, given the rate at which the demand for system development changes and evolves over time as organizations react to changing environments. The promise of ephemeral software is to facilitate a faster reaction. 
+
+However, challenges of ephemeral software are significant. As in traditional requirements engineering translating human intent to an AI is non-trival, even though there are some suggestions in the literature and popular press, that it might be easies than it would actually be.  
+
+In this commentary, we have identified and described the most pressing challenges related to feasibility, cost, balance, and boundaries. From an economic perspective, ephemeral software seems feasible. If metrics and other considerations (e.g., availability of AI tools), can be put in place, then major changes will become feasible. 
+
+%Come back to ephemeral theme: it seems feasible, but certainly needs work. if done fully and well, this has many downstream effects (perhaps themselves forming a research agenda once these challenges are addressed). potential to make major changes across the board. Locally within organization, on project teams, for individuals. 
+
+There is a potential impact on the global software industry, which may result in retraining or reskilling. There is a risk of losing implicit organizational knowledge. 
+% DEB -- I HAVE A PAPER ON THST. PUBLISHED IN ACM TMIS.
+% Knowledge management in a world of generative AI: Impact and Implications.
+%The management of organizational and worker knowledge is a critical part of any organization. Knowledge management recognizes the explicit knowledge that workers contribute to an organization, as well as the organizational knowledge and skills acquired over time. The potential impact of generative AI (GenAI) raises many issues and opportunities related to effective knowledge management as organizations explore the impact and implications of its adoption. This research explores issues related to an increasing world of GenAI and proposes a Framework for Knowledge Management in the GenAI Era. Knowledge management workers, who are novices, might be more inclined to use generative AI for performing their tasks. Expert knowledge workers might focus on quality evaluation and quality assessment. Adoption of GenAI may help with the progression from novice to expert, while freeing up time and and resources for other work. Challenges include the potential loss of critical organizational knowledge, definition of job-related requirements, expectations, and tasks, as well as over-reliance and loss of tacit or unarticulated knowledge. These challenges must be balanced against available access to large amounts of general and domain-specific knowledge from GenAI to capture the value realized from its adoption.
+
+@article{storey2025knowledge,
+  title={Knowledge management in a world of generative AI: Impact and Implications},
+  author={Storey, Veda Catherine},
+  journal={ACM transactions on management information systems},
+  volume={16},
+  number={3},
+  pages={1--14},
+  year={2025},
+  publisher={ACM New York, NY}
+}
+
+
+%Potential impact to global software industry? Retraining, reskilling, consider new strategic projects that use skills in other areas. (Shift people to human intent, rather than technical details that AI can do. Trust architects to make strategic decisions (make them more of a peer?)
+
+Shifting of employees to focus on user intent, a long-standing and well-known challenge of software engineering, may lead to humans taking more responsibility for assessing how well an AI tool captures intent and whether an AI tool proposes an effective architecture for progressing the ephemeral software development. 
+
+A balance is required. 
+Although there is a great deal of hype and enthusiasm about code generation with AI, it 
+cannot possibly support major initiatives in a full-spectrum way. Boundary conditions must be identified. However, the goal is worthy, and AI will continue to gain capabilities, there will continue to be potential growth in this area, consistent with the future as AI changes. 
+
+THe cost of AI tool adoption is 
+ non-trivial, and blurry (very, very blurry) at the current time. It is not possible to pin anything down with clarity at the moment, leading to further uncertainty.  Cost savings may be more substantial if Ephemeral approach is feasible, and allows an organization to avoid consulting/contracting with an external software vendor.
+
+[Needs to end on a happy note. Freedom, flexibility, choices that break out of assumptions that exist today, but are based on old assumptions and different economic models, where code is custom human work.]
+
+Much of this research agenda focuses on what we as humans can do to make this better. Experience with AI tools will only improve human-AI understanding of AI capabilities. Work in challenge areas will support this. 
+
+"Building this new human-software relationship will include fundamental rethinking of ways of working that we had assumed to be mature and settled. "  [from intro: return to this theme? or another theme from the intro?]
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This research has examined the feasibility of ephemeral software as motivated by advances in AI tools that are capable of processing text and generating code.
+Although ephemeral software may be economically feasible in certain situations, there are also challenges associated with moving from traditional, durable software to transient software. This leads to a research agenda that focuses on: the continuum of AI-human coding delegation; capturing,  transferring, and validating human intent; and analyzing ephemeral software from a make versus buy perspective. 
+
+%Recogning that the concept of ephemeral software is not new, advance in AI have brought its feasibility back to our attention. 
+
+
+% Acknowledgments here
+\ACKNOWLEDGMENT{We wish to express our appreciation for support from xxx}
+% J. Mack Robinson College of Business xxx
+%gratitude to 
+%[acknowledge individuals, organizations, or institutions] for their invaluable contributions to this research. We are also grateful to [mention any additional acknowledgements, such as technical assistance, data providers, or colleagues] for their support and assistance throughout the course of this work.
+}
+
+
+% References here (outcomment the appropriate case)
+
+% CASE 1: BiBTeX used to constantly update the references
+%   (while the paper is being written).
+\bibliographystyle{informs2014} % outcomment this and next line in Case 1
+\bibliography{references} % if more than one, comma separated
+
+
+
+% CASE 2: BiBTeX used to generate mypaper.bbl (to be further fine tuned)
+%\input{mypaper.bbl} % outcomment this line in Case 2
+
+%If you don't use BiBTex, you can manually itemize references as shown below.
+
+%\bibliographystyle{nonumber}
+
+%\begin{thebibliography}{3}
+%\providecommand{\natexlab}[1]{#1}
+%\providecommand{\url}[1]{\texttt{#1}}
+%\providecommand{\urlprefix}{URL }
+
+%\bibitem[{Smith(2005)}]{smith2005}
+%Smith J (2005) Optimal resource allocation in humanitarian logistics.
+%  \emph{Journal of Operations Research} 30(2):123--135.
+  
+%\bibitem[{Jones(2010)}]{jones2010}
+%Jones S (2010) Stochastic programming models for humanitarian logistics.
+%  \emph{INFORMS Mathematics of Operations Research} 35(4):567--580.
+
+%\bibitem[{Brown(2015)}]{brown2015}
+%Brown D (2015) \emph{Introduction to Stochastic Programming} (Springer).
+
+%\end{thebibliography}
+
+
+
+\begin{APPENDICES}
+% \section{<Title of Section A>}
+% \section{<Title of Section B>}
+% etc
+\include{AppendixA_apps}
+\include{AppendixB_experimentalResults}
+\include{AppendixC_decomposition}
+\include{AppendixD_annualCost}
+\end{APPENDICES}
+
+%%%%%%%%%%%%%%%%%
+\end{document}
+%%%%%%%%%%%%%%%%%

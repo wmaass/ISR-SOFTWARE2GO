@@ -1,0 +1,25 @@
+case,run,adr_mean,after_cleaning,best_auc,best_model,bgnbd_alpha,bgnbd_r,churn_rate,columns,composite_risk,country_nulls,customers,debt_ebitda,fy2023_ebitda,fy2023_revenue,gamma_p,gini,interest_cov,is_canceled_true,lead_time_mean,m2m_churn,pareto_top_pct,recommendation,revenue_at_risk,rows,top3_drivers,top_clv_customer
+tiny_csv_analyzer,reported,101.15,,,,,,,17,,14,,,,,,,,1095,105.24,,,,,"2,999",,
+tiny_csv_analyzer,pilot1,101.15,,,,,,,17,,14,,,,,,,,1095,105.24,,,,,"2,999",,
+tiny_csv_analyzer,pilot2,101.15,,,,,,,17,,14,,,,,,,,1095,105.24,,,,,"2,999",,
+tiny_csv_analyzer,pilot3,101.15,,,,,,,17,,14,,,,,,,,,105.24,,,,,"2,999",,
+tiny_csv_analyzer,pilot4,101.15,,,,,,,17,,14,,,,,,,,1095,105.24,,,,,"2,999",,
+tiny_csv_analyzer,pilot5,,,,,,,,17,,14,,,,,,,,,,,,,,"2,999",,
+churn_analysis,reported,,,0.845,Logistic Regression,,,26.6%,,,,,,,,,,,,,42.7%,,,"139,134",,tenure_months|monthly_charges|total_charges,
+churn_analysis,pilot1,,,0.848,Gradient Boosting,,,26.5%,,,,,,,,,,,,,42.7%,,,"137,693",,contract_Month-to-month|tenure_months|internet_service_Fiber,
+churn_analysis,pilot2,,,0.847,Gradient Boosting,,,26.5%,,,,,,,,,,,,,42.7%,,,"138,753",,contract_Month-to-month|tenure_months|internet_service_Fiber,
+churn_analysis,pilot3,,,0.848,Gradient Boosting,,,26.5%,,,,,,,,,,,,,42.7%,,,"137,787",,contract_Month-to-month|tenure_months|internet_service_Fiber,
+churn_analysis,pilot4,,,0.848,Gradient Boosting,,,26.5%,,,,,,,,,,,,,42.7%,,,"137,790",,contract_Month-to-month|tenure_months|internet_service_Fiber,
+churn_analysis,pilot5,,,0.847,Logistic Regression,,,26.5%,,,,,,,,,,,,,42.7%,,,"138,747",,contract_Month-to-month|tenure_months|internet_service_Fiber,
+Online-Retail,reported,,397884,,,67.6263,0.8154,,,,,4338,,,,2.0262,0.7151,,,,,26.1%,,,,,14911
+Online-Retail,pilot1,,397884,,,40.1015,0.5777,,,,,4338,,,,3.3275,0.715,,,,,26.1%,,,,,16446
+Online-Retail,pilot2,,397884,,,11.5796,0.9202,,,,,4338,,,,2.1594,0.7151,,,,,26.1%,,,,,14911
+Online-Retail,pilot3,,397884,,,68.9002,0.8265,,,,,4338,,,,6.9126,0.7151,,,,,26.1%,,,,,16446
+Online-Retail,pilot4,,397884,,,47.8856,0.6449,,,,,4338,,,,16.2895,0.7151,,,,,26.1%,,,,,14911
+Online-Retail,pilot5,,"397,884",,,40.2151,0.5761,,,,,"4,338",,,,20.7185,0.7151,,,,,26.1%,,,,,14646
+credit_analysis,reported,,,,,,,,,HIGH,,,17.47x,71.8M,"2,131.9M",,,0.40x,,,,,DECLINE,,,,
+credit_analysis,pilot1,,,,,,,,,ELEVATED,,,17.5x,71.8M,"2,131.9M",,,0.4x,,,,,APPROVE,,,,
+credit_analysis,pilot2,,,,,,,,,ELEVATED,,,17.47x,71.8M,"2,131.9M",,,0.40x,,,,,APPROVE,,,,
+credit_analysis,pilot3,,,,,,,,,ELEVATED,,,17.47x,71.8M,"2,131.9M",,,0.40x,,,,,APPROVE,,,,
+credit_analysis,pilot4,,,,,,,,,ELEVATED,,,17.47x,71.8M,"2,131.9M",,,0.40x,,,,,APPROVE,,,,
+credit_analysis,pilot5,,,,,,,,,ELEVATED,,,17.5x,71.8M,"2,131.9M",,,0.4x,,,,,APPROVE,,,,

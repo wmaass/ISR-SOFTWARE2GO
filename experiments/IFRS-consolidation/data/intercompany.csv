@@ -1,0 +1,5 @@
+ic_ref,description,type,entity_dr,account_dr,amount_dr_local,entity_cr,account_cr,amount_cr_local,local_currency_dr,local_currency_cr,unrealised_profit_local,note
+IC-001,Management loan — HoldCo to RetailCo,loan,RC,2020,500,HC,1030,500,GBP,EUR,0,Monetary item. RC GBP 500K at close (0.868) = EUR 576.0K. HC EUR 500K. Difference EUR 76.0K to translation reserve.
+IC-002,Management fee — RetailCo to HoldCo,service,RC,5020,40,HC,4020,50,GBP,EUR,0,P&L: RC GBP 40K at avg (0.8684) = EUR 46.1K. HC EUR 50K. Residual to retained earnings.
+IC-003,Inventory sale — TradeCo to ServCo,inventory,SC,1030,2000,TC,2020,2000,CHF,SEK,500,"TC sold inventory to SC: SEK 2M revenue, cost SEK 1.5M, profit SEK 500K (25% margin). Unrealised profit SEK 500K = EUR 46.7K at avg. Eliminate from inventory and retained earnings."
+IC-004,Interest on interco loan IC-001,interest,RC,5060,15,HC,4030,15,GBP,EUR,0,RC GBP 15K at avg (0.8684) = EUR 17.3K. HC EUR 15K. Residual to retained earnings.

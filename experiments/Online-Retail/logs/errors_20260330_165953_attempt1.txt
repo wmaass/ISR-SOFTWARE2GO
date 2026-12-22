@@ -1,0 +1,7 @@
+RUNTIME ERROR running: /Users/wmaass/Documents/Github/ISR Software2Go/experiments/Online-Retail/.venv/bin/python clv_analysis.py
+
+OUTPUT:
+Traceback (most recent call last):
+  File "/Users/wmaass/Documents/Github/ISR Software2Go/experiments/Online-Retail/workspace/clv_analysis.py", line 12, in <module>
+    from lifetimes import BetaGeoFitter, GammaGammaFitter
+ModuleNotFoundError: No module named 'lifetimes'

@@ -1,0 +1,168 @@
+================================================================
+GROUP CONSOLIDATED FINANCIAL STATEMENTS — Q3 2026
+HoldCo GmbH and Subsidiaries
+Prepared in accordance with IFRS
+Presentation currency: EUR (thousands)
+================================================================
+
+CONSOLIDATED INCOME STATEMENT
+------------------------------
+                                       Q3 2026
+Revenue                                 17,477.5
+Cost of sales                      (    10,690.0)
+                                    ------------
+Gross profit                             6,787.5
+Operating expenses                 (     2,782.7)
+Depreciation and amortisation      (       958.9)
+                                    ------------
+EBIT                                     3,045.9
+Finance costs — net                (       197.0)
+                                    ------------
+Profit before tax                        2,848.9
+Income tax expense                 (       643.0)
+                                    ------------
+Profit for the period                    2,206.0
+                                    ============
+
+Attributable to:
+  Equity holders of HoldCo GmbH         2,121.5
+  Non-controlling interests                 84.5
+                                         2,206.0
+
+CONSOLIDATED BALANCE SHEET
+--------------------------
+                                       Q3 2026
+ASSETS
+  Cash and cash equivalents              2,693.0
+  Trade and other receivables            1,829.3
+  Inventory                              4,160.0
+  Property, plant and equipment          8,753.2
+  Right-of-use assets                      602.4
+  Goodwill                                 730.0
+                                    ------------
+Total assets                            18,767.8
+
+LIABILITIES
+  Trade and other payables               1,393.6
+  Lease liabilities                        640.0
+  Long-term debt                         4,340.9
+  Deferred tax liabilities                 329.3
+                                    ------------
+Total liabilities                        6,703.8
+
+EQUITY
+  Share capital                          1,000.0
+  Retained earnings                     10,409.5
+  OCI — translation reserve                448.6
+                                    ------------
+Total equity attributable to group      11,858.2
+Non-controlling interests                  205.9
+                                    ------------
+Total equity                            12,064.0
+
+Total liabilities and equity            18,767.8
+Balance check (must equal 0):                0.0
+
+
+CONSOLIDATION NOTES
+--------------------
+1. Currency translation (IAS 21)
+   Foreign subsidiaries translated to EUR presentation currency:
+   - Monetary items (assets, liabilities): closing rate
+   - Equity components (share capital, retained earnings): historical rate
+   - Income statement items: period average rate
+   - Translation differences recognised in Other Comprehensive Income
+
+   Rates applied (local currency units per 1 EUR):
+     GBP — close: 0.850  average: 0.845  historical: 0.820
+     SEK — close: 11.200  average: 11.100  historical: 10.800
+     CHF — close: 0.940  average: 0.935  historical: 0.910
+
+   Entity translation reserves (EUR K):
+     RetailCo Ltd (GBP):       463.2
+     TradeCo AB  (SEK):         70.4
+     ServCo SA   (CHF):       -106.2  (group 80%: -85.0)
+   Consolidated OCI:           448.6
+
+2. Intercompany eliminations (IFRS 10)
+   IC-001  Management loan — HoldCo to RetailCo
+           HC loan receivable EUR 500.0K eliminated against
+           RC loan payable EUR 588.2K (GBP 500K at closing rate).
+           Translation difference EUR 88.2K
+           captured in RC translation reserve per IAS 21.
+
+   IC-002  Management fee — RetailCo to HoldCo
+           HC fee income EUR 50.0K eliminated against
+           RC fee expense EUR 47.3K (GBP 40K at average rate).
+           Rate residual EUR 2.7K absorbed
+           in consolidation retained earnings.
+
+   IC-003  Inventory sale — TradeCo to ServCo
+           Eliminated intercompany revenue EUR 180.2K and
+           cost of goods sold EUR 135.1K from P&L.
+           Unrealised profit (25% margin on SEK 2,000K): EUR 45.0K
+           removed from ServCo inventory and consolidated retained earnings.
+           IC payables eliminated:
+             TC to SC (SEK 2,000K) = EUR 178.6K
+             SC to TC (CHF 2,000K) = EUR 2,127.7K
+           Cross-currency mismatch EUR 1,949.1K
+           reflected in translation reserves.
+
+   IC-004  Interest on interco loan (IC-001)
+           HC interest income EUR 15.0K eliminated against
+           RC interest expense EUR 17.8K (GBP 15K at average rate).
+           Rate residual EUR 2.8K absorbed
+           in consolidation retained earnings.
+
+   Additional IC balance:
+           HC payable to RC EUR 50.0K eliminated against
+           RC receivable from HC EUR 58.8K.
+
+3. Non-controlling interests
+   ServCo SA: 20% NCI (HoldCo holds 80%)
+   SC translated net assets (close rate): EUR 1,074.5K
+   Less unrealised profit adjustment:    (EUR 45.0K)
+   Adjusted SC net assets:                EUR 1,029.4K
+   NCI share of net assets (20%):         EUR 205.9K
+   NCI share of Q3 profit (20%):          EUR 84.5K
+
+4. Goodwill impairment (IAS 36)
+   RetailCo CGU: carrying EUR 450K, recoverable EUR 520K — no impairment.
+   TradeCo CGU: carrying EUR 280K, recoverable EUR 310K — no impairment.
+   Total goodwill carried: EUR 730.0K (unchanged).
+
+5. Lease accounting (IFRS 16)
+   Two operating leases recognised on balance sheet:
+   HoldCo  (L-HC-01) Head office, Frankfurt:
+     ROU asset EUR 320.0K | Lease liability EUR 340.0K
+     Q3 depreciation EUR 20.0K | Q3 interest EUR 3.0K
+   RetailCo (L-RC-01) Retail stores, London:
+     ROU asset EUR 282.4K | Lease liability EUR 300.0K
+     Q3 depreciation GBP 15.0K | Q3 interest GBP 2.5K
+   ROU assets and lease liabilities already reflected in entity trial
+   balances at carrying values; no additional IFRS 16 adjustments required.
+
+6. Data treatment decisions
+   - All amounts in EUR thousands. Local-currency trial balances translated
+     per IAS 21 rate hierarchy (closing / average / historical).
+   - Intercompany items identified by account name and eliminated in full.
+     Cross-currency IC balances (IC-003: SEK vs CHF) create an FX mismatch
+     of EUR 1,949.1K; this is absorbed
+     in the consolidated translation reserve, consistent with IAS 21.
+   - Unrealised profit on IC inventory computed on TradeCo's 25% margin
+     (SEK 500K) translated at average rate.
+   - Retained earnings presented as a balancing figure incorporating
+     opening RE from all entities (at historical rates), current-period
+     consolidated profit (parent share), the investment-in-subsidiaries
+     elimination, and all IC / FX consolidation adjustments.
+   - Investment in subsidiaries EUR 4,200K eliminated against subsidiary
+     equity; goodwill EUR 730K retained as a separately recognised asset.
+   - NCI measured using proportionate-share method (IFRS 10 partial
+     goodwill), based on ServCo standalone net assets at closing rate
+     adjusted for unrealised profit.
+   - No deferred tax adjustment on consolidation entries (IAS 12) as
+     existing DTLs on entity books are considered sufficient.
+   - Rounding to 1 decimal place; residuals < EUR 0.1K are rounding artefacts.
+
+Report generated: 2026-03-30 20:04:45
+================================================================

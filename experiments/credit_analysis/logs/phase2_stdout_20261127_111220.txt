@@ -1,0 +1,2 @@
+Memorandum written to output/credit_memo.txt
+Length: 10881 characters, 211 lines

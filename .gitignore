@@ -9,3 +9,12 @@ __pycache__/
 # Compiled PDFs (keep figure PDFs)
 software2go.pdf
 ephemeral_software.pdf
+
+# OS / environments
+.DS_Store
+.venv/
+
+# Experiment scratch workspaces and re-downloadable large data
+experiments/*/workspace/
+experiments/Online-Retail/**/transactions.csv
+experiments/RNA-seq-pipeline/data/

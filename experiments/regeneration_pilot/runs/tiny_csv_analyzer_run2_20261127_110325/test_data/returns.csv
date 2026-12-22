@@ -1,0 +1,9 @@
+order_id,customer_email,revenue,return_date,return_reason
+1003,charlie@example.com,201.50,2023-01-25,Defective
+1006,eve@example.com,5100.75,2023-01-30,Wrong item
+1009,heidi@example.com,4100.25,2023-02-01,Changed mind
+1013,larry@example.com,2800.00,2023-02-10,Defective
+1016,oscar@example.com,9100.00,2023-02-15,Wrong item
+1020,sam@example.com,1500.00,2023-02-20,Changed mind
+1024,wendy@example.com,8800.00,2023-02-27,Defective
+1029,bob@example.com,5900.00,2023-03-05,Wrong item

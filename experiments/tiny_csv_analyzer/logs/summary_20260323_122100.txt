@@ -1,0 +1,79 @@
+================================================================
+SYNTHESIS EXPERIMENT SUMMARY — Tiny CSV Analyzer (Option 2)
+================================================================
+Timestamp:      20260323_122100
+Start:          2026-03-23 12:21:00
+End:            2026-03-23 12:22:06
+Wall-clock:     66s (1.1 min)
+API duration:   63.7s
+Attempts:       1 / 5
+Total turns:    6
+Phase 1:        YES
+
+ARCHITECTURE (agent decisions — not prescribed)
+------------------------------------------------
+Files created:
+./analyze_csv.py
+Lines of code:  322
+
+PHASE 2: HELD-OUT EVALUATION
+-----------------------------
+Eval dataset:   hotel_bookings_eval.csv (2999 rows, 17 columns)
+alpha_in:       0.636
+
+TOKEN USAGE (aggregated across all 1 attempts)
+-------------------------------------------------------
+Input tokens (non-cached):  8
+Cache read tokens:          102933
+Cache creation tokens:      12694
+REAL INPUT (sum of above):  115635
+Output tokens:              4055
+REAL TOTAL:                 119690
+
+COST
+----
+Actual API cost (reported):       $.23221899999999995
+Estimated at Sonnet 4 pricing:
+  Non-cached input ($3/M):       $0
+  Cache read ($0.30/M):          $.0308
+  Cache creation ($3.75/M):      $.0476
+  Output ($15/M):                $.0608
+  TOTAL:                          $.1392
+
+================================================================
+COMPARISON WITH TABLE 2 ESTIMATES (Tiny CSV Analyzer)
+================================================================
+
+                    Measured        Estimated       Measured/Est.
+                    --------        ---------       -------------
+Input tokens        115635          1512000       7.6%
+Output tokens       4055          1288000       .3%
+Total tokens        119690          2800000       4.2%
+Cost (Sonnet 4)     $.1392            $24            .5%
+
+Table 2 parameters:
+  Coding tasks:     4 (3 easy + 1 medium)
+  Cost/task:        $3.50
+  Implied tokens:   2800000 (at $8.52/M blended rate)
+
+Interpretation:
+  >100% = measured EXCEEDS estimate (table underestimates)
+  <100% = measured BELOW estimate (table overestimates)
+  Within 50-200% = reasonable given stated ±2-5x uncertainty
+
+Note: "Real input" = non-cached + cache_read + cache_creation.
+Claude Code uses prompt caching aggressively, so most input tokens
+appear as cache_read (charged at $0.30/M instead of $3/M for Sonnet 4).
+This makes the dollar cost much lower than the token count implies.
+================================================================
+
+LOG FILES
+---------
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/held_out_report_20260323_122100.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/phase1_output_20260323_122100_attempt1.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/phase2_stdout_20260323_122100.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/run_20260323_122100_attempt1.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/score_20260323_122100.json
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/stderr_20260323_122100_attempt1.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/logs/summary_20260323_122100.txt
+================================================================

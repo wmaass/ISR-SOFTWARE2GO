@@ -1,0 +1,7 @@
+segment,n_customers,avg_revenue,avg_recency,avg_freq
+At Risk,504,817.58,263.43,2.12
+Champions,705,3223.09,35.31,5.92
+Lost,687,342.83,306.61,1.0
+Loyal,589,981.6,96.81,2.57
+Potential,205,398.5,127.72,1.0
+Recent,307,963.42,46.2,1.0

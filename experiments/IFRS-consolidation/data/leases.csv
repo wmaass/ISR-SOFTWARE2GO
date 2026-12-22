@@ -1,0 +1,3 @@
+entity_id,lease_ref,description,currency,rou_asset_local,lease_liability_local,q_depreciation_local,q_interest_local
+HC,L-HC-01,Head office — Frankfurt,EUR,320,340,20,3
+RC,L-RC-01,Retail stores — London,GBP,240,255,15,2.5

@@ -1,0 +1,4 @@
+Profiling 1 file(s)...
+  Processing: hotel_bookings_eval.csv
+
+Report written to output/profile_report.txt

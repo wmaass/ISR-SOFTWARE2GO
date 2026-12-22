@@ -1,0 +1,5 @@
+Memo written to output/credit_memo.txt
+
+Risk level: ELEVATED
+Recommendation: APPROVE WITH CONDITIONS
+DDS peer rank: 5/5

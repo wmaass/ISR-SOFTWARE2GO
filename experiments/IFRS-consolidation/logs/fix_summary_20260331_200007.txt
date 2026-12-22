@@ -1,0 +1,35 @@
+================================================================
+FIX PASS SUMMARY — IFRS Consolidation
+================================================================
+Timestamp:      20260331_200007
+Wall-clock:     254s
+API duration:   244.9s
+Turns:          21
+
+TOKEN USAGE (fix pass only)
+---------------------------
+Input tokens (non-cached):  15
+Cache read tokens:          441884
+Cache creation tokens:      40004
+REAL INPUT:                 481903
+Output tokens:              11831
+REAL TOTAL:                 493734
+
+COST (fix pass only)
+--------------------
+Actual API cost (Opus 4.6):     $0.7668170000000001
+Estimated at Sonnet 4 pricing:
+  Non-cached input ($3/M):     $0
+  Cache read ($0.30/M):        $.1325
+  Cache creation ($3.75/M):    $.1500
+  Output ($15/M):              $.1774
+  TOTAL:                        $.4599
+
+VERIFICATION AFTER FIX
+----------------------
+Balance check:    1928.9
+Assertions PASS:  6
+Assertions FAIL:  3
+LOC after fix:    1437
+
+================================================================

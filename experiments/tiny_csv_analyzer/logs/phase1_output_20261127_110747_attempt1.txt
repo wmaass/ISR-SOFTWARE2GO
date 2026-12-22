@@ -1,0 +1,3 @@
+Profiling hotel_bookings_eval.csv...
+
+Report written to /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/workspace/output/profile_report.txt

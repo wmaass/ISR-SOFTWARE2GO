@@ -1,0 +1,61 @@
+Self-verification passed: all columns present, scores consistent.
+
+Report written to /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/workspace/output/profile_report.txt
+================================================================
+DATA PROFILING REPORT
+================================================================
+File: sales_data.csv  |  Rows: 41  |  Columns: 8
+
+COLUMN PROFILE
+--------------
+order_id        type: integer        nulls: 0 (0.0%)    unique: 40
+                mean: 1,020.73  std: 11.64  min: 1,001.00  max: 1,040.00
+                skew: -0.05 (normal)  kurtosis: -1.20  normality: normal (p=0.11)
+customer_email  type: email          nulls: 2 (4.9%)    unique: 25
+revenue         type: numeric        nulls: 2 (4.9%)    unique: 38
+                mean: 5,388.08  std: 2,687.48  min: 100.00  max: 9,987.00
+                skew: -0.14 (normal)  kurtosis: -0.62  normality: normal (p=0.48)
+quantity        type: integer        nulls: 0 (0.0%)    unique: 28
+                mean: 15.68  std: 7.97  min: 1.00  max: 30.00
+                skew: 0.12 (normal)  kurtosis: -0.83  normality: normal (p=0.47)
+region          type: categorical    nulls: 0 (0.0%)    unique: 4
+                values: [North, South, West, East]
+order_date      type: datetime       nulls: 1 (2.4%)    unique: 39
+                range: 2023-01-15 -- 2023-03-14
+                gaps: 20 missing dates  seasonality: weekly pattern detected
+is_returned     type: boolean        nulls: 0 (0.0%)    unique: 2
+                true: 10 (24.4%)
+status_code     type: encoded_cat    nulls: 0 (0.0%)    unique: 3
+                (integer column with <10 unique values -- likely categorical)
+                values: [1, 2, 3]
+
+CORRELATION MATRIX (numeric columns, |r| > 0.8 flagged)
+--------------------------------------------------------
+                order_id     revenue      quantity     status_code  
+order_id        1.000        0.008        -0.001       -0.006       
+revenue         0.008        1.000        0.993 ⚠      -0.229       
+quantity        -0.001       0.993 ⚠      1.000        -0.251       
+status_code     -0.006       -0.229       -0.251       1.000        
+
+  ⚠ High correlation: revenue x quantity (r=0.993) -- potential redundancy
+
+DUPLICATES
+----------
+Exact duplicate rows: 1 (2.4%)
+Near-duplicates (match on all columns except one): 0 (0.0%)
+
+ANOMALIES
+---------
+No outliers detected (IQR method).
+
+Null-containing rows: 5 (12.2%)
+
+DATA QUALITY SCORECARD
+----------------------
+  Completeness:   98.5%   (1 - null cells / total cells)
+  Uniqueness:     97.6%   (1 - duplicate rows / total rows)
+  Consistency:    100.0%   (columns where inferred type matches >95% of values)
+  Composite:      98.7%
+
+Report generated: 2026-11-27 11:07:46
+

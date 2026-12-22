@@ -1,0 +1,35 @@
+% =============================================================================
+% APPENDIX C: Task Decomposition
+% =============================================================================
+
+\section{Experimental Application Task Decomposition}
+\label{app:decomp}
+
+We first need to decompose each experimental software application into \textit{tasks} of roughly equivalent size, such that we can multiply the number of tasks by the per-task cost and take the sum of accumulated costs as the build cost estimate for the application. Table~\ref{tab:system-decomposition} decomposes the four experimental applications into easy, medium, and hard tasks for this purpose. 
+
+\begin{table}[htbp] \centering \caption{System Characteristics and Task Decomposition} \label{tab:system-decomposition} \scriptsize \begin{tabularx}{\textwidth}{ >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X } \toprule & \textbf{Tiny} & \textbf{Small} & \textbf{Medium} & \textbf{Large} \\ & \textit{CSV analyzer} & \textit{Churn analysis} & \textit{CLV analysis} & \textit{Credit analysis} \\ \midrule
+Total code size & $\sim$0.4K LOC & $\sim$3K LOC & $\sim$3K LOC & $\sim$3K LOC \\
+Sub-modules & 3 (+pipeline, tests) & 5 (+pipeline, tests) & 8 (+pipeline, tests) & 7 (+orchestration, tests) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Module decomposition into coding tasks:}} \\
+\addlinespace
+\quad Easy tasks & 3 tasks & 4 tasks & 5 tasks & 5 tasks \\
+\quad (rate 0.70--0.85) & \scriptsize{generator, analyzer,} & \scriptsize{connector, viz,} & \scriptsize{loader+cleaner, geographic,} & \scriptsize{EDGAR loader, cleaner,} \\
+ & \scriptsize{report+viz} & \scriptsize{pipeline, tests} & \scriptsize{concentration (Pareto/Gini),} & \scriptsize{ratio calc, peer table,} \\
+ & & & \scriptsize{report+verification,} & \scriptsize{memo formatter} \\
+ & & & \scriptsize{pipeline+tests} & \\
+\addlinespace
+\quad Medium tasks & 1 task & 4 tasks & 7 tasks & 6 tasks \\
+\quad (rate 0.35--0.55) & \scriptsize{pipeline+tests+} & \scriptsize{feature eng (2),} & \scriptsize{RFM segmentation (1),} & \scriptsize{multi-co orch (2),} \\
+ & \scriptsize{integration} & \scriptsize{ML model (2)} & \scriptsize{segment migration (1),} & \scriptsize{EBITDA+null handling (1),} \\
+ & & & \scriptsize{cohort retention (2),} & \scriptsize{trend analysis (1),} \\
+ & & & \scriptsize{product affinity (1),} & \scriptsize{peer ranking (1),} \\
+ & & & \scriptsize{budget allocation+sensitivity (2)} & \scriptsize{risk classification (1)} \\
+\addlinespace
+\quad Hard tasks & --- & --- & 3 tasks & 2 tasks \\
+\quad (rate 0.15--0.25) & & & \scriptsize{BG/NBD MLE fitting (2),} & \scriptsize{credit threshold logic,} \\
+ & & & \scriptsize{Gamma-Gamma + CLV projection (1)} & \scriptsize{GAAP cross-taxonomy} \\
+\bottomrule \end{tabularx} \end{table}
+
+
+

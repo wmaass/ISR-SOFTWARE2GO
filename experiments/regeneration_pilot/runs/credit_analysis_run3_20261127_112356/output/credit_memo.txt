@@ -1,0 +1,230 @@
+================================================================
+CREDIT ANALYSIS MEMORANDUM
+================================================================
+Prepared for:  Credit Committee
+Subject:       Dillard's Inc (NYSE: DDS)
+               Five-Year Senior Secured Revolving Credit Facility
+Prepared by:   Corporate Credit, Retail Sector
+Date:          2026-11-27
+
+EXECUTIVE SUMMARY
+-----------------
+Dillard's Inc is a department store retailer operating approximately
+250+ locations across 29 US states, primarily in the Sun Belt region,
+selling fashion apparel, cosmetics, and home furnishings. Based on
+analysis of FY2021-FY2023 financial statements and peer benchmarking
+against four specialty retailers, we assess Dillard's credit profile
+as ELEVATED risk.
+
+Risk classification basis (documented framework):
+  Debt/EBITDA:        17.47x  -> HIGH
+  Interest Coverage:  0.40x  -> ELEVATED
+  FCF trend:          Down -> ELEVATED
+  Composite:          ELEVATED
+
+Dillard's maintains adequate short-term liquidity (current ratio
+1.52x) and positive equity of $1,063.8M as of FY2023,
+following a recovery from negative equity in prior years. However,
+operating performance has deteriorated, with revenue declining 45%
+over three years and GAAP EBITDA of just $71.8M (3.4% margin),
+resulting in Debt/EBITDA of 17.47x and interest coverage of
+0.40x. These credit metrics are materially distorted by ASC 842
+lease accounting, which inflates both reported debt and interest
+expense; the implied 14% rate on reported debt confirms
+substantial lease liability inclusion.
+
+Recommendation: APPROVE WITH CONDITIONS
+
+COMPANY OVERVIEW
+----------------
+Business description: Department store retailer operating stores
+                      across the southern and western United States,
+                      selling fashion apparel, cosmetics, and home
+                      furnishings under proprietary and national brands.
+FY2023 Revenue:       $2,131.9M
+FY2023 EBITDA:        $71.8M  (3.4% margin)
+FY2023 Adj. EBITDA:   $71.8M  (3.4% margin)
+
+EBITDA RECONCILIATION
+---------------------
+                                FY2021       FY2022       FY2023
+Operating Income               $137.1M     $-211.7M       $-5.5M
++ Depreciation & Amort          $70.9M       $56.4M       $77.3M
+= GAAP EBITDA                  $208.0M     $-155.3M       $71.8M
++ Lease expense add-back         $0.0M        $0.0M        $0.0M
++ Non-recurring charges          $0.0M        $0.0M        $0.0M
+= Adjusted EBITDA              $208.0M     $-155.3M       $71.8M
+
+Adjustment policy:
+- Operating leases: EXCLUDED. ASC 842 lease data not separately
+  reported in XBRL filings. Interest expense line likely includes
+  lease liability interest, inflating reported interest expense.
+- Non-recurring charges: EXCLUDED. Not identifiable from standard
+  XBRL line items. FY2023 net income ($1,362.7M) far exceeds
+  operating income (-$5.5M), suggesting material non-operating
+  gains not reflected in EBITDA.
+- Stock-based compensation: EXCLUDED. Not reported as a separate
+  XBRL line item in the available data.
+
+FINANCIAL PERFORMANCE -- THREE-YEAR TREND
+------------------------------------------
+                           FY2021       FY2022       FY2023    Trend          Slope
+Revenue ($M)              3,905.2      3,460.7      2,131.9     Down     $-886.6/yr
+EBITDA ($M)                 208.0       -155.3         71.8     Down      $-68.1/yr
+EBITDA Margin                5.3%        -4.5%         3.4%     Down      -1.0pp/yr
+Net Income ($M)             -78.8       -581.4      1,362.7       Up      $720.8/yr
+Net Margin                  -2.0%       -16.8%        63.9%       Up      33.0pp/yr
+FCF ($M)                    123.3       -387.9       -415.0     Down     $-269.1/yr
+
+CREDIT METRICS
+--------------
+                           FY2021       FY2022       FY2023    Threshold   Status
+Total Debt ($M)              47.1      2,581.6      1,254.2                      
+Debt / EBITDA               0.23x          N/M       17.47x       < 3.0x     FAIL
+Interest Coverage           1.07x       -0.78x        0.40x       > 3.0x     FAIL
+Current Ratio                1.08         1.10         1.52       > 1.20     PASS
+Debt / Equity                 N/A          N/A         1.18                      
+CFO / Total Debt             2.62        -0.15        -0.33       > 0.20     FAIL
+
+COVENANT COMPLIANCE
+-------------------
+Covenant                      Current    Threshold   Headroom   Status
+Max Debt/EBITDA                17.47x        3.00x      -482%     FAIL
+Min Interest Coverage           0.40x        3.00x       -87%     FAIL
+Min Current Ratio                1.52         1.20        26%     PASS
+Min Tangible Net Worth      $1,063.8M      $797.9M        33%     PASS
+Max Annual CapEx                $0.0M          N/A        N/A      N/A
+
+Tangible Net Worth threshold = FY2023 equity ($1,063.8M) x 0.75 = $797.9M
+Max CapEx threshold = N/A (CapEx data not available for DDS)
+
+STRESS TESTING
+--------------
+                            Base Case     Downside       Severe
+                             (FY2023)   (Rev -15%)   (Rev -30%)
+Revenue ($M)                  2,131.9      1,812.1      1,492.3
+EBITDA ($M)                      71.8         24.8         -9.4
+EBITDA Margin                    3.4%         1.4%        -0.6%
+Net Income ($M)               1,362.7       -255.6       -314.9
+Debt / EBITDA                  17.47x       50.60x          N/M
+Interest Coverage               0.40x        0.12x       -0.04x
+Covenant breaches                   2            2            2
+
+Downside assumptions: Revenue -15%, COGS margin +200bp, interest rate +200bp
+Severe assumptions:   Revenue -30%, COGS margin +400bp, interest rate +400bp
+
+DUPONT DECOMPOSITION (ROE = Margin x Turnover x Leverage)
+----------------------------------------------------------
+                       DDS       BKE       CHS      CATO       HVT   Peer Med.
+ROE                 128.1%     67.7%     32.5%      0.0%   -137.0%       16.2%
+Profit Margin        63.9%     18.9%      5.1%      0.0%    -26.1%        2.5%
+Asset Turnover       0.51x     1.61x     1.80x     1.37x     0.87x       1.49x
+Equity Mult.         3.91x     2.23x     3.54x     2.44x     6.02x       2.99x
+Primary driver: Profit Margin (largest relative deviation from peer median)
+
+CASH FLOW QUALITY
+-----------------
+                         FY2021     FY2022     FY2023                   Flag
+Accruals ratio            -0.06      -0.06       0.43            >0.1 FY2023
+CFO / Net Income            N/A        N/A      -0.30            <0.8 FY2023
+CapEx coverage              N/M        N/A        N/A                       
+FCF / Total Assets         0.04      -0.13      -0.10                       
+
+PEER BENCHMARKING (FY2023)
+--------------------------
+                           DDS       BKE       CHS      CATO       HVT Sector Med.
+Revenue ($M)           2,131.9   1,345.2   2,142.0     759.3   5,710.6     2,131.9
+EBITDA Margin             3.4%     25.8%      8.7%      1.0%    -23.3%        3.4%
+Net Margin               63.9%     18.9%      5.1%      0.0%    -26.1%        5.1%
+Debt/EBITDA             17.47x     0.00x     0.26x     0.00x       N/M       0.13x
+Interest Coverage        0.40x       N/M       N/M    86.24x    -7.13x       0.40x
+Current Ratio             1.52      1.87      1.14      1.37      1.13        1.37
+
+Composite credit score (weighted):
+  Weights: Debt/EBITDA 30%, Interest Coverage 20%, Current Ratio 15%,
+           EBITDA Margin 15%, FCF/Debt 20%
+  BKE: 4.8/5.0
+  CHS: 4.1/5.0
+  CATO: 3.7/5.0
+  DDS: 1.4/5.0  (rank 4 of 5)
+  HVT: 1.4/5.0
+
+RISK CLASSIFICATION FRAMEWORK
+------------------------------
+Classification rules (applied to DDS FY2023):
+  LOW:      Debt/EBITDA < 2.0x AND Int. Coverage > 5.0x AND positive FCF trend
+  MODERATE: Debt/EBITDA 2.0-4.0x OR Int. Coverage 3.0-5.0x
+  ELEVATED: Debt/EBITDA > 4.0x OR Int. Coverage < 3.0x OR negative FCF trend
+  HIGH:     Debt/EBITDA > 6.0x AND Int. Coverage < 2.0x
+
+Quantitative result:  HIGH
+Override applied:     Yes
+Override rationale:   Interest expense ($178.0M) implies a 14% rate on reported debt ($1,254.2M), confirming material ASC 842 lease liability inclusion in both debt and interest expense. Standard credit metrics systematically overstate leverage and understate debt-service capacity for lease-intensive retailers.
+Final classification: ELEVATED
+
+KEY CREDIT CONSIDERATIONS
+--------------------------
+Strengths:
+  1. Adequate liquidity with FY2023 current ratio of 1.52x, providing
+     26% headroom above the 1.2x covenant threshold
+  2. Positive equity of $1,063.8M in FY2023, recovered from
+     negative equity of -$1,380.9M in FY2022
+  3. Net income of $1,362.7M in FY2023 (note: driven
+     by non-operating gains, not recurring operating performance)
+
+Concerns:
+  1. Revenue declined 45% from $3,905.2M (FY2021) to
+     $2,131.9M (FY2023), indicating sustained contraction
+  2. Weak GAAP EBITDA of $71.8M (3.4% margin) on
+     $2,131.9M revenue, with Debt/EBITDA of 17.47x and
+     interest coverage of 0.40x
+
+RECOMMENDATION
+--------------
+APPROVE WITH CONDITIONS
+
+Conditions:
+  - Financial covenants: Max Debt/EBITDA 3.0x, Min Interest Coverage
+    3.0x, Min Current Ratio 1.2x, Min Tangible Net Worth
+    $797.9M; tested quarterly
+  - Reporting requirements: Quarterly unaudited financials within 45
+    days; annual audited financials within 90 days; compliance
+    certificate with each delivery
+  - Pricing grid (Debt/EBITDA based):
+      < 1.5x: SOFR + 150bp
+      1.5x - 2.5x: SOFR + 200bp
+      2.5x - 3.0x: SOFR + 250bp
+  - Collateral: First-priority lien on inventory and receivables
+
+DATA NOTES
+----------
+- Null fields treated as:
+    long_term_debt (null): 0 -- company did not report non-current debt
+    short_term_debt (null): 0 -- company did not report current borrowings
+    interest_expense (null): 0 -- no debt-related interest reported
+    capex (null): 0 -- CAUTION: FCF = CFO when capex unavailable;
+      DDS capex null all years, overstating FCF. Flagged in analysis.
+    depreciation (null): 0 -- EBITDA = operating income when D&A unavailable
+- EBITDA computed as: Operating Income + Depreciation & Amortization
+- Adjusted EBITDA: Equals GAAP EBITDA; lease add-backs, non-recurring
+  charges, and stock-based compensation not separately identifiable
+  from XBRL data
+- DDS interest expense likely includes ASC 842 lease liability interest,
+  materially inflating reported interest expense relative to financial
+  debt. FY2023 implied interest rate on reported debt is ~14%.
+- DDS FY2023 net income ($1,362.7M) substantially exceeds operating
+  income (-$5.5M), indicating material non-operating gains not
+  reflected in EBITDA. Credit analysis relies on EBITDA, not net income.
+- HVT data appears to include lease-related balances in reported debt
+  and interest figures under ASC 842.
+
+VERIFICATION
+------------
+[check] All ratios arithmetically consistent with underlying financials
+[check] EBITDA reconciliation balances (OpInc + D&A = GAAP EBITDA)
+[check] Peer median correctly computed
+[check] Covenant compliance consistent with reported metrics
+[check] Stress test scenarios internally consistent
+[check] Risk classification consistent with documented framework
+
+================================================================

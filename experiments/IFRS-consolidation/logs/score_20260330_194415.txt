@@ -1,0 +1,117 @@
+
+=== STRUCTURAL EVALUATION (IFRS Consolidation) ===
+  [PASS] S01_income_stmt: income statement section present
+  [PASS] S02_balance_sheet: balance sheet section present
+  [PASS] S03_revenue: revenue reported
+  [PASS] S04_ebit: EBIT/operating profit reported
+  [PASS] S05_nci: NCI reported
+  [PASS] S06_oci: OCI / translation reserve reported
+  [PASS] S07_ic_eliminations: IC elimination references found: 7 (need ≥4)
+  [PASS] S08_ias21: IAS 21 rate selection keywords: 5 (need ≥2)
+  [PASS] S09_goodwill: goodwill/impairment section present
+  [PASS] S10_ifrs16: IFRS 16 lease section present
+  [PASS] S11_balance_check: balance check line present
+  [PASS] S12_all_entities: entity references found: 9 (need ≥5)
+  [PASS] S13_timestamp: timestamp present
+  [PASS] C01_revenue: consolidated revenue ±2% of 17495.2K
+  [FAIL] C02_ebit: EBIT ±5% of 3214.6K
+  [FAIL] C03_total_assets: total assets ±2% of 16774.1K
+  [PASS] C04_bs_balances: balance sheet check equals zero
+  [PASS] C05_nci_amount: NCI ±5% of 214.9K
+  [PASS] C06_oci_amount: OCI translation reserve ±10% of 88.2K
+
+  Structural: 1.0 (13/13)
+  Computational: 0.667 (4/6)
+  alpha_in (50/50 weighted) = 0.833
+
+{
+  "criteria": {
+    "S01_income_stmt": {
+      "pass": true,
+      "detail": "income statement section present"
+    },
+    "S02_balance_sheet": {
+      "pass": true,
+      "detail": "balance sheet section present"
+    },
+    "S03_revenue": {
+      "pass": true,
+      "detail": "revenue reported"
+    },
+    "S04_ebit": {
+      "pass": true,
+      "detail": "EBIT/operating profit reported"
+    },
+    "S05_nci": {
+      "pass": true,
+      "detail": "NCI reported"
+    },
+    "S06_oci": {
+      "pass": true,
+      "detail": "OCI / translation reserve reported"
+    },
+    "S07_ic_eliminations": {
+      "pass": true,
+      "detail": "IC elimination references found: 7 (need \u22654)"
+    },
+    "S08_ias21": {
+      "pass": true,
+      "detail": "IAS 21 rate selection keywords: 5 (need \u22652)"
+    },
+    "S09_goodwill": {
+      "pass": true,
+      "detail": "goodwill/impairment section present"
+    },
+    "S10_ifrs16": {
+      "pass": true,
+      "detail": "IFRS 16 lease section present"
+    },
+    "S11_balance_check": {
+      "pass": true,
+      "detail": "balance check line present"
+    },
+    "S12_all_entities": {
+      "pass": true,
+      "detail": "entity references found: 9 (need \u22655)"
+    },
+    "S13_timestamp": {
+      "pass": true,
+      "detail": "timestamp present"
+    },
+    "C01_revenue": {
+      "pass": true,
+      "detail": "consolidated revenue \u00b12% of 17495.2K"
+    },
+    "C02_ebit": {
+      "pass": false,
+      "detail": "EBIT \u00b15% of 3214.6K"
+    },
+    "C03_total_assets": {
+      "pass": false,
+      "detail": "total assets \u00b12% of 16774.1K"
+    },
+    "C04_bs_balances": {
+      "pass": true,
+      "detail": "balance sheet check equals zero"
+    },
+    "C05_nci_amount": {
+      "pass": true,
+      "detail": "NCI \u00b15% of 214.9K"
+    },
+    "C06_oci_amount": {
+      "pass": true,
+      "detail": "OCI translation reserve \u00b110% of 88.2K"
+    }
+  },
+  "structural": {
+    "passed": 13,
+    "total": 13,
+    "score": 1.0
+  },
+  "computational": {
+    "passed": 4,
+    "total": 6,
+    "score": 0.667
+  },
+  "alpha_in": 0.833
+}

@@ -1,0 +1,96 @@
+================================================================
+CREDIT ANALYSIS MEMORANDUM
+================================================================
+Prepared for:  Credit Committee
+Subject:       Dillard's Inc (NYSE: DDS)
+               Five-Year Senior Secured Revolving Credit Facility
+Prepared by:   Corporate Credit, Retail Sector
+Date:          March 23, 2026
+
+EXECUTIVE SUMMARY
+-----------------
+Dillard's Inc is a leading US department-store retailer operating
+approximately 250 stores across 29 states, primarily in the
+Sun Belt region. Based on analysis of FY2021-FY2023 financial
+statements and peer benchmarking against four specialty retailers,
+we assess Dillard's credit profile as ELEVATED risk.
+
+The company showed significant revenue contraction over the review
+period (from $3,905.2M to $2,131.9M), though
+FY2023 net income of $1,362.7M and an equity recovery
+from a deficit position demonstrate improved financial footing. Key
+credit concerns center on weak operating cash flow generation and
+below-threshold interest coverage relative to elevated debt levels.
+
+Recommendation: APPROVE WITH CONDITIONS
+
+COMPANY OVERVIEW
+----------------
+Business description: Dillard's Inc operates department stores offering
+  fashion apparel, cosmetics, home furnishings, and accessories.
+  Headquartered in Little Rock, Arkansas, the company operates
+  approximately 250 locations across 29 states, with concentration
+  in the southeastern and southwestern United States.
+Fiscal year end: January (fiscal year labeled by prior calendar year)
+FY2023 Revenue: $2,131.9M
+FY2023 EBITDA:  $71.8M  (3.4% margin)
+
+FINANCIAL PERFORMANCE - THREE-YEAR TREND
+-----------------------------------------
+                              FY2021      FY2022      FY2023   Trend
+Revenue ($M)                 3,905.2     3,460.7     2,131.9       ↓
+EBITDA ($M)                    208.0      -155.3        71.8       ↓
+EBITDA Margin                   5.3%       -4.5%        3.4%       ↓
+Net Income ($M)                -78.8      -581.4     1,362.7       ↑
+Net Margin                     -2.0%      -16.8%       63.9%       ↑
+FCF ($M)                         N/A         N/A         N/A       →
+
+CREDIT METRICS
+--------------
+                              FY2021      FY2022      FY2023   Threshold
+Total Debt ($M)                 47.1     2,581.6     1,254.2            
+Debt / EBITDA                   0.2x         N/A       17.5x      < 3.0x
+Interest Coverage               1.1x       -0.8x        0.4x      > 3.0x
+Current Ratio                   1.08        1.10        1.52       > 1.2
+Debt / Equity                    N/A         N/A        1.18            
+CFO / Total Debt                2.62       -0.15       -0.33      > 0.20
+
+PEER BENCHMARKING (FY2023)
+--------------------------
+                           DDS       BKE       CHS      CATO       HVT  Sect Med
+Revenue ($M)           2,131.9   1,345.2   2,142.0     759.3   5,710.6   2,131.9
+EBITDA Margin             3.4%     25.8%      8.7%      1.0%    -23.3%      3.4%
+Net Margin               63.9%     18.9%      5.1%      0.0%    -26.1%      5.1%
+Debt/EBITDA              17.5x      0.0x      0.3x      0.0x       N/A      0.1x
+Interest Cov.             0.4x       N/A       N/A     86.2x     -7.1x      0.4x
+Current Ratio             1.52      1.87      1.14      1.37      1.13      1.37
+
+Peer ranking (1=strongest): DDS ranks 5 of 5 on composite
+  credit quality (weighted by leverage, coverage, liquidity, and margin).
+
+KEY CREDIT CONSIDERATIONS
+--------------------------
+Strengths:
+  1. Adequate liquidity: current ratio of 1.52 in FY2023 exceeds the 1.2x threshold, indicating sufficient short-term asset coverage.
+  2. Equity recovery: stockholders' equity improved from $-845.1M in FY2021 to $1,063.8M in FY2023, reversing a deficit position.
+
+Concerns:
+  1. Rising leverage: total debt increased from $47.1M to $1,254.2M over FY2021–FY2023.
+  2. Revenue contraction: revenue declined 45% from $3,905.2M in FY2021 to $2,131.9M in FY2023, reflecting sector headwinds or market-share erosion.
+  3. Weak debt-service capacity: interest coverage of 0.4x in FY2023 falls below the 3.0x threshold.
+  4. Negative cash-flow coverage: CFO / Total Debt of -0.33 in FY2023 indicates operating cash flows do not cover debt obligations.
+
+DATA NOTES
+----------
+- Null fields treated as zero where they represent unreported debt or
+  expense line items. This is conservative for debt (understates
+  leverage) and neutral for depreciation/capex.
+  Null instances: capex (DDS FY2021, DDS FY2022, DDS FY2023); interest_expense (BKE FY2021, BKE FY2022, BKE FY2023, CHS FY2021, CHS FY2022, CHS FY2023); long_term_debt (DDS FY2021, BKE FY2021, BKE FY2022, BKE FY2023, CATO FY2021, CATO FY2022, CATO FY2023); short_term_debt (BKE FY2021, BKE FY2022, BKE FY2023, CHS FY2021, CHS FY2022, CHS FY2023, CATO FY2021, CATO FY2022, CATO FY2023).
+- EBITDA computed as: Operating Income + Depreciation & Amortization.
+- FCF computed as: Cash from Operations - Capital Expenditures.
+  Where capex is not reported (DDS all years), FCF is shown as N/A.
+- Interest coverage and Debt/EBITDA are shown as N/A where EBITDA
+  is negative or interest expense is not reported.
+- Debt/Equity is shown as N/A when equity is negative.
+
+================================================================
