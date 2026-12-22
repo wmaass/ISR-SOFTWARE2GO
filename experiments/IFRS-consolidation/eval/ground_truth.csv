@@ -1,0 +1,38 @@
+line,value
+CONSOLIDATED P&L (EUR thousands),
+Revenue,17508.2
+Cost of sales,-10758.6
+Gross profit,6749.6
+Operating expenses,-2788.6
+Depreciation,-956.7
+EBIT,3004.3
+Finance costs net,-196.0
+PBT,2808.3
+Income tax,-645.1
+PAT,2163.2
+  NCI share,-86.1
+  Group share,2077.1
+,
+CONSOLIDATED BALANCE SHEET (EUR thousands),
+Total assets,16777.0
+Total liabilities,6697.0
+NCI,219.9
+Group equity,9860.1
+  Share capital,1000.0
+  Retained earnings,8784.1
+  OCI translation reserve,76.0
+CHECK: Assets = Liabilities + NCI + Equity,0.0
+,
+KEY ELIMINATIONS (EUR thousands),
+IC-001 loan eliminated (assets),500.0
+IC-001 loan eliminated (liabilities),576.0
+IC-001 translation diff to OCI,76.0
+IC-002 revenue eliminated,50.0
+IC-002 expense eliminated,46.1
+IC-003 interco revenue eliminated,187.0
+IC-003 unrealised profit eliminated,46.7
+IC-004 income eliminated,15.0
+IC-004 expense eliminated,17.3
+Investment in subs eliminated,4200.0
+NCI (balance sheet),219.9
+NCI share of profit,86.1

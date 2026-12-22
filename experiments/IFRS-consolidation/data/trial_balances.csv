@@ -1,0 +1,94 @@
+entity_id,account_code,account_name,account_type,debit_credit,amount_local
+HC,1010,Cash and cash equivalents,Asset,D,1200
+HC,1020,Trade receivables,Asset,D,800
+HC,1030,Interco loan to RetailCo,Asset,D,500
+HC,1040,Inventory,Asset,D,600
+HC,1050,PPE net,Asset,D,3500
+HC,1060,Investment in subsidiaries,Asset,D,4200
+HC,1070,Goodwill (RetailCo CGU),Asset,D,450
+HC,1080,Goodwill (TradeCo CGU),Asset,D,280
+HC,1090,Right-of-use asset,Asset,D,320
+HC,2010,Trade payables,Liability,C,550
+HC,2020,Interco payable to RetailCo,Liability,C,50
+HC,2030,Lease liability,Liability,C,340
+HC,2040,Long-term debt,Liability,C,2000
+HC,2050,Deferred tax liability,Liability,C,180
+HC,3010,Share capital,Equity,C,1000
+HC,3020,Retained earnings,Equity,C,2830
+HC,3030,OCI — translation reserve,OCI,C,0
+HC,4010,Revenue,Revenue,C,5200
+HC,4020,Interco mgmt fee income,Revenue,C,50
+HC,4030,Interest income — interco loan,Revenue,C,15
+HC,5010,Cost of sales,Expense,D,3100
+HC,5020,Operating expenses,Expense,D,900
+HC,5030,Depreciation — PPE,Expense,D,280
+HC,5040,Depreciation — ROU,Expense,D,80
+HC,5050,Interest expense — lease,Expense,D,12
+HC,5070,Interest expense — debt,Expense,D,90
+HC,5080,Income tax expense,Expense,D,213
+RC,1010,Cash,Asset,D,450
+RC,1020,Trade receivables,Asset,D,320
+RC,1030,Inventory,Asset,D,580
+RC,1040,PPE net,Asset,D,1800
+RC,1050,Right-of-use asset,Asset,D,240
+RC,1060,Interco receivable from HC,Asset,D,50
+RC,2010,Trade payables,Liability,C,280
+RC,2020,Interco loan payable to HC,Liability,C,500
+RC,2030,Lease liability,Liability,C,255
+RC,2040,Long-term debt,Liability,C,800
+RC,2050,Deferred tax,Liability,C,95
+RC,3010,Share capital,Equity,C,300
+RC,3020,Retained earnings,Equity,C,510
+RC,4010,Revenue,Revenue,C,2800
+RC,5010,Cost of sales,Expense,D,1680
+RC,5020,Operating expenses,Expense,D,460
+RC,5030,Depreciation — PPE,Expense,D,180
+RC,5040,Depreciation — ROU,Expense,D,60
+RC,5050,Interest expense — lease,Expense,D,10
+RC,5060,Interest expense — interco,Expense,D,15
+RC,5070,Interest expense — debt,Expense,D,36
+RC,5080,Income tax,Expense,D,84
+TC,1010,Cash,Asset,D,3200
+TC,1020,Trade receivables,Asset,D,1800
+TC,1030,Inventory,Asset,D,4200
+TC,1040,PPE net,Asset,D,8500
+TC,2010,Trade payables,Liability,C,1500
+TC,2020,Interco payable to ServCo,Liability,C,2000
+TC,2040,Long-term debt,Liability,C,3000
+TC,2050,Deferred tax,Liability,C,420
+TC,3010,Share capital,Equity,C,5000
+TC,3020,Retained earnings,Equity,C,2280
+TC,4010,Revenue,Revenue,C,18000
+TC,5010,Cost of sales,Expense,D,11000
+TC,5020,Operating expenses,Expense,D,2800
+TC,5030,Depreciation,Expense,D,850
+TC,5070,Interest expense,Expense,D,150
+TC,5080,Income tax,Expense,D,780
+SC,1010,Cash,Asset,D,280
+SC,1020,Trade receivables,Asset,D,190
+SC,1030,Inventory (from TradeCo),Asset,D,2000
+SC,1040,PPE net,Asset,D,1200
+SC,2010,Trade payables,Liability,C,160
+SC,2020,Interco payable to TradeCo,Liability,C,2000
+SC,2040,Long-term debt,Liability,C,500
+SC,3010,Share capital,Equity,C,400
+SC,3020,Retained earnings,Equity,C,290
+SC,4010,Revenue,Revenue,C,3200
+SC,5010,Cost of sales,Expense,D,2100
+SC,5020,Operating expenses,Expense,D,480
+SC,5030,Depreciation,Expense,D,120
+SC,5080,Income tax,Expense,D,105
+DC,1010,Cash,Asset,D,380
+DC,1020,Trade receivables,Asset,D,290
+DC,1030,Inventory,Asset,D,420
+DC,1040,PPE net,Asset,D,1100
+DC,2010,Trade payables,Liability,C,210
+DC,2040,Long-term debt,Liability,C,600
+DC,3010,Share capital,Equity,C,500
+DC,3020,Retained earnings,Equity,C,580
+DC,4010,Revenue,Revenue,C,4100
+DC,5010,Cost of sales,Expense,D,2500
+DC,5020,Operating expenses,Expense,D,620
+DC,5030,Depreciation,Expense,D,110
+DC,5070,Interest expense,Expense,D,27
+DC,5080,Income tax,Expense,D,148

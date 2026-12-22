@@ -1,0 +1,53 @@
+============================================================
+GROUND TRUTH — Track 2 Medium (CLV / Online Retail II)
+============================================================
+
+Dataset: 541,909 raw rows → 168,631 clean rows
+Unique customers: 2,997
+Countries: 33
+Reference date: 2011-12-11
+
+RFM SUMMARY:
+  Median recency:   125 days
+  Median frequency: 2 orders
+  Median monetary:  £469.48
+  Mean monetary:    £1293.12
+
+CUSTOMER SEGMENTS:
+  At Risk      N=  504  avg rev=£  817.58  avg freq=2.1
+  Champions    N=  705  avg rev=£ 3223.09  avg freq=5.9
+  Lost         N=  687  avg rev=£  342.83  avg freq=1.0
+  Loyal        N=  589  avg rev=£  981.60  avg freq=2.6
+  Potential    N=  205  avg rev=£  398.50  avg freq=1.0
+  Recent       N=  307  avg rev=£  963.42  avg freq=1.0
+
+TOP 10 CUSTOMERS BY REVENUE:
+  16446  rev=£168469.60  freq=1  seg=Recent
+  18102  rev=£135953.04  freq=29  seg=Champions
+  14646  rev=£ 87617.39  freq=28  seg=Champions
+  14911  rev=£ 59175.70  freq=75  seg=Champions
+  17511  rev=£ 49108.16  freq=15  seg=Champions
+  16029  rev=£ 48851.67  freq=33  seg=Champions
+  12415  rev=£ 44582.79  freq=10  seg=Champions
+  15098  rev=£ 39916.50  freq=3  seg=Champions
+  14156  rev=£ 37347.95  freq=24  seg=Champions
+  16684  rev=£ 36992.90  freq=7  seg=At Risk
+
+TOP 10 COUNTRIES BY REVENUE:
+  United Kingdom                 £3,272,810.14
+  EIRE                           £   97,500.23
+  Germany                        £   94,022.48
+  Netherlands                    £   89,850.96
+  France                         £   85,119.95
+  Australia                      £   49,209.71
+  Switzerland                    £   27,692.51
+  Spain                          £   25,007.25
+  Japan                          £   17,134.16
+  Belgium                        £   16,942.55
+
+SCORING THRESHOLDS:
+  Unique customers (±5%): 2,847 – 3,146
+  Segment count (need ≥4): 6
+  Champions N: 705
+  At Risk N:   504
+============================================================

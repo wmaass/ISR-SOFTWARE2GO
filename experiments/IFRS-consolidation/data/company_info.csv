@@ -1,0 +1,6 @@
+entity_id,entity_name,country,currency,parent_ownership_pct,is_parent
+HC,HoldCo GmbH,DE,EUR,100,TRUE
+RC,RetailCo Ltd,GB,GBP,100,FALSE
+TC,TradeCo AB,SE,SEK,100,FALSE
+SC,ServCo SA,CH,CHF,80,FALSE
+DC,DistribCo BV,NL,EUR,100,FALSE

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/workspace/churn_analysis.py", line 27, in <module>
+    import shap
+ModuleNotFoundError: No module named 'shap'

@@ -1,0 +1,246 @@
+% =============================================================================
+% Cover Letter: Revised Manuscript Submission to MIS Quarterly
+% =============================================================================
+
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+\begin{document}
+
+\today
+
+\vspace{12pt}
+
+Senior Editor \\
+\textit{MIS Quarterly}
+
+\vspace{12pt}
+
+\textbf{Re: Revised Manuscript --- ``When Software Becomes Ephemeral: A New
+Paradigm for Information Systems Research'' (Research Commentary)}
+
+\vspace{12pt}
+
+Dear Editor,
+
+Thank you for the opportunity to revise this manuscript and for the
+Senior Reviewer's constructive and substantively engaged review. The
+reviewer identified two major issues, two moderate issues, and several
+minor formatting concerns. We have addressed all of them. This letter
+describes each change and the reasoning behind it.
+
+% =========================================================================
+\section*{Major Issue 1: Formal OAS Construct Definition}
+% =========================================================================
+
+\textbf{Reviewer concern.} The output artifact specification (OAS) is the
+paper's central theoretical object but lacked the definitional precision
+that MISQ requires of a first-class construct. The reviewer asked for ``a
+formal characterization with necessary and sufficient conditions'' that
+distinguishes the OAS from adjacent constructs.
+
+\textbf{Revision.} We inserted a formal \texttt{Definition~1} block in
+Section~3, immediately before the boundary conditions, characterizing
+the OAS through five necessary and jointly sufficient properties: domain
+authorship, result orientation, implementation independence, evaluative
+primacy, and appreciating value. These properties are drawn directly from
+the paper's own theoretical argument, as the reviewer suggested. A
+follow-on paragraph distinguishes the OAS from three adjacent constructs
+that a knowledgeable reviewer would naturally reach for: (1)~a functional
+specification or SRS, which specifies system behavior rather than result
+structure; (2)~a test oracle, which is developer-constructed and
+codebase-specific rather than domain-authored and reusable; and (3)~a
+business rule, which governs process logic rather than the structure of a
+computational result. The definition also clarifies the OAS--PRD
+relationship: the PRD operationalizes the OAS into software construction
+requirements, while the OAS itself remains stable across PRD versions.
+
+We believe this definition resolves the reviewer's concern fully. The OAS
+is now a formally characterized construct with clear boundary conditions,
+not merely an asserted distinction.
+
+% =========================================================================
+\section*{Major Issue 2: Empirical Scope Reframing}
+% =========================================================================
+
+\textbf{Reviewer concern.} The paper claimed empirical instantiation of a
+three-cycle paradigm, but all five experiments operationalize only the
+inner evaluation cycle. The outer and intermediate cycles are absent from
+the empirical work.
+
+\textbf{Revision.} We made two changes. First, we inserted a scope
+clarification paragraph at the opening of the Empirical Validation
+subsection (Section~2) that explicitly states the experiments instantiate
+the inner evaluation cycle only. The paragraph identifies what is tested
+(whether an agent, given an OAS expressed as a target artifact,
+synthesizes conforming output at what economic cost), what is not tested
+(the outer and intermediate cycles), and where the untested cycles appear
+in the research agenda (items~1 and~2). Second, we revised the
+Introduction's fourth contribution claim to read: ``provides empirical
+instantiation of the inner evaluation cycle and synthesis economics across
+five system tiers.''
+
+We want to address the natural follow-up question: why not implement the
+outer and intermediate cycles before submission? The answer is that this
+paper is a paradigm paper, not a systems paper. The inner-cycle
+experiments provide existence proof that the synthesis economics and
+alignment mechanisms the paradigm requires are already achievable. The
+outer cycle requires natural language intent formalization infrastructure
+--- methods for extracting structured intent $\hat{I}$ from domain
+utterances and evaluating extraction fidelity --- that is itself a
+first-order research contribution. The intermediate cycle requires PRD
+validity evaluation methods that do not yet exist in the literature. Both
+are identified as research agenda items precisely because they are open
+problems. Implementing them as engineering artifacts for this paper would
+conflate paradigm articulation with systems development and would not meet
+the standard of either genre. The revised framing makes this boundary
+explicit and, we believe, more defensible than the original.
+
+% =========================================================================
+\section*{Moderate Issue 3: Proposition-to-Research-Direction Mapping}
+% =========================================================================
+
+\textbf{Reviewer concern.} The five propositions' relationship to the
+empirical tracks and research directions was asserted but not
+demonstrated. The reviewer recommended either explicit acknowledgment of
+which propositions are empirically grounded or a structured mapping.
+
+\textbf{Revision.} We implemented the reviewer's option~(b): a new
+Table~(``Proposition-to-Research-Direction Mapping'') inserted after the
+propositions subsection. The table maps each proposition to its empirical
+grounding status (Direct, Partial, or None) and to the research directions
+in Section~7 that most directly address it. A table note defines the three
+grounding categories. Propositions~2 and~4 receive direct grounding from
+the experiments; Proposition~1 receives partial grounding from the token
+economics; Propositions~3 and~5 are identified as purely conceptual.
+
+We note that Proposition~3 (Specification Appreciation Effect) currently
+rests on theoretical intuition rather than formal micro-foundations. We
+considered adding a theoretical argument grounded in organizational
+learning theory or knowledge asset economics, but concluded that doing so
+would extend the paper beyond its scope as a research commentary. We flag
+this as a point where a future reviewer may request additional theoretical
+development, and we are prepared to add such an argument if requested in a
+subsequent round.
+
+% =========================================================================
+\section*{Moderate Issue 4: Speech Act Theory Grounding}
+% =========================================================================
+
+\textbf{Reviewer concern.} The Intent Supremacy principle conflated
+illocutionary and perlocutionary force in a way inconsistent with Searle's
+framework. The reviewer noted that the paper's $\hat{I}$ vs.\ $I$
+evaluation mechanism aligns better with Grice's cooperative principle than
+with Searle's speech act taxonomy.
+
+\textbf{Revision.} We accepted the reviewer's diagnosis and replaced the
+speech act theory grounding with a Gricean pragmatics argument. The
+revised paragraph grounds Intent Supremacy in the cooperative principle:
+when a CFO says ``generate our consolidated financial statements,'' the
+literal utterance underdetermines the intended content; a cooperative
+interlocutor infers what was meant beyond what was said. The outer
+evaluation cycle is now framed as operationalizing cooperative inference,
+and alignment failures are characterized as Gricean violations of
+relevance or manner.
+
+We retained the Searle citation alongside Grice because the two
+frameworks are complementary rather than competing in this context: Searle
+establishes that utterances carry communicative force beyond their
+propositional content; Grice provides the mechanism (cooperative
+inference) by which that force is resolved into specific content
+expectations. The revised paragraph's argument is Gricean, but the
+Searlean insight that natural language directives carry obligations beyond
+their literal content remains the motivating observation.
+
+% =========================================================================
+\section*{Minor Issues}
+% =========================================================================
+
+All minor issues have been addressed:
+
+\begin{itemize}[leftmargin=0.3in]
+
+    \item \textbf{Section~5 paragraph break.} The spurious paragraph break
+    between ``curating output artifact specification libraries and
+    validating results'' and ``Second, the binding constraint\ldots'' has
+    been removed. The two points now read as a continuous paragraph.
+
+    \item \textbf{Introduction em-dash.} The em-dash before ``showing'' in
+    the fourth contribution sentence has been removed as part of the
+    rewrite addressing Major Issue~2.
+
+    \item \textbf{OAS abbreviation in Table~11.} A table note has been
+    added: ``OAS = output artifact specification (see Definition~1 in
+    Section~3).''
+
+    \item \textbf{``Nine-direction'' inconsistency.} The abstract and
+    Section~7 now both use ``nine research directions.''
+
+\end{itemize}
+
+% =========================================================================
+\section*{Summary of Changes}
+% =========================================================================
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.2cm}
+>{\raggedright\arraybackslash}p{3.5cm}
+>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Issue} & \textbf{Type} & \textbf{Action taken} \\
+\midrule
+1 & Major (OAS definition) & Formal Definition~1 with five properties +
+adjacent-construct distinctions inserted in Section~3 \\
+2 & Major (empirical scope) & Scope clarification paragraph in Section~2;
+Introduction fourth contribution rewritten \\
+3 & Moderate (proposition mapping) & New mapping table inserted after
+propositions subsection \\
+4 & Moderate (speech act theory) & Intent Supremacy rewritten with Gricean
+pragmatics; Grice (1975) added to references \\
+5a & Minor (paragraph break) & Section~5 break removed \\
+5b & Minor (OAS in table) & Table note added to Table~11 \\
+5c & Minor (terminology) & Abstract standardized to ``nine research
+directions'' \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+No other text, tables, figures, equations, TikZ code, or bibliography
+entries were altered beyond the changes listed above.
+
+We thank the Senior Reviewer for a review that strengthened the paper's
+theoretical architecture and empirical framing. We believe the revised
+manuscript meets MISQ's standard for a research commentary and look
+forward to further feedback.
+
+\vspace{24pt}
+
+Respectfully submitted,
+
+\vspace{12pt}
+
+The Authors
+
+\end{document}

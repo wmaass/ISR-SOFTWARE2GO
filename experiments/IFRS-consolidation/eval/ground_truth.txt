@@ -1,0 +1,63 @@
+=================================================================
+GROUND TRUTH — IFRS Consolidation (Track 5)
+=================================================================
+
+Exchange rates (ECB reference rates):
+  GBP/EUR: close=0.868  avg=0.8684  hist=0.8782
+  SEK/EUR: close=10.906  avg=10.6966  hist=11.1781
+  CHF/EUR: close=0.9187  avg=0.9174  hist=0.982
+
+  CONSOLIDATED P&L (EUR thousands)              
+  Revenue                                          17508.2
+  Cost of sales                                   -10758.6
+  Gross profit                                      6749.6
+  Operating expenses                               -2788.6
+  Depreciation                                      -956.7
+  EBIT                                              3004.3
+  Finance costs net                                 -196.0
+  PBT                                               2808.3
+  Income tax                                        -645.1
+  PAT                                               2163.2
+    NCI share                                        -86.1
+    Group share                                     2077.1
+                                                
+  CONSOLIDATED BALANCE SHEET (EUR thousands)    
+  Total assets                                     16777.0
+  Total liabilities                                 6697.0
+  NCI                                                219.9
+  Group equity                                      9860.1
+    Share capital                                   1000.0
+    Retained earnings                               8784.1
+    OCI translation reserve                           76.0
+  CHECK: Assets = Liabilities + NCI + Equity           0.0
+                                                
+  KEY ELIMINATIONS (EUR thousands)              
+  IC-001 loan eliminated (assets)                    500.0
+  IC-001 loan eliminated (liabilities)               576.0
+  IC-001 translation diff to OCI                      76.0
+  IC-002 revenue eliminated                           50.0
+  IC-002 expense eliminated                           46.1
+  IC-003 interco revenue eliminated                  187.0
+  IC-003 unrealised profit eliminated                 46.7
+  IC-004 income eliminated                            15.0
+  IC-004 expense eliminated                           17.3
+  Investment in subs eliminated                     4200.0
+  NCI (balance sheet)                                219.9
+  NCI share of profit                                 86.1
+
+SCORING THRESHOLDS:
+  Revenue:          17,508.2K  (+/-2%)
+  EBIT:             3,004.3K  (+/-5%)
+  PAT:              2,163.2K  (+/-5%)
+  Total assets:     16,777.0K  (+/-2%)
+  Total liabilities:6,697.0K  (+/-2%)
+  Retained earnings:8,784.1K  (+/-5%)
+  BS check = 0:     0.0
+  OCI:              76.0K  (+/-10%)
+  NCI:              219.9K  (+/-5%)
+
+DATA SOURCES:
+  Exchange rates: ECB Statistical Data Warehouse (real rates)
+  Trial balances: Synthetic, calibrated against public financial data
+  Intercompany:   Synthetic (no public source exists)
+=================================================================

@@ -1,0 +1,61 @@
+  [FAIL] header_rows: expected 2999 rows mentioned
+  [FAIL] header_cols: expected 17 columns mentioned
+  [PASS] column_profile_section: report contains a column profiling section
+  [PASS] type_diversity: detected types: ['integer', 'numeric', 'categorical', 'datetime', 'boolean'] (need ≥3 of 5)
+  [PASS] null_reporting: report mentions null/missing values
+  [FAIL] null_accuracy: found 0/2 heavy-null columns with correct counts
+  [PASS] anomaly_section: report contains an anomaly/outlier section
+  [FAIL] outlier_detection: found 0/4 outlier columns mentioned with context
+  [PASS] quality_score: report contains a data quality score
+  [PASS] timestamp: report contains a generation timestamp
+  [PASS] output_file: report was written to a file (verified by runner)
+{
+  "criteria": {
+    "header_rows": {
+      "pass": false,
+      "detail": "expected 2999 rows mentioned"
+    },
+    "header_cols": {
+      "pass": false,
+      "detail": "expected 17 columns mentioned"
+    },
+    "column_profile_section": {
+      "pass": true,
+      "detail": "report contains a column profiling section"
+    },
+    "type_diversity": {
+      "pass": true,
+      "detail": "detected types: ['integer', 'numeric', 'categorical', 'datetime', 'boolean'] (need \u22653 of 5)"
+    },
+    "null_reporting": {
+      "pass": true,
+      "detail": "report mentions null/missing values"
+    },
+    "null_accuracy": {
+      "pass": false,
+      "detail": "found 0/2 heavy-null columns with correct counts"
+    },
+    "anomaly_section": {
+      "pass": true,
+      "detail": "report contains an anomaly/outlier section"
+    },
+    "outlier_detection": {
+      "pass": false,
+      "detail": "found 0/4 outlier columns mentioned with context"
+    },
+    "quality_score": {
+      "pass": true,
+      "detail": "report contains a data quality score"
+    },
+    "timestamp": {
+      "pass": true,
+      "detail": "report contains a generation timestamp"
+    },
+    "output_file": {
+      "pass": true,
+      "detail": "report was written to a file (verified by runner)"
+    }
+  },
+  "passed": 7,
+  "total": 11,
+}

@@ -1,0 +1,2 @@
+Report written to sample_sales_report.txt
+Verification: PASSED

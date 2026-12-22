@@ -1,0 +1,65 @@
+================================================================
+SYNTHESIS EXPERIMENT SUMMARY — IFRS Consolidation (XL Tier)
+================================================================
+Timestamp:      20260323_173740
+Start:          2026-03-23 17:37:40
+End:            2026-03-23 17:58:40
+Wall-clock:     1260s (21.0 min)
+API duration:   1258.2s
+Attempts:       1 / 5
+Total turns:    12
+Phase 1:        YES
+
+ARCHITECTURE (agent decisions — not prescribed)
+------------------------------------------------
+Files created:
+./consolidate.py
+Lines of code:  595
+
+PHASE 2: STRUCTURAL + COMPUTATIONAL EVALUATION
+-----------------------------------------------
+Dataset:        Synthetic 5-subsidiary, 4-currency, Q3 2026
+alpha_in:       0.917
+
+TOKEN USAGE (aggregated across all 1 attempts)
+-------------------------------------------------------
+Input tokens (non-cached):  9
+Cache read tokens:          331314
+Cache creation tokens:      95986
+REAL INPUT (sum of above):  427309
+Output tokens:              73995
+REAL TOTAL:                 501304
+
+COST
+----
+Actual API cost (reported):       $2.6154895000000002
+Estimated at Sonnet 4 pricing:
+  Non-cached input ($3/M):       $0
+  Cache read ($0.30/M):          $.0993
+  Cache creation ($3.75/M):      $.3599
+  Output ($15/M):                $1.1099
+  TOTAL:                          $1.5691
+
+================================================================
+COMPARISON WITH TABLE 2 ESTIMATES (XL — IFRS)
+================================================================
+
+                    Measured        Estimated       Measured/Est.
+                    --------        ---------       -------------
+Input tokens        427309          40500000       1.0%
+Output tokens       73995          34500000       .2%
+Total tokens        501304          75000000       .6%
+Cost (Sonnet 4)     $1.5691            $640            .2%
+
+================================================================
+
+LOG FILES
+---------
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/IFRS-consolidation/logs/phase1_output_20260323_173740_attempt1.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/IFRS-consolidation/logs/phase2_stdout_20260323_173740.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/IFRS-consolidation/logs/run_20260323_173740_attempt1.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/IFRS-consolidation/logs/score_20260323_173740.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/IFRS-consolidation/logs/statements_20260323_173740.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/IFRS-consolidation/logs/stderr_20260323_173740_attempt1.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/IFRS-consolidation/logs/summary_20260323_173740.txt
+================================================================

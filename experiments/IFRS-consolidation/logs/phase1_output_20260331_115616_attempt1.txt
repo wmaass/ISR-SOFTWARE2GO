@@ -1,0 +1,19 @@
+  Written: output/consolidated_statements.txt
+  Written: output/consolidation_workings.txt
+  Written: output/verification.txt
+1. Balance sheet closes: Assets 18,816.5 - Liabilities 6,687.4 - Equity 10,200.3 = 1,928.9 ... FAIL
+   DISCREPANCY: 1928.9
+2. Profit attribution: Parent 2,142.9 + NCI 76.8 - PAT 2,219.7 = 0.0 ... PASS
+3. OCI reconciles: Sum of entity FX reserves (group share) + IC OCI = 2,646.5, consolidated OCI = 2,646.5 ... PASS
+4. NCI consistency: NCI from net assets = 210.5, NCI in equity section = 210.5 ... PASS
+5. RE is not a plug: Computed RE = 6,343.2, A-L-SC-OCI-NCI = 8,272.1, diff = (1,928.9) ... FAIL
+   DISCREPANCY: computed RE 6343.24 vs implied 8272.10
+6. All entities consolidated: ['DC', 'HC', 'RC', 'SC', 'TC'] ... PASS
+7. All IC streams eliminated: ['IC-001', 'IC-002', 'IC-003', 'IC-004'] ... PASS
+8. Goodwill agrees: B/S goodwill = 730.0, CSV goodwill = 730.0 ... PASS
+
+OVERALL: SOME FAILED
+Verification run: 2026-03-31 13:56:34
+
+Consolidation complete. Output written to output/
+Balance check: 1928.9

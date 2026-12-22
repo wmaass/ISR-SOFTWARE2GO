@@ -1,0 +1,2 @@
+Written to /Users/wmaass/Documents/Github/ISR Software2Go/experiments/IFRS-consolidation/workspace/output/consolidated_statements.txt
+Balance check: 0.0

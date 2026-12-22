@@ -1,0 +1,60 @@
+=======================================================
+CUSTOMER CHURN ANALYSIS REPORT
+=======================================================
+Dataset: customers.csv
+Customers: 7,043  |  Churned: 1,869 (26.5%)
+
+MODEL COMPARISON
+----------------
+                           AUC-ROC  Precision   Recall       F1
+Logistic Regression          0.842      0.658    0.567    0.609
+Random Forest                0.819      0.617    0.495    0.549
+Gradient Boosting            0.835      0.634    0.513    0.567
+                                            Best model: Logistic Regression
+
+TOP CHURN DRIVERS (feature importance)
+--------------------------------------
+ 1. tenure months                   0.177
+ 2. monthly charges                 0.143
+ 3. total charges                   0.075
+ 4. internet service Fiber optic    0.063
+ 5. internet service DSL            0.050
+ 6. contract Two year               0.046
+ 7. contract Month-to-month         0.044
+ 8. streaming tv Yes                0.027
+ 9. streaming movies Yes            0.027
+10. paperless billing               0.026
+
+CHURN BY SEGMENT
+----------------
+Contract type:
+  Month-to-month         42.7%
+  One year               11.3%
+  Two year                2.8%
+
+Tenure bucket:
+  0-12 months            47.4%
+  13-24 months           28.7%
+  25-48 months           20.4%
+  49-72 months            9.5%
+
+Internet service:
+  Fiber optic            41.9%
+  DSL                    19.0%
+  No internet             7.4%
+
+KEY FINDINGS
+------------
+1. Month-to-month contracts are the strongest churn predictor.
+   Customers on month-to-month contracts churn at 4x the rate of
+   annual contract holders.
+
+2. Early tenure is critical. 47% of customers in their first
+   12 months churn. Retention programs should target new
+   customers aggressively.
+
+3. Fiber optic customers churn at 2.2x the rate of DSL customers,
+   suggesting a price-value or service quality gap.
+
+Report generated: 2026-03-23 12:57:04
+=======================================================

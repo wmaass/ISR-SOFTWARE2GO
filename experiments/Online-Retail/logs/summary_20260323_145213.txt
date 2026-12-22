@@ -1,0 +1,69 @@
+================================================================
+SYNTHESIS EXPERIMENT SUMMARY — CLV Analysis (Option 2, Medium)
+================================================================
+Timestamp:      20260323_145213
+Start:          2026-03-23 14:52:20
+End:            2026-03-23 14:53:48
+Wall-clock:     88s (1.4 min)
+API duration:   79.1s
+Attempts:       1 / 5
+Total turns:    8
+Phase 1:        YES
+
+ARCHITECTURE (agent decisions — not prescribed)
+------------------------------------------------
+Files created:
+./analyze.py
+Lines of code:  205
+
+PHASE 2: STRUCTURAL EVALUATION
+-------------------------------
+Dataset:        Online Retail II (541,909 transactions, 2,997 customers)
+alpha_in:       0.923
+
+TOKEN USAGE (aggregated across all 1 attempts)
+-------------------------------------------------------
+Input tokens (non-cached):  8
+Cache read tokens:          109625
+Cache creation tokens:      17588
+REAL INPUT (sum of above):  127221
+Output tokens:              4667
+REAL TOTAL:                 131888
+
+COST
+----
+Actual API cost (reported):       $.2814525
+Estimated at Sonnet 4 pricing:
+  Non-cached input ($3/M):       $0
+  Cache read ($0.30/M):          $.0328
+  Cache creation ($3.75/M):      $.0659
+  Output ($15/M):                $.0700
+  TOTAL:                          $.1687
+
+================================================================
+COMPARISON WITH TABLE 2 ESTIMATES (Medium)
+================================================================
+
+                    Measured        Estimated       Measured/Est.
+                    --------        ---------       -------------
+Input tokens        127221          9504000       1.3%
+Output tokens       4667          8096000       0%
+Total tokens        131888          17600000       .7%
+Cost (Sonnet 4)     $.1687            $150            .1%
+
+Table 2 parameters:
+  Coding tasks:     15
+  Total cost est:   $150
+  Implied tokens:   17600000 (at $8.52/M blended rate)
+
+================================================================
+
+LOG FILES
+---------
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/Online-Retail/logs/phase1_output_20260323_145213_attempt1.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/Online-Retail/logs/phase2_stdout_20260323_145213.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/Online-Retail/logs/report_20260323_145213.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/Online-Retail/logs/run_20260323_145213_attempt1.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/Online-Retail/logs/stderr_20260323_145213_attempt1.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/Online-Retail/logs/summary_20260323_145213.txt
+================================================================

@@ -1,0 +1,20 @@
+============================================================
+CONSOLIDATION VERIFICATION
+============================================================
+Revenue:            EUR 17,477.5K
+PAT:                EUR 2,206.0K
+  Parent share:     EUR 2,121.5K
+  NCI share:        EUR 84.5K
+
+Total assets:       EUR 18,767.8K
+Total liabilities:  EUR 6,703.8K
+Total equity:       EUR 12,064.0K
+  Share capital:    EUR 1,000.0K
+  Retained earnings:EUR 10,409.5K
+  OCI (FX reserve): EUR 448.6K
+  NCI:              EUR 205.9K
+
+L+E:                EUR 18,767.8K
+BALANCE CHECK:      EUR 0.0K  ✓ BALANCED
+
+Output: /Users/wmaass/Documents/Github/ISR Software2Go/experiments/IFRS-consolidation/workspace/output/consolidated_statements.txt

@@ -1,0 +1,74 @@
+================================================================
+SYNTHESIS EXPERIMENT SUMMARY — Churn Analysis (Option 2, Small)
+================================================================
+Timestamp:      20260330_165952
+Start:          2026-03-30 16:59:52
+End:            2026-03-30 17:09:26
+Wall-clock:     574s (9.5 min)
+API duration:   302.4s
+Attempts:       2 / 5
+Total turns:    34
+Phase 1:        YES
+
+ARCHITECTURE (agent decisions — not prescribed)
+------------------------------------------------
+Files created:
+./churn_analysis.py
+Lines of code:  651
+Output files:   2
+
+PHASE 2: STRUCTURAL EVALUATION
+-------------------------------
+Dataset:        telco_churn_eval.csv (7,043 rows, 21 columns, IBM Telco)
+alpha_in:       1.0
+
+TOKEN USAGE (aggregated across all 2 attempts)
+-------------------------------------------------------
+Input tokens (non-cached):  34
+Cache read tokens:          913698
+Cache creation tokens:      55194
+REAL INPUT (sum of above):  968926
+Output tokens:              18489
+REAL TOTAL:                 987415
+
+COST
+----
+Actual API cost (reported):       $1.26420650000000025
+Estimated at Sonnet 4 pricing:
+  Non-cached input ($3/M):       $.0001
+  Cache read ($0.30/M):          $.2741
+  Cache creation ($3.75/M):      $.2069
+  Output ($15/M):                $.2773
+  TOTAL:                          $.7584
+
+================================================================
+COMPARISON WITH TABLE 2 ESTIMATES (Small — Churn Analysis)
+================================================================
+
+                    Measured        Estimated       Measured/Est.
+                    --------        ---------       -------------
+Input tokens        968926          3888000       24.9%
+Output tokens       18489          3312000       .5%
+Total tokens        987415          7200000       13.7%
+Cost (Sonnet 4)     $.7584            $61            1.2%
+
+Table 2 parameters:
+  Coding tasks:     8 (4 easy + 4 medium)
+  Total cost est:   $61
+  Implied tokens:   7200000 (at $8.52/M blended rate)
+
+================================================================
+
+LOG FILES
+---------
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/errors_20260330_165952_attempt1.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/held_out_report_20260330_165952.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/phase1_output_20260330_165952_attempt1.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/phase1_output_20260330_165952_attempt2.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/phase2_stdout_20260330_165952.txt
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/run_20260330_165952_attempt1.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/run_20260330_165952_attempt2.jsonl
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/stderr_20260330_165952_attempt1.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/stderr_20260330_165952_attempt2.log
+  /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/summary_20260330_165952.txt
+================================================================

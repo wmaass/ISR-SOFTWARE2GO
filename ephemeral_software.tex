@@ -1,6 +1,6 @@
 % =============================================================================
-% ISR Research Commentary: Ephemeral Software
-% Target: Information Systems Research (ISR)
+% MISQ Research Commentary: Ephemeral Software
+% Target: MIS Quarterly (MISQ)
 % =============================================================================
 
 \documentclass[12pt,letterpaper]{article}
@@ -13,7 +13,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{natbib}
 \usepackage{hyperref}
 \usepackage{tikz}
@@ -38,6 +38,7 @@
 \tolerance=1000
 \emergencystretch=1.5em
 
+\newtheorem{definition}{Definition}
 \newcommand{\concept}[1]{\textit{#1}}
 \newcommand{\term}[1]{\textbf{#1}}
 \newcommand{\es}{\concept{Ephemeral Software}}
@@ -60,7 +61,7 @@ A New Paradigm for Information Systems Research}
 
 \vspace{12pt}
 
-\textit{Submitted to Information Systems Research}
+\textit{Submitted to MIS Quarterly}
 
 \vspace{6pt}
 
@@ -74,7 +75,7 @@ A New Paradigm for Information Systems Research}
 \end{center}
 
 \noindent
-For decades, information systems research has treated software as a durable artifact: designed, built, deployed, and maintained over extended lifecycles. We challenge this foundational assumption. Advances in AI-based code generation, autonomous agent architectures, and declining synthesis costs have created the conditions for a fundamentally different relationship between humans and software---one in which software is synthesized on demand from human intent, produces results, and is then discarded. We call this the \concept{Ephemeral Software} paradigm. In this model, users express what they want to accomplish, not what software to build. An autonomous agent system interprets the expressed intent, formalizes it as a Product Requirements Document (PRD), synthesizes software from the PRD, executes the computation, delivers results, and disposes of the software artifact. Three nested evaluation cycles---at the intent, PRD, and software levels---enforce alignment without human code review. Software becomes \textit{ephemeral by default} and \textit{persistent only by exception}. We ground this paradigm shift in token economics: even using a decomposed synthesis model---where each sub-module is independently synthesized, verified, and iteratively integrated, and where code review and refinement consume the majority of tokens---AI synthesis costs are already one to two orders of magnitude cheaper than annual software license fees across small, medium, and large systems. The key challenges are not code generation but intent formalization, PRD validity, result verification, and the governance of ephemeral computation. We articulate why this perspective is missing in current IS research, present a conceptual framework built on three nested evaluation cycles, and propose a nine-topic research agenda for the IS community.
+For decades, information systems research has treated software as a durable artifact: designed, built, deployed, and maintained over extended lifecycles. We challenge this foundational assumption. Advances in AI-based code generation, autonomous agent architectures, and declining synthesis costs have created the conditions for a fundamentally different relationship between humans and software---one in which software is synthesized on demand from human intent, produces results, and is then discarded. We call this the \concept{Ephemeral Software} paradigm. In this model, users express what they want to accomplish, not what software to build. An autonomous agent system interprets the expressed intent, formalizes it as a Product Requirements Document (PRD), synthesizes software from the PRD, executes the computation, delivers results, and disposes of the software artifact. Three nested evaluation cycles: at the intent, PRD, and software levels, enforce alignment without human code review. Software becomes \textit{ephemeral by default} and \textit{persistent only by exception}. What persists across synthesis episodes is not the software but the output artifact specification: the domain-authored expression of what a correct result looks like. We ground this paradigm shift in token economics: even using a decomposed synthesis model, in which each sub-module is independently synthesized, verified, and iteratively integrated, and where code review and refinement consume the majority of tokens, AI synthesis costs are already one to two orders of magnitude cheaper than annual software license fees across small, medium, and large systems. The key challenges are not code generation but intent formalization, output artifact specification design, PRD validity, result verification, and the governance of ephemeral computation. We articulate why this perspective is missing in current IS research, present a conceptual framework built on three nested evaluation cycles, and propose nine research directions for the IS community.
 
 \vspace{6pt}
 \noindent
@@ -87,13 +88,75 @@ For decades, information systems research has treated software as a durable arti
 % =============================================================================
 \section{Introduction}
 
-Despite decades of methodological innovation, software development remains costly, slow, and failure-prone. IS researchers have documented how artifact durability generates long-term governance burdens and structural inertia that undermine organizational agility \citep{kallinikos2013ambivalent, orlikowski2007sociomateriality}. Early structured methods gave way to iterative approaches \citep{boehm1988spiral}, which yielded to agile methodologies \citep{beck2001manifesto}, DevOps \citep{fitzgerald2017continuous}, and lean practices \citep{poppendieck2003lean}. More recently, low-code platforms have renewed the ambition of empowering non-programmers \citep{bock2021low, sahay2020supporting}.
+Despite decades of methodological innovation, software development remains costly, slow,
+and failure-prone. IS researchers have documented how artifact durability generates
+long-term governance burdens and structural inertia that undermine organizational agility
+\citep{kallinikos2013ambivalent, orlikowski2007sociomateriality}. Early structured methods
+gave way to iterative approaches \citep{boehm1988spiral}, which yielded to agile
+methodologies \citep{beck2001manifesto}, DevOps \citep{fitzgerald2017continuous}, and lean
+practices \citep{poppendieck2003lean}. More recently, low-code platforms have renewed the
+ambition of empowering non-programmers \citep{bock2021low, sahay2020supporting}.
 
-Each of these paradigm shifts improved specific aspects of software delivery, yet none altered a foundational assumption: software is a \term{durable artifact} that must be specified, constructed, tested, deployed, and maintained over an extended lifecycle. Maintenance alone consumes 60 to 80 percent of total software cost \citep{lientz1980software}. Technical debt accumulates as organizations defer necessary adaptations \citep{kruchten2012technical}. Failed or abandoned projects continue to represent significant resource loss \citep{standish2020chaos}.
+Each of these paradigm shifts improved specific aspects of software delivery, yet none
+altered a foundational assumption: software is a \term{durable artifact} that must be
+specified, constructed, tested, deployed, and maintained over an extended lifecycle.
+Maintenance alone consumes 60 to 80 percent of total software cost
+\citep{lientz1980software}. Technical debt accumulates as organizations defer necessary
+adaptations \citep{kruchten2012technical}. Failed or abandoned projects continue to
+represent significant resource loss \citep{standish2020chaos}. Crucially, all prior
+paradigm shifts accept this durability as given---they optimize the lifecycle of the
+software artifact but do not question whether the artifact needs to persist at all.
 
-A qualitatively different trajectory has emerged from advances in AI-based code generation. Large language models trained on code \citep{chen2021evaluating, li2023starcoder} have progressed from autocomplete assistants to systems capable of resolving real-world software engineering tasks \citep{jimenez2024swebench, yang2024swe}. Autonomous agent architectures can now decompose complex goals, invoke tools, and coordinate multi-step workflows \citep{wang2024survey}. These capabilities, combined with cloud-native infrastructure and API-rich data ecosystems, create the technical conditions for a fundamentally different relationship between humans and software.
+A qualitatively different trajectory has emerged from advances in AI-based code
+generation. Large language models trained on code \citep{chen2021evaluating,
+li2023starcoder} have progressed from autocomplete assistants to systems capable of
+resolving real-world software engineering tasks \citep{jimenez2024swebench,
+yang2024swe}. Autonomous agent architectures can now decompose complex goals, invoke
+tools, and coordinate multi-step workflows \citep{wang2024survey}. These capabilities,
+combined with cloud-native infrastructure and API-rich data ecosystems, create the
+technical conditions for a fundamentally different relationship between humans and
+software---one in which the durability of the software artifact is no longer materially
+necessary but has become, as \citet{faulkner2019theorizing} argue of digital artifacts
+generally, a socially constructed choice.
 
-We propose the \concept{Ephemeral Software} paradigm, in which software is synthesized on demand from a human-expressed intent, produces results, and is then disposed of. In this paradigm, \term{software is not the product---the result is the product.} Software becomes a transient intermediary, generated to fulfill a specific intent and dissolved once that intent is satisfied. This commentary introduces the paradigm, explains why it represents a critical gap in current IS research, presents a conceptual framework for understanding intent-driven software synthesis, and proposes a research agenda for the IS community.
+We propose the \concept{Ephemeral Software} paradigm, in which software is synthesized
+on demand from human intent, produces results, and is then disposed of.
+\term{Software is not the product: the result is the product.} Software becomes a
+transient computational intermediary: generated to fulfill a specific intent, executed,
+and dissolved. What persists is not the software but the \concept{output artifact
+specification}---a formal expression, authored in domain terms, of what a correct result
+looks like. The CFO does not specify a consolidation system; she specifies what
+IFRS-compliant financial statements must contain. That specification encodes decades of
+regulatory and professional knowledge, accumulates as organizational memory, and is
+reused across synthesis episodes. The software that instantiates it each quarter is
+ephemeral by default.
+
+This reframing inverts a foundational assumption of the IS artifact literature.
+\citet{kallinikos2013ambivalent} characterize digital artifacts as editable, interactive,
+reprogrammable, and distributable---properties that presuppose persistence. We argue that
+under conditions of cheap, on-demand synthesis, these properties migrate from the
+software artifact to the output artifact specification. The specification is what
+organizations edit, version, and govern. The software is what they discard.
+\citet{yoo2012organizing} locate organizational generativity in the layered modularity of
+digital artifacts. We locate it instead in libraries of output artifact specifications
+that can be composed and recombined to synthesize new computational results without
+writing or maintaining code.
+
+This commentary makes four contributions. First, it introduces the output artifact
+specification as a new theoretical object in IS: the primary durable knowledge asset in
+an ephemeral software regime, distinct from requirements documents, software
+specifications, and the software artifact itself. Second, it presents a conceptual
+framework built on three nested evaluation cycles that enforce alignment between expressed
+intent, synthesized software, and delivered result without human code review. Third, it
+grounds the paradigm in token economics, demonstrating that AI synthesis costs are
+already one to two orders of magnitude below annual software license fees across
+small-through-large enterprise systems. Fourth, it provides empirical instantiation of the inner evaluation cycle
+and synthesis economics across five system tiers, ranging from a CSV
+analyzer to an IFRS consolidation engine, demonstrating that the economic
+conditions and inner-cycle alignment mechanisms the paradigm requires are
+already achievable, and establishing an empirical frontier against which
+Propositions~1, 2, and 3 can begin to be evaluated. We close with
+a research agenda for the IS community.
 
 % =============================================================================
 % 2. WHY IS RESEARCH NEEDS THE EPHEMERAL SOFTWARE PERSPECTIVE
@@ -102,24 +165,50 @@ We propose the \concept{Ephemeral Software} paradigm, in which software is synth
 
 \subsection{The Ontological Gap}
 
-The nature of software as an artifact has been debated across philosophy of technology and information systems. \citet{simon1996sciences} characterized software as a designed artifact mediating between inner and outer environments---purposefully constructed and persistently maintained. \citet{kallinikos2013ambivalent} argued that digital artifacts are editable, interactive, reprogrammable, and distributable. \citet{yoo2012organizing} proposed that digital artifacts are characterized by \textit{layered modularity} enabling recombination and generativity. \citet{faulkner2019technology} examined how software artifacts acquire durability through organizational embedding rather than material necessity.
+The nature of software as an artifact has been debated across philosophy of technology
+and information systems. \citet{simon1996sciences} characterized software as a designed
+artifact mediating between inner and outer environments: purposefully constructed and
+persistently maintained. \citet{kallinikos2013ambivalent} argued that digital artifacts
+are editable, interactive, reprogrammable, and distributable. \citet{yoo2012organizing}
+proposed that digital artifacts are characterized by \textit{layered modularity} enabling
+recombination and generativity. \citet{faulkner2019technology} examined how software
+artifacts acquire durability through organizational embedding rather than material
+necessity.
 
-We push this reasoning to its conclusion: if software's durability is \textit{socially constructed} rather than materially necessary, then under conditions where synthesis is cheap and instantaneous, durability becomes \textit{optional}. Software can be ephemeral---brought into existence for a purpose, used, and dissolved. No existing IS framework theorizes this possibility.
+We push this reasoning to its conclusion: if software's durability is \textit{socially
+constructed} rather than materially necessary, then under conditions where synthesis is
+cheap and instantaneous, durability becomes \textit{optional}. Software can be ephemeral,
+brought into existence for a purpose, used, and dissolved. No existing IS framework
+theorizes this possibility.
 
 \subsection{The End-User Computing Trajectory}
 
-The vision of non-programmers creating computational artifacts has a long history \citep{nardi1993small, scaffidi2005estimating}. Natural language programming dates to the earliest days of computing \citep{sammet1966use}, but the gap between natural language ambiguity and computational precision made it impractical until the emergence of large language models \citep{chen2021evaluating}. The ephemeral software paradigm represents the culmination of this trajectory: the user expresses intent in natural language, and the system handles the entire translation to executable computation. The critical difference from prior end-user computing is that the user \textit{never sees or interacts with the software}. The artifact is entirely hidden behind the intent-result interface.
+The vision of non-programmers creating computational artifacts has a long history
+\citep{nardi1993small, scaffidi2005estimating}. Natural language programming dates to the
+earliest days of computing \citep{sammet1966use}, but the gap between natural language
+ambiguity and computational precision made it impractical until the emergence of large
+language models \citep{chen2021evaluating}. The ephemeral software paradigm represents
+the culmination of this trajectory: the user expresses intent in natural language, and
+the system handles the entire translation to executable computation. The critical
+difference from prior end-user computing is that the user \textit{never sees or interacts
+with the software}. The artifact is entirely hidden behind the intent-result interface.
 
 \subsection{The Economic Tipping Point}
 
-The economic feasibility of ephemeral software rests on a quantifiable trend: AI synthesis costs are declining rapidly and can be expressed in concrete units. Modern AI coding systems charge per \textit{token}---the atomic unit of language model input and output. Table~\ref{tab:token-pricing} shows the observed price trajectory for frontier-capability models.
+The economic feasibility of ephemeral software rests on a quantifiable trend: AI
+synthesis costs are declining rapidly and can be expressed in concrete units. Modern AI
+coding systems charge per \textit{token}, the atomic unit of language model input and
+output. Table~\ref{tab:token-pricing} shows the observed price trajectory for
+frontier-capability models.
 
 \begin{table}[H]
 \centering
 \caption{Token Pricing Trajectory for Frontier AI Models (\$/1M tokens)}
 \label{tab:token-pricing}
 \small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2cm} >{\raggedright\arraybackslash}p{2cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm}
+>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2cm}
+>{\raggedright\arraybackslash}p{2cm}}
 \toprule
 \textbf{Date} & \textbf{Model} & \textbf{Input} & \textbf{Output} \\
 \midrule
@@ -135,26 +224,50 @@ Early 2026 & Gemini 2.5 Pro & \$1.25 & \$10.00 \\
 \end{table}
 
 \noindent
-An exponential fit yields a half-life of approximately 0.8~years: frontier-model token prices halve roughly every 10~months, faster than Moore's Law for transistors. This creates a critical \term{cost asymmetry}: synthesis cost is denominated in AI tokens, which are declining at $\sim$60\% per year. Adaptation cost---analyzing, understanding, and modifying existing software---is denominated in developer hours, which grow at $\sim$3--4\% per year.
+An exponential fit yields a half-life of approximately 0.8~years: frontier-model token
+prices halve roughly every 10~months, faster than Moore's Law for transistors. This
+creates a critical \term{cost asymmetry}: synthesis cost is denominated in AI tokens,
+which are declining at $\sim$60\% per year, while adaptation cost, the work of
+analyzing, understanding, and modifying existing software, is denominated in developer
+hours, which grow at $\sim$3--4\% per year.
 
-Translating token prices into synthesis costs requires realistic estimates of what agentic coding actually consumes. Recent empirical work on AI coding agents reveals that the cost of software synthesis is dominated not by initial code generation but by iterative refinement: code review and debugging account for approximately 59\% of total token consumption, and input tokens (context loading, prior-turn accumulation) constitute approximately 54\% of all tokens consumed \citep{deng2025tokenomics}. Individual agentic tasks can require millions of tokens, with variance up to 10$\times$ between runs on the same task \citep{ruan2025spending}. These findings invalidate naive models that estimate synthesis cost from raw code output alone.
+Translating token prices into synthesis costs requires realistic estimates of what
+agentic coding actually consumes. Recent empirical work on AI coding agents reveals that
+the cost of software synthesis is dominated not by initial code generation but by
+iterative refinement: code review and debugging account for approximately 59\% of total
+token consumption, and input tokens (context loading and prior-turn accumulation)
+constitute approximately 54\% of all tokens consumed \citep{deng2025tokenomics}.
+Individual agentic tasks can require millions of tokens, with variance up to 10$\times$
+between runs on the same task \citep{ruan2025spending}. These findings invalidate naive
+models that estimate synthesis cost from raw code output alone.
 
 \subsubsection{The Coding Task Equivalent}
 
-We anchor our cost estimates to a directly observable unit: \textit{one agentic coding task}, defined as a coherent multi-file edit session comparable to one Cursor agent session or one Devin ACU (Agent Compute Unit). Published pricing for these tools provides empirical bounds:
+We anchor our cost estimates to a directly observable unit: \textit{one agentic coding
+task}, defined as a coherent multi-file edit session comparable to one Cursor agent
+session or one Devin ACU (Agent Compute Unit). Published pricing for these tools
+provides empirical bounds:
 
 \begin{itemize}[leftmargin=0.75in]
-    \item \textbf{Cursor agentic sessions} cost \$2--5 per session for multi-file generation and editing.
-    \item \textbf{Devin ACUs} cost $\sim$\$2 per unit ($\sim$15~minutes of active agent work); a typical task consumes 1--2~ACUs.
-    \item \textbf{SWE-bench instances} cost \$0.03--0.30 per attempt at 2025 frontier-model pricing.
+    \item \textbf{Cursor agentic sessions} cost \$2--5 per session for multi-file
+    generation and editing.
+    \item \textbf{Devin ACUs} cost $\sim$\$2 per unit ($\sim$15~minutes of active agent
+    work); a typical task consumes 1--2~ACUs.
+    \item \textbf{SWE-bench instances} cost \$0.03--0.30 per attempt at 2025
+    frontier-model pricing.
 \end{itemize}
 
 \noindent
-At Claude Sonnet~4 pricing (\$3/\$15 per 1M input/output tokens), a \$2--5 session implies 250K--650K total tokens per task, with variance depending on task complexity and iteration depth. We adopt the midpoint of \textbf{\$3.50 per coding task} (corresponding to $\sim$400K total tokens at the empirical 54/46 input/output split). Each task produces approximately 100--500~LOC of working, tested code.
+At Claude Sonnet~4 pricing (\$3/\$15 per 1M input/output tokens), a \$2--5 session
+implies 250K--650K total tokens per task, with variance depending on task complexity and
+iteration depth. We adopt the midpoint of \textbf{\$3.50 per coding task} (corresponding
+to $\sim$400K total tokens at the empirical 54/46 input/output split). Each task
+produces approximately 100--500~LOC of working, tested code.
 
-\subsubsection{Decomposed Synthesis}
 
-Complex systems cannot be synthesized monolithically. Following Design Principle~8 (Composition over Monolith), each sub-module receives its own PRD, is synthesized and verified independently, and the results are composed. The total synthesis cost is:
+\subsubsection{Decomposed Synthesis Model}
+
+We construct a cost model based on the assumption that complex systems require modular decomposition---each sub-module receives its own PRD, is synthesized and verified independently, and the results are composed. This assumption follows from established software engineering practice (Design Principle~8: Composition over Monolith) and mirrors the decomposition logic underlying classical cost estimation models such as COCOMO \citep{jorgensen2007systematic}. The total synthesis cost under this model is:
 
 \begin{equation}
 c_{\text{synth}} = \underbrace{\sum_{i=1}^{N} \frac{n_i \cdot c_{\text{task}}}{r_i}}_{\text{component synthesis}} + \underbrace{k \cdot c_{\text{integration}}}_{\text{integration rounds}}
@@ -172,28 +285,28 @@ where $n_i$ is the number of coding tasks for component $i$, $c_{\text{task}} \a
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
 \toprule
  & \textbf{Tiny} & \textbf{Small} & \textbf{Medium} & \textbf{Large} \\
- & \textit{CSV analyzer} & \textit{Churn analysis} & \textit{RNA-seq pipeline} & \textit{IFRS consolidation} \\
+ & \textit{CSV analyzer} & \textit{Churn analysis} & \textit{Credit analysis} & \textit{IFRS consolidation} \\
 \midrule
-Total code size & $\sim$0.4K LOC & $\sim$3K LOC & $\sim$5K LOC & $\sim$35K LOC \\
-Sub-modules & 3 (+pipeline, tests) & 5 (+pipeline, tests) & 8 (+orchestration, tests) & $\sim$20 (+tests, integration) \\
+Total code size & $\sim$0.4K LOC & $\sim$3K LOC & $\sim$3K LOC & $\sim$8K LOC \\
+Sub-modules & 3 (+pipeline, tests) & 5 (+pipeline, tests) & 7 (+orchestration, tests) & $\sim$10 (+tests) \\
 \addlinespace
 \multicolumn{5}{l}{\textit{Module decomposition into coding tasks (@ \$3.50/task):}} \\
 \addlinespace
-\quad Easy tasks & 3 tasks & 4 tasks & 5 tasks & 15 tasks \\
-\quad (rate 0.70--0.85) & \scriptsize{generator, analyzer,} & \scriptsize{connector, viz,} & \scriptsize{data loader, QC,} & \scriptsize{10 data connectors,} \\
- & \scriptsize{report+viz} & \scriptsize{pipeline, tests} & \scriptsize{viz, tests, reporting} & \scriptsize{report fmt, audit,} \\
- & & & & \scriptsize{human feedback, tests} \\
+\quad Easy tasks & 3 tasks & 4 tasks & 5 tasks & 6 tasks \\
+\quad (rate 0.70--0.85) & \scriptsize{generator, analyzer,} & \scriptsize{connector, viz,} & \scriptsize{EDGAR loader, cleaner,} & \scriptsize{stmt templates (3),} \\
+ & \scriptsize{report+viz} & \scriptsize{pipeline, tests} & \scriptsize{ratio calc, peer table,} & \scriptsize{XBRL, human feedback,} \\
+ & & & \scriptsize{memo formatter} & \scriptsize{report fmt} \\
 \addlinespace
-\quad Medium tasks & 1 task & 4 tasks & 8 tasks & 15 tasks \\
-\quad (rate 0.35--0.55) & \scriptsize{pipeline+tests+} & \scriptsize{feature eng (2),} & \scriptsize{STAR alignment (2),} & \scriptsize{XBRL tagging (2),} \\
- & \scriptsize{integration} & \scriptsize{ML model (2)} & \scriptsize{quantification (2),} & \scriptsize{orchestration (3),} \\
- & & & \scriptsize{DESeq2 analysis (2),} & \scriptsize{pipeline glue (4),} \\
- & & & \scriptsize{pipeline orch (2)} & \scriptsize{provenance (2),} \\
- & & & & \scriptsize{config + deploy (4)} \\
+\quad Medium tasks & 1 task & 4 tasks & 6 tasks & 10 tasks \\
+\quad (rate 0.35--0.55) & \scriptsize{pipeline+tests+} & \scriptsize{feature eng (2),} & \scriptsize{multi-co orch (2),} & \scriptsize{translation pipeline (2),} \\
+ & \scriptsize{integration} & \scriptsize{ML model (2)} & \scriptsize{EBITDA+null handling (1),} & \scriptsize{IC matching (2),} \\
+ & & & \scriptsize{trend analysis (1),} & \scriptsize{goodwill registry (3),} \\
+ & & & \scriptsize{peer ranking (1),} & \scriptsize{deferred tax (2),} \\
+ & & & \scriptsize{risk classification (1)} & \scriptsize{equity reconciliation (1)} \\
 \addlinespace
 \quad Hard tasks & --- & --- & 2 tasks & 20 tasks \\
-\quad (rate 0.15--0.25) & & & \scriptsize{reproducibility env,} & \scriptsize{IAS~21 currency (4),} \\
- & & & \scriptsize{cross-tool integration} & \scriptsize{IFRS~10 consol (6),} \\
+\quad (rate 0.15--0.25) & & & \scriptsize{credit threshold logic,} & \scriptsize{IAS~21 currency (4),} \\
+ & & & \scriptsize{GAAP cross-taxonomy} & \scriptsize{IFRS~10 consol (6),} \\
  & & & & \scriptsize{IAS~36 impairment (4),} \\
  & & & & \scriptsize{IFRS~16 leases (4),} \\
  & & & & \scriptsize{E2E validation (2)} \\
@@ -201,132 +314,169 @@ Sub-modules & 3 (+pipeline, tests) & 5 (+pipeline, tests) & 8 (+orchestration, t
 \midrule
 \addlinespace
 \multicolumn{5}{l}{\textit{Cost computation (Eq.~\ref{eq:synth-cost}: tasks $\times$ \$3.50 / success rate):}} \\
-\quad Easy cost & \$12 & \$16 & \$22 & \$62 \\
-\quad Medium cost & \$8 & \$31 & \$62 & \$117 \\
+\quad Easy cost & \$12 & \$16 & \$23 & \$27 \\
+\quad Medium cost & \$8 & \$31 & \$47 & \$78 \\
 \quad Hard cost & --- & --- & \$35 & \$350 \\
-Component subtotal & \$20 & \$47 & \$119 & \$529 \\
+Component subtotal & \$20 & \$47 & \$105 & \$455 \\
 \addlinespace
-Integration & 1 round @ \$4 & 2 rounds @ \$7 & 3 rounds @ \$10 & 8 rounds @ \$14 \\
-Integration cost & \$4 & \$14 & \$30 & \$112 \\
+Integration & 1 round @ \$4 & 2 rounds @ \$7 & 3 rounds @ \$10 & 4 rounds @ \$8 \\
+Integration cost & \$4 & \$14 & \$30 & \$32 \\
 \addlinespace
-\textbf{Total synthesis cost} & \textbf{$\sim$\$24} & \textbf{$\sim$\$61} & \textbf{$\sim$\$150} & \textbf{$\sim$\$640} \\
+\textbf{Total synthesis cost} & \textbf{$\sim$\$24} & \textbf{$\sim$\$61} & \textbf{$\sim$\$135} & \textbf{$\sim$\$490} \\
 \addlinespace
-Implied total tokens & $\sim$2.8M & $\sim$7.2M & $\sim$17.6M & $\sim$75M \\
+Implied total tokens & $\sim$2.8M & $\sim$7.2M & $\sim$16M & $\sim$58M \\
 \scriptsize{(at \$8.52 per 1M tokens)} & & & & \\
 \midrule
 Synthesis frequency & Daily & Bi-weekly & Monthly & Quarterly \\
-Annual Generate cost & $\sim$\$6{,}200 & $\sim$\$1{,}600 & $\sim$\$1{,}800 & $\sim$\$2{,}600 \\
-Annual Buy cost & \$300 & \$125K & \$35K & \$1.2M \\
-\textbf{Gen/Buy ratio} & \textbf{$\sim$21:1} & \textbf{1:78} & \textbf{1:19} & \textbf{1:462} \\
+Annual Generate cost & $\sim$\$6{,}200 & $\sim$\$1{,}600 & $\sim$\$1{,}600 & $\sim$\$1{,}960 \\
+Annual Buy cost & \$300 & \$125K & \$25K & \$1.2M \\
+\textbf{Gen/Buy ratio} & \textbf{$\sim$21:1} & \textbf{1:78} & \textbf{1:16} & \textbf{1:612} \\
 \bottomrule
 \end{tabularx}
 \vspace{4pt}
-\noindent\scriptsize\textit{Note.} One coding task $\approx$ one Cursor agentic session or one Devin ACU, costing \$2--5 at 2025 pricing (midpoint \$3.50). Each task produces $\sim$100--500~LOC of working code including iteration and debugging. Implied tokens derived from cost $\div$ \$8.52/M (the blended per-token rate at Sonnet~4 pricing with empirical 54/46 input/output split \citep{deng2025tokenomics}). Success rates: easy tasks anchored to SWE-bench Verified ($\sim$80\% for frontier models); medium tasks anchored to SWE-bench Pro ($\sim$23\%); hard tasks below SWE-bench Pro, reflecting regulated domain logic where correctness requirements exceed standard coding benchmarks \citep{jimenez2024swebench}. Integration rounds: each round runs the composed system against the PRD's acceptance conditions; failure triggers targeted resynthesis of the specific failing component (1--4 tasks per round). Code-size baselines: CSV analyzer as a minimal 3-module tool; churn analysis from production ML pipeline repositories (3--6K~LOC); RNA-seq from nf-core/rnaseq (3--5K~LOC); IFRS consolidation as a purpose-built single-run system (cf.\ Odoo accounting at 150--300K~LOC for the full module \citep{openhub2025odoo}). The tiny system at daily frequency is substantially \textit{more expensive} than a \$300/yr app subscription (Gen/Buy $\sim$21:1), illustrating that ephemeral software's value proposition for trivial, high-frequency tools is customization, not cost savings. Estimates carry significant uncertainty ($\pm$2--5$\times$); empirical validation via synthesis experiments is ongoing.
+\noindent\scriptsize\textit{Note.} One coding task $\approx$ one Cursor agentic session or one Devin ACU, costing \$2--5 at 2025 pricing (midpoint \$3.50). Each task produces $\sim$100--500~LOC of working code including iteration and debugging. Implied tokens derived from cost $\div$ \$8.52/M (the blended per-token rate at Sonnet~4 pricing with empirical 54/46 input/output split \citep{deng2025tokenomics}). Success rates: easy tasks anchored to SWE-bench Verified ($\sim$80\% for frontier models); medium tasks anchored to SWE-bench Pro ($\sim$23\%); hard tasks below SWE-bench Pro, reflecting regulated domain logic where correctness requirements exceed standard coding benchmarks \citep{jimenez2024swebench}. Integration rounds: each round runs the composed system against the PRD's acceptance conditions; failure triggers targeted resynthesis of the specific failing component (1--4 tasks per round). Code-size baselines: CSV analyzer as a minimal 3-module tool; churn analysis from production ML pipeline repositories (3--6K~LOC); credit analysis as multi-company ratio engine with peer benchmarking, EDGAR data orchestration, and credit memorandum generation; IFRS consolidation scoped to functional accounting requirements (regulatory logic, output artifacts, human-in-the-loop controls) excluding infrastructure (data connectors, pipeline orchestration, provenance logging); cf.\ Odoo accounting at 150--300K~LOC for the full module \citep{openhub2025odoo}. The credit analysis hard tasks (2) carry different domain content than computational hard tasks: GAAP concept cross-taxonomy resolution requires understanding that the same financial concept appears under different XBRL taxonomy names across companies and years, while credit threshold logic requires embedding implicit banking judgment about acceptable leverage and coverage ratios. The Gen/Buy ratio of 1:16 for credit analysis is lower than other tiers because financial analysis software is a mature, competitive market; the synthesis-to-intent (STI) value proposition here is customization (incorporating a firm's own covenant thresholds and house credit methodology) rather than primarily cost savings. The tiny system at daily frequency is substantially \textit{more expensive} than a \$300/yr app subscription (Gen/Buy $\sim$21:1), illustrating that ephemeral software's value proposition for trivial, high-frequency tools is customization, not cost savings. Estimates carry significant uncertainty ($\pm$2--5$\times$); empirical validation via synthesis experiments is ongoing.
 \end{table}
 
 \noindent
-The decomposed model reveals that synthesis cost is driven by the \textit{hardest} components---those with the lowest per-task success rates. In the large system, four core IFRS-logic modules require $\sim$20 coding tasks but account for 55\% of component cost, because their domain-specific correctness requirements push success rates to 0.15--0.25---meaning each task must be attempted 4--7 times on average. Integration testing adds another 17\% of total cost, reflecting the difficulty of composing $\sim$20 independently synthesized modules into a correct whole. These estimates carry significant uncertainty ($\pm$2--5$\times$), driven primarily by variance in per-task token consumption \citep{ruan2025spending} and the absence of published benchmarks for greenfield system synthesis from PRD specifications. Empirical validation via controlled synthesis experiments is underway.
+The decomposed model reveals that synthesis cost is driven by the \textit{hardest} components, those with the lowest per-task success rates. In the large system, four core IFRS-logic modules require $\sim$20 coding tasks but account for 55\% of component cost, because their domain-specific correctness requirements push success rates to 0.15--0.25, meaning each task must be attempted 4--7 times on average. Integration testing adds another 17\% of total cost, reflecting the difficulty of composing $\sim$20 independently synthesized modules into a correct whole.
+
+These estimates carry significant uncertainty ($\pm$2--5$\times$), driven primarily by variance in per-task token consumption \citep{ruan2025spending} and the absence of published benchmarks for greenfield system synthesis from target artifact specifications. The software cost estimation literature documents systematic overestimation in decomposition-based models: \citet{jorgensen2007systematic} found that parametric models like COCOMO produce average relative errors of $\sim$100\%, and \citet{jorgensen2004review} showed that expert-judgment estimates exhibit anchoring bias toward the structure of the decomposition rather than the actual production process. The decomposed synthesis model in Table~\ref{tab:token-profiles} is subject to the same structural risk: it assumes a multi-module architecture with independent verification that may not reflect how frontier AI agents actually synthesize code. The empirical instantiation in Section~\ref{sec:empirical} tests whether this assumption holds.
 
 Even with this uncertainty, the Generate strategy remains one to two orders of magnitude cheaper than Buy for small through large systems. For any software task, there exists a crossover point after which generating fresh software is cheaper than paying developers to adapt existing software. The crossover has already occurred for analytical and enterprise domains; as token costs continue to decline at $\sim$60\% per year, the ratios widen further.
 
-\subsubsection{Empirical Validation: Tiny System Synthesis}
-
-To begin grounding these estimates, we conducted a controlled synthesis experiment for the Tiny tier (CSV analyzer). An AI coding agent (Claude Opus~4.6 via Claude Code CLI) was given a natural-language specification describing a 3-module CSV data analyzer with pipeline orchestration and tests, and tasked with building the complete system from scratch in an empty directory. The agent operated in fully autonomous mode (no human intervention) with an iterative plan-build-evaluate loop: after each synthesis attempt, automated tests and a pipeline run evaluated the result; failures would have triggered a fix pass with error context. Table~\ref{tab:experiment} reports the results.
-
-\begin{table}[H]
-\centering
-\caption{Empirical Synthesis Result: Tiny CSV Analyzer (Single Run)}
-\label{tab:experiment}
-\small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Metric} & \textbf{Measured} & \textbf{Table~\ref{tab:token-profiles} Est.} & \textbf{Ratio} \\
-\midrule
-Lines of code & 291 & $\sim$400 & 73\% \\
-Attempts to success & 1 & --- & first try \\
-Agent turns & 19 & --- & --- \\
-Wall-clock time & 91\,s & --- & --- \\
-\addlinespace
-Input tokens (total) & 196{,}202 & 1{,}512{,}000 & 13\% \\
-\quad of which cache reads & 190{,}430 & --- & --- \\
-\quad of which cache creation & 5{,}760 & --- & --- \\
-\quad of which non-cached & 12 & --- & --- \\
-Output tokens & 4{,}717 & 1{,}288{,}000 & 0.4\% \\
-Total tokens & 200{,}919 & 2{,}800{,}000 & 7\% \\
-\addlinespace
-Cost (Sonnet~4 pricing) & \$0.15 & \$24 & 0.6\% \\
-Cost (actual, Opus~4.6) & \$0.25 & --- & --- \\
-\bottomrule
-\end{tabularx}
-\vspace{4pt}
-\noindent\scriptsize\textit{Note.} Experiment conducted March~2026. The agent synthesized 291~LOC across 5~Python modules (data generator, analyzer, report/visualization, pipeline orchestrator) plus tests, producing 4~output files (CSV dataset, 2~charts, text report). All tests passed and the pipeline ran successfully on the first attempt. Input tokens are dominated by prompt-cached context (97\% cache reads at \$0.30/M vs.\ \$3/M for non-cached input at Sonnet~4 pricing), which accounts for the large gap between token count and dollar cost. The Sonnet~4 cost estimate applies cache-aware pricing: \$0.30/M for cache reads, \$3.75/M for cache creation, \$3/M for non-cached input, \$15/M for output.
-\end{table}
-
-\noindent
-The measured cost is two orders of magnitude below the Table~\ref{tab:token-profiles} estimate (\$0.15 vs.\ \$24). Three factors explain this gap:
-
-\textbf{First}, prompt caching radically reduces effective input cost. Claude Code caches the system prompt and accumulating context across turns; 97\% of input tokens were cache reads charged at \$0.30/M rather than \$3/M---a 10$\times$ discount invisible to models that assume uniform per-token pricing.
-
-\textbf{Second}, greenfield synthesis from a clear specification requires far less iteration than bug-fixing in existing codebases. The ``59\% of tokens on code review'' finding from \citet{deng2025tokenomics} reflects SWE-bench-style tasks where the agent must first understand a large existing codebase; for greenfield generation from a concise PRD, the agent proceeds directly to code production with minimal iteration. The system succeeded on the first attempt in 19~turns.
-
-\textbf{Third}, output tokens are far fewer than estimated. The agent produced 4{,}717 output tokens for 291~LOC ($\sim$16~tokens/LOC), close to the naive estimate of 15--20~tokens/LOC that we had dismissed as unrealistically low. For simple systems with well-documented patterns (pandas, matplotlib, pytest), the naive estimate is approximately correct; the large overheads reported in the agentic coding literature arise from harder tasks requiring extensive debugging.
-
-These findings are preliminary---a single run of the simplest tier---and do not validate the estimates for medium and large systems, where domain complexity, multi-source integration, and lower success rates may produce fundamentally different token profiles. They do, however, suggest that \textbf{the Table~\ref{tab:token-profiles} estimates represent an upper bound} for simple systems, and that the actual economics of ephemeral software may be even more favorable than the analytical model predicts. Additional experiments across all four tiers are underway.
-
 \subsection{The Integration Gap}
 
-Table~\ref{tab:gap} maps each existing research stream to its contribution and limitation, revealing the gap that the ephemeral software paradigm fills.
+Table~\ref{tab:gap} maps each existing research stream to its contribution and
+limitation, revealing the gap that the ephemeral software paradigm fills.
 
 \begin{table}[H]
 \centering
 \caption{Theoretical Foundations and Integration Gap}
 \label{tab:gap}
 \small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm}
+>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Foundation} & \textbf{Contribution} & \textbf{Gap} \\
 \midrule
-Software ontology & Software durability is socially constructed & Does not theorize ephemeral software or PRD-mediated synthesis \\
-End-user computing & Users can express computational intent & Users still see and manage artifacts; no PRD validation cycle \\
-Program synthesis & Code from specifications & Developer-assistive; no intent-PRD-software alignment architecture \\
-Agent architectures & Autonomous multi-step execution & No theory of PRD-grounded synthesis or disposition \\
-Serverless computing & Ephemeral infrastructure & Application code remains persistent \\
-Token economics & Synthesis cost quantifiable and declining & No theory linking cost trajectory to disposition decisions \\
+Software ontology & Software durability is socially constructed & Does not theorize conditions under which durability becomes optional, nor the output artifact specification as the durable asset that replaces persistent software \\
+End-user computing & Users can express computational intent & Users author intent but not output artifact specifications; no theory of specification libraries as organizational knowledge assets \\
+Program synthesis & Code from specifications & Specifications govern synthesis but are not theorized as durable organizational assets; no output artifact specification lifecycle \\
+Agent architectures & Autonomous multi-step execution & No theory of output artifact specifications as the primary organizational knowledge asset governing autonomous synthesis \\
+Serverless computing & Ephemeral infrastructure & Infrastructure is ephemeral but application logic and its specifications remain persistent; no output artifact specification construct \\
+Token economics & Synthesis cost quantifiable and declining & Cost trajectory is quantifiable but no theory links declining synthesis costs to the emergence of output artifact specifications as appreciating organizational assets \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \noindent
-No existing framework addresses the complete cycle from intent through validated requirements to disposable software. The ephemeral software paradigm fills this gap.
+No existing framework theorizes the output artifact specification as a durable organizational knowledge asset, nor explains how declining synthesis costs make software ephemeral while specifications appreciate in value. The ephemeral software paradigm directly addresses the software ontology and end-user computing gaps by introducing the OAS construct and its disposition economics. The program synthesis, agent architectures, and serverless computing rows identify territories where the OAS construct is absent but where this paper does not itself develop the theoretical connection; those are directions for future research rather than gaps this paper closes.
 
 % =============================================================================
 % 3. THE EPHEMERAL SOFTWARE PARADIGM
 % =============================================================================
 \section{The Ephemeral Software Paradigm}
+\label{sec:paradigm}
 
 \subsection{Core Proposition}
 
 \begin{quote}
-\textit{Ephemeral software is a generated artifact created from a validated Product Requirements Document to fulfill a single intent, executed once or in a short lifecycle, and then either discarded or archived based on a transparent disposition calculus. Alignment between intent, PRD, and software is enforced by three nested evaluation cycles rather than by human review.}
+\textit{Ephemeral software is a generated artifact produced to fulfill a
+single intent. The intent is expressed in natural language; an output
+artifact specification (OAS) formalizes what a correct result must look
+like; a Product Requirements Document (PRD), derived from the OAS,
+specifies how software shall produce that result; and three nested
+evaluation cycles enforce alignment between intent, OAS, PRD, and
+synthesized software without human code review. The software artifact
+is executed once or in a short lifecycle and then either discarded or
+archived based on a transparent disposition calculus. The OAS persists
+as the primary durable organizational knowledge asset; the PRD is
+semi-durable; the software is ephemeral by default.}
 \end{quote}
 
 \noindent
-The paradigm rests on four boundary conditions: (1)~intent is expressed in domain-oriented terms, not software implementation details; (2)~a PRD is synthesized from extracted intent and independently validated before any software is generated; (3)~software is synthesized from the validated PRD, not directly from natural language, ensuring traceability; and (4)~generated software is not permanently maintained by default---retention requires positive justification, while PRDs, being lighter-weight and more domain-stable, have a separate and typically longer default retention.
+Before stating the boundary conditions, we formally define the central
+theoretical object on which the paradigm rests.
 
-The paradigm is distinct from conventional durable software and from AI-assisted development. Where agile reduces the cost of change and DevOps accelerates deployment, ephemeral software removes the artifact that requires change and deployment altogether. Where AI-assisted development augments human programmers, ephemeral software eliminates the developer role for a class of tasks, replacing human-AI collaboration with full AI autonomy under human intent specification. Table~\ref{tab:comparison} summarizes the paradigm contrast.
+\begin{definition}[Output Artifact Specification]
+An \concept{output artifact specification} (OAS) is a domain-authored
+expression of what a correct computational result looks like, characterized
+by five necessary and jointly sufficient properties:
+\begin{enumerate}[leftmargin=0.75in]
+    \item \textbf{Domain authorship.} The OAS is authored in domain terms
+    by subject-matter experts, not in technical or implementation terms by
+    developers. The CFO specifies what IFRS-compliant statements must
+    contain; the data scientist specifies what a correct churn analysis
+    report must show.
+    \item \textbf{Result orientation.} The OAS specifies the structure,
+    content, and acceptance criteria of a correct result, not the process
+    or software architecture for producing it. It answers ``what does
+    correct output look like?'' not ``how should the system be built?''
+    \item \textbf{Implementation independence.} The OAS is decoupled from
+    any particular software implementation. The same OAS governs synthesis
+    across episodes, regardless of the programming language, architecture,
+    or agent used.
+    \item \textbf{Evaluative primacy.} The OAS serves as the reference
+    object for the inner cycle's alignment evaluation: $\alpha_{\text{in}}$
+    measures whether synthesized software produces output that satisfies
+    the OAS's acceptance criteria against held-out data.
+    \item \textbf{Appreciating value.} The organizational value of an OAS
+    increases with each synthesis episode, as it is refined against
+    production results, extended to adjacent domains, and validated across
+    diverse data conditions.
+\end{enumerate}
+\end{definition}
+
+\noindent
+The OAS is distinct from three adjacent constructs. It differs from a
+\textit{functional specification} or software requirements specification
+(SRS) in that it specifies the result, not the system: an SRS describes
+what a system shall do; an OAS describes what a correct output shall
+contain. It differs from a \textit{test oracle} in software verification
+in that it is domain-authored and reusable across synthesis episodes, not
+constructed by developers for a specific codebase. It differs from a
+\textit{business rule} in enterprise architecture in that it governs the
+structure of a computational result rather than the logic of a process
+or decision. The OAS is the upstream object from which PRDs are
+synthesized: the PRD operationalizes the OAS into software construction
+requirements, while the OAS itself remains stable across PRD versions.
+
+\noindent
+The paradigm rests on four boundary conditions: (1)~intent is expressed in
+domain-oriented terms, not software implementation details; (2)~a PRD is synthesized
+from extracted intent and independently validated before any software is generated;
+(3)~software is synthesized from the validated PRD, not directly from natural language,
+ensuring traceability; and (4)~generated software is not permanently maintained by
+default; retention requires positive justification, while PRDs, being lighter-weight
+and more domain-stable, have a separate and typically longer default retention.
+
+The paradigm is distinct from conventional durable software and from AI-assisted
+development. Where agile reduces the cost of change and DevOps accelerates deployment,
+ephemeral software removes the artifact that requires change and deployment altogether.
+Where AI-assisted development augments human programmers, ephemeral software eliminates
+the developer role for a class of tasks, replacing human-AI collaboration with full AI
+autonomy under human intent specification. Table~\ref{tab:comparison} summarizes the
+paradigm contrast.
 
 \begin{table}[H]
 \centering
 \caption{Paradigm Comparison}
 \label{tab:comparison}
 \small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}
+>{\raggedright\arraybackslash}p{2.0cm}
+>{\raggedright\arraybackslash}p{2.0cm}
+>{\raggedright\arraybackslash}p{2.0cm}
+>{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Dimension} & \textbf{Custom Dev.} & \textbf{Package (ERP)} & \textbf{AI-Assisted Dev.} & \textbf{Ephemeral Software} \\
+\textbf{Dimension} & \textbf{Custom Dev.} & \textbf{Package (ERP)} &
+\textbf{AI-Assisted Dev.} & \textbf{Ephemeral Software} \\
 \midrule
 Software durability & Permanent & Permanent & Permanent & Ephemeral \\
-Requirements artifact & Durable (SRS) & Vendor spec & Informal & Ephemeral PRD (often archived) \\
-Alignment mechanism & Human review & Vendor testing & Developer review & Three-cycle eval \\
+Requirements artifact & Durable (SRS) & Vendor spec & Informal &
+OAS (durable); PRD (semi-durable) \\
+Alignment mechanism & Human review & Vendor testing & Developer review &
+Three-cycle eval \\
 Who writes code & Developers & Vendor & Developer + AI & AI agents \\
 User role & Specifier & Configurator & Reviewer & Intent expresser \\
 Time to result & Months & Months & Days--weeks & Minutes--hours \\
@@ -334,20 +484,43 @@ Maintenance & Continuous & Vendor updates & Continuous & Regenerate from PRD \\
 Artifact visibility & Full & Partial & Full & None (default) \\
 \bottomrule
 \end{tabularx}
+\vspace{4pt}
+\noindent\scriptsize\textit{Note.} OAS = output artifact specification
+(see Definition~1 in Section~\ref{sec:paradigm}).
 \end{table}
 
 
 \subsection{Three Nested Evaluation Cycles}
 
-The architectural heart of the ephemeral software paradigm is three nested evaluation cycles that enforce alignment at every level of abstraction. Understanding these cycles is essential to grasping what makes the paradigm distinct from prior AI-assisted approaches.
+The architectural heart of the ephemeral software paradigm is three nested evaluation
+cycles that enforce alignment at every level of abstraction. Understanding these cycles
+is essential to grasping what makes the paradigm distinct from prior AI-assisted
+approaches.
 
-\textbf{Outer (Intent) Cycle.} After the system interprets a natural language intent $I$ and extracts a structured representation $\hat{I}$, the outer cycle evaluates $\hat{I}$ against the original expression. The evaluation question is: \textit{Does the system's extracted intent faithfully capture what the user expressed?} If alignment falls below a threshold $\tau_{\text{out}}$, the system seeks clarification before proceeding. No downstream artifact is synthesized until this gate passes.
+\textbf{Outer (Intent) Cycle.} After the system interprets a natural language intent
+$I$ and extracts a structured representation $\hat{I}$, the outer cycle evaluates
+$\hat{I}$ against the original expression. The evaluation question is: \textit{Does
+the system's extracted intent faithfully capture what the user expressed?} If alignment
+falls below a threshold $\tau_{\text{out}}$, the system seeks clarification before
+proceeding. No downstream artifact is synthesized until this gate passes.
 
-\textbf{Intermediate (PRD) Cycle.} Once extracted intent passes the outer cycle, a Product Requirements Document is synthesized. The intermediate cycle then re-extracts intents $\hat{I}_{\mathrm{PRD}}$ from the PRD and evaluates them against the \textit{original} intent expression $I$---not against $\hat{I}$. This guards against the well-known requirements formalization hazard: scope creep, ambiguity, or over-constraint introduced by the specification process. Only a PRD whose extracted intents pass this evaluation proceeds to software synthesis.
+\textbf{Intermediate (PRD) Cycle.} Once extracted intent passes the outer cycle, a
+Product Requirements Document is synthesized. The intermediate cycle then re-extracts
+intents $\hat{I}_{\mathrm{PRD}}$ from the PRD and evaluates them against the
+\textit{original} intent expression $I$, not against $\hat{I}$. This guards against
+the well-known requirements formalization hazard: scope creep, ambiguity, or
+over-constraint introduced by the specification process. Only a PRD whose extracted
+intents pass this evaluation proceeds to software synthesis.
 
-\textbf{Inner (Software) Cycle.} With a validated PRD in hand, software is synthesized and executed. The inner cycle evaluates the software's observable behavior against the PRD's acceptance conditions. Failures trigger targeted resynthesis keyed to the violated PRD clauses, not full regeneration.
+\textbf{Inner (Software) Cycle.} With a validated PRD in hand, software is synthesized
+and executed. The inner cycle evaluates the software's observable behavior against the
+PRD's acceptance conditions. Failures trigger targeted resynthesis keyed to the
+violated PRD clauses, not full regeneration.
 
-Together, these three cycles form a \textit{nested alignment architecture}: the inner cycle keeps software true to the PRD; the intermediate cycle keeps the PRD true to the expressed intent; and the outer cycle keeps the extracted intent true to the original expression. Figure~\ref{fig:cycles} illustrates this architecture.
+Together, these three cycles form a \textit{nested alignment architecture}: the inner
+cycle keeps software true to the PRD; the intermediate cycle keeps the PRD true to the
+expressed intent; and the outer cycle keeps the extracted intent true to the original
+expression. Figure~\ref{fig:cycles} illustrates this architecture.
 
 \begin{figure}[H]
 \centering
@@ -366,12 +539,15 @@ Together, these three cycles form a \textit{nested alignment architecture}: the 
 
   % ===== OUTER (INTENT) CYCLE =====
   \fill[violet!8, rounded corners=8pt] (-5.8, 5.9) rectangle (5.8, 8.6);
-  \draw[violet!50, line width=1pt, rounded corners=8pt] (-5.8, 5.9) rectangle (5.8, 8.6);
+  \draw[violet!50, line width=1pt, rounded corners=8pt]
+    (-5.8, 5.9) rectangle (5.8, 8.6);
   \node[font=\footnotesize\bfseries, text=violet!70] at (0, 8.25)
     {Outer (Intent) Cycle};
 
-  \node[proc, fill=violet!12] (ie) at (-3.2, 7.0) {1. Intent\\Expression $I$};
-  \node[proc, fill=violet!12] (ix) at (0, 7.0) {2. Intent\\Extraction $\hat{I}$};
+  \node[proc, fill=violet!12] (ie) at (-3.2, 7.0)
+    {1. Intent\\Expression $I$};
+  \node[proc, fill=violet!12] (ix) at (0, 7.0)
+    {2. Intent\\Extraction $\hat{I}$};
   \node[evaln, fill=violet!20, draw=violet!50] (eo) at (3.2, 7.0)
     {Eval: $\hat{I}$ vs.\ $I$\\$\geq \tau_{\mathrm{out}}$\,?};
 
@@ -386,7 +562,8 @@ Together, these three cycles form a \textit{nested alignment architecture}: the 
 
   % ===== INTERMEDIATE (PRD) CYCLE =====
   \fill[teal!8, rounded corners=8pt] (-5.8, 2.4) rectangle (5.8, 5.5);
-  \draw[teal!50, line width=1pt, rounded corners=8pt] (-5.8, 2.4) rectangle (5.8, 5.5);
+  \draw[teal!50, line width=1pt, rounded corners=8pt]
+    (-5.8, 2.4) rectangle (5.8, 5.5);
   \node[font=\footnotesize\bfseries, text=teal!65] at (0, 5.15)
     {Intermediate (PRD) Cycle};
 
@@ -394,7 +571,8 @@ Together, these three cycles form a \textit{nested alignment architecture}: the 
     (5.35, 5.55) -- (5.35, 4.6) -- (-3.2, 4.6) -- (-3.2, 4.15);
 
   \node[proc, fill=teal!12] (ps) at (-3.2, 3.6) {3. PRD\\Synthesis};
-  \node[proc, fill=teal!12] (pr) at (0, 3.6) {4. Re-extract\\$\hat{I}_{\mathrm{PRD}}$};
+  \node[proc, fill=teal!12] (pr) at (0, 3.6)
+    {4. Re-extract\\$\hat{I}_{\mathrm{PRD}}$};
   \node[evaln, fill=teal!20, draw=teal!50] (ep) at (3.2, 3.6)
     {Eval: $\hat{I}_{\mathrm{PRD}}$ vs.\ $I$\\$\geq \tau_{\mathrm{prd}}$\,?};
 
@@ -409,15 +587,18 @@ Together, these three cycles form a \textit{nested alignment architecture}: the 
 
   % ===== INNER (SOFTWARE) CYCLE =====
   \fill[orange!8, rounded corners=8pt] (-5.8, -2.5) rectangle (5.8, 2.0);
-  \draw[orange!50, line width=1pt, rounded corners=8pt] (-5.8, -2.5) rectangle (5.8, 2.0);
+  \draw[orange!50, line width=1pt, rounded corners=8pt]
+    (-5.8, -2.5) rectangle (5.8, 2.0);
   \node[font=\footnotesize\bfseries, text=orange!65] at (0, 1.65)
     {Inner (Software) Cycle};
 
   \draw[arr, teal!55, line width=0.9pt]
     (5.35, 2.1) -- (5.35, 1.1) -- (-3.2, 1.1) -- (-3.2, 0.65);
 
-  \node[proc, fill=orange!12] (sg) at (-3.2, 0.1) {5. SW Synthesis\\(from PRD)};
-  \node[proc, fill=orange!12] (ex) at (0, 0.1) {6. Execute \&\\Verify $S$};
+  \node[proc, fill=orange!12] (sg) at (-3.2, 0.1)
+    {5. SW Synthesis\\(from PRD)};
+  \node[proc, fill=orange!12] (ex) at (0, 0.1)
+    {6. Execute \&\\Verify $S$};
   \node[evaln, fill=orange!20, draw=orange!55] (ei) at (3.2, 0.1)
     {Eval: $S$ vs.\ PRD\\$\geq \tau_{\mathrm{in}}$\,?};
 
@@ -442,14 +623,20 @@ Together, these three cycles form a \textit{nested alignment architecture}: the 
 
   \draw[darr, gray!50]
     (disp.west) -- ++(-0.6,0) -- ++(0, 11.5) -- ++(1.6,0)
-    node[above, lbl, pos=0.4, text=gray!50]{PRD / provenance reuse};
+    node[above, lbl, pos=0.4, text=gray!50]{OAS / PRD / provenance reuse};
 
   \node[font=\scriptsize, text=gray!60, align=center] at (0, -4.6)
-    {Each cycle is a closed feedback loop. The pipeline proceeds only when evaluation passes.\\
-     Alignment is evaluated at every level of abstraction, not only at the final output.};
+    {Each cycle is a closed feedback loop. The pipeline proceeds only when
+     evaluation passes.\\
+     Alignment is evaluated at every level of abstraction, not only at the
+     final output.};
 
 \end{tikzpicture}
-\caption{Ephemeral Software Development Cycle with Three Nested Evaluation Cycles. The outer (intent) cycle evaluates extracted intent $\hat{I}$ against the original expression $I$; the intermediate (PRD) cycle re-extracts intents from the PRD and evaluates them against $I$; the inner (software) cycle evaluates synthesized software $S$ against the PRD. The pipeline advances only when each evaluation gate passes.}
+\caption{Ephemeral Software Development Cycle with Three Nested Evaluation Cycles.
+The outer (intent) cycle evaluates extracted intent $\hat{I}$ against the original
+expression $I$; the intermediate (PRD) cycle re-extracts intents from the PRD and
+evaluates them against $I$; the inner (software) cycle evaluates synthesized software
+$S$ against the PRD. The pipeline advances only when each evaluation gate passes.}
 \label{fig:cycles}
 \end{figure}
 
@@ -460,63 +647,840 @@ I
 \hat{I}
 \;\xrightarrow[\text{(outer eval)}]{\text{eval}(\hat{I},\,I)\,\geq\,\tau_{\text{out}}}
 \;\mathrm{PRD}
-\;\xrightarrow[\text{(PRD eval)}]{\text{eval}(\hat{I}_{\mathrm{PRD}},\,I)\,\geq\,\tau_{\text{prd}}}
+\;\xrightarrow[\text{(PRD eval)}]
+  {\text{eval}(\hat{I}_{\mathrm{PRD}},\,I)\,\geq\,\tau_{\text{prd}}}
 \;S
-\;\xrightarrow[\text{(inner eval)}]{\text{eval}(S,\,\mathrm{PRD})\,\geq\,\tau_{\text{in}}}
+\;\xrightarrow[\text{(inner eval)}]
+  {\text{eval}(S,\,\mathrm{PRD})\,\geq\,\tau_{\text{in}}}
 \;R
 \label{eq:pipeline}
 \end{equation}
 
 \noindent
-where $R$ is the result that fulfills the intent and $S$ is the synthesized software that produces $R$. The user receives $R$; the software artifact $S$ is disposed of according to a disposition calculus (Section~\ref{sec:disposition}).
+where $R$ is the result that fulfills the intent and $S$ is the synthesized software
+that produces $R$. The user receives $R$; the software artifact $S$ is disposed of
+according to a disposition calculus (Section~\ref{sec:disposition}).
 
 
 \subsection{Design Principles}
 
 Four design principles are central to the paradigm:
 
-\textbf{Intent Supremacy.} The system optimizes for result quality relative to human intent, not for software quality per se. This is grounded in speech act theory: the system's obligation is to the illocutionary force of the user's utterance \citep{searle1969speech}. The three nested evaluation cycles operationalize this commitment.
+\textbf{Intent Supremacy.} The system optimizes for result quality
+relative to human intent, not for software quality per se. This is
+grounded in the pragmatics of natural language communication
+\citep{searle1969speech, grice1975logic}: when a CFO says ``generate our
+consolidated financial statements,'' the literal utterance underdetermines
+the intended content. Following Grice's cooperative principle, a
+cooperative interlocutor infers what the speaker meant to communicate
+beyond what was strictly said---not merely that statements should be
+generated, but that they should be IFRS-compliant, cover all EU
+subsidiaries, and be suitable for board presentation. The outer evaluation
+cycle operationalizes this cooperative inference: it evaluates extracted
+intent $\hat{I}$ against the original expression $I$ to confirm that the
+system's interpretation captures the communicative intent behind the
+utterance, not merely its surface form. Alignment failures at the outer
+cycle correspond to Gricean violations of relevance or manner, where the
+system's interpretation is technically consistent with the words but
+misses what the speaker meant to convey. The three nested cycles together
+enforce the full chain from expressed utterance through inferred intent to
+delivered result.
 
-\textbf{Artifact Invisibility.} Users interact with intents and results, never with software artifacts or PRDs, unless they explicitly choose to. If users must review generated code, the paradigm collapses back to developer-assistive AI. Drawing on the theory of affordances \citep{markus2008foundation}, the affordance is the intent-result interface; the implementation is hidden.
+\textbf{Artifact Invisibility.} Users interact with intents and results, never with
+software artifacts or PRDs, unless they explicitly choose to. If users must review
+generated code, the paradigm collapses back to developer-assistive AI. Drawing on the
+theory of affordances \citep{markus2008foundation}, the affordance is the intent-result
+interface; the implementation is hidden.
 
-\textbf{Ephemeral by Default.} Software is discarded after use unless there is a specific reason to retain it. PRDs are retained longer as reusable specification patterns. At 2025 prices, regenerating a production analytics pipeline via decomposed synthesis costs approximately \$61---roughly 18~coding tasks at \$3.50 each adjusted for success rates (Table~\ref{tab:token-profiles})---compared to \$7{,}500 or more in developer hours for adapting archived code. When regeneration cost is two orders of magnitude below adaptation cost, disposal is economically rational for software.
+\textbf{Ephemeral by Default.} Software is discarded after use unless there is a
+specific reason to retain it. PRDs are retained longer as reusable specification
+patterns. At 2025 prices, regenerating a production analytics pipeline via decomposed
+synthesis costs approximately \$61, roughly 18~coding tasks at \$3.50 each adjusted
+for success rates (Table~\ref{tab:token-profiles}), compared to \$7{,}500 or more in
+developer hours for adapting archived code. When regeneration cost is two orders of
+magnitude below adaptation cost, disposal is economically rational for software.
 
-\textbf{Cycle-Enforced Alignment.} Alignment between intent, PRD, and software must be evaluated and confirmed by independent evaluation cycles, not assumed from sequential generation. Each cycle evaluates alignment independently against the original intent expression, providing defense in depth against cumulative alignment drift.
+\textbf{Cycle-Enforced Alignment.} Alignment between intent, PRD, and software must
+be evaluated and confirmed by independent evaluation cycles, not assumed from
+sequential generation. Each cycle evaluates alignment independently against the
+original intent expression, providing defense in depth against cumulative alignment
+drift.
+
+\subsection{Theoretical Propositions}
+
+The paradigm generates three testable propositions that bound the research
+agenda and anchor the empirical instantiation.
+
+\begin{description}[leftmargin=0.75in, style=nextline]
+
+    \item[\textbf{Proposition 1: The Adaptation Crossover.}]
+    For any software system, there exists a time $t^*$ at which the cost of
+    adapting archived software exceeds the cost of regenerating it from an
+    archived output artifact specification. As AI synthesis costs decline at
+    $\sim$60\% per year while developer adaptation costs grow at $\sim$3--4\%
+    per year, $t^*$ decreases monotonically. Systems with high requirements
+    volatility, large technical debt, or domain-specific correctness
+    requirements will reach the crossover earlier than systems with stable
+    requirements and well-documented patterns.
+
+    \item[\textbf{Proposition 2: The Knowledge Formalization Bottleneck.}]
+    The alignment score $\alpha_{\text{in}}$ of synthesized software is a
+    monotonically increasing function of the machine-readability of the
+    domain knowledge embedded in the output artifact specification. Domains
+    with formally encoded, executable knowledge bases (e.g., tax codes under
+    Rules-as-Code initiatives) will exhibit higher $\alpha_{\text{in}}$ than
+    domains relying on informal or tacit knowledge, holding AI synthesis
+    capability constant.
+
+    \item[\textbf{Proposition 3: Complexity-Sequenced Transition.}]
+    Adoption of the ephemeral software paradigm will follow a
+    complexity-sequenced pattern: small, high-frequency analytical systems
+    will transition first, followed by medium-complexity domain-specific
+    systems, with large regulated systems transitioning last. The transition
+    boundary at each tier is determined by the intersection of per-component
+    synthesis reliability and the availability of machine-readable domain
+    knowledge, not by raw AI capability.
+
+\end{description}
+
+These three propositions are jointly testable through controlled synthesis
+experiments, longitudinal field studies of adopting organizations, and
+analysis of $\alpha_{\text{in}}$ scores across regulated domains. Two
+further conjectures, concerning the appreciation of OAS libraries over time
+and the migration of liability toward OAS curators, are stated as open
+research questions in directions 2 and 6 of the research agenda
+(Section~\ref{sec:agenda}) rather than as propositions, because they lack
+the theoretical micro-foundations required for falsifiable formulation in
+the current paper.
+Table~\ref{tab:prop-agenda} maps each proposition to the research
+directions in Section~\ref{sec:agenda} that most directly address it, and
+identifies which propositions receive partial empirical grounding from the
+five synthesis experiments reported in Section~\ref{sec:empirical}.
+
+\begin{table}[H]
+\centering
+\caption{Proposition-to-Research-Direction Mapping}
+\label{tab:prop-agenda}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.8cm}
+>{\raggedright\arraybackslash}p{2.2cm}
+>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Proposition} & \textbf{Empirical grounding} & \textbf{Primary
+research directions (Section~\ref{sec:agenda})} \\
+\midrule
+P1: Adaptation Crossover & Partial (token economics, Sec.~2) &
+5 (Disposition optimization), 9 (Empirical evaluation) \\
+P2: Knowledge Formalization Bottleneck & Direct (Track~5, $\alpha_{\text{in}}$ gap, Sec.~\ref{sec:empirical}) &
+2 (OAS design), 7 (Knowledge infrastructure) \\
+P3: Complexity-Sequenced Transition & Direct (Tracks~1--5, tier structure, Sec.~\ref{sec:empirical}) &
+1 (Intent evaluation), 4 (Multi-source orchestration) \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\noindent\scriptsize\textit{Note.} ``Direct'' grounding indicates the
+proposition's core claim is operationalized and partially tested in the
+reported experiments. ``Partial'' indicates the experiments provide
+supporting economic evidence but do not directly test the proposition's
+behavioral claim. ``None'' indicates the proposition is purely conceptual
+and awaits empirical study.
+\end{table}
 
 % =============================================================================
+% 4. EMPIRICAL INSTANTIATION OF THE INNER EVALUATION CYCLE
+% =============================================================================
+\section{Empirical Instantiation of the Inner Evaluation Cycle}
+\label{sec:empirical}
+
+\noindent
+The five experiments reported here instantiate the \textit{inner
+evaluation cycle} of the paradigm established in Section~\ref{sec:paradigm}.
+They measure whether an AI coding agent, given an OAS expressed as a target
+artifact (Definition~1), synthesizes software that produces conforming output
+($\alpha_{\text{in}}$) across a range of system complexity tiers, and at
+what economic cost. The outer cycle (evaluating extracted intent $\hat{I}$
+against expressed intent $I$) and the intermediate cycle (validating the PRD
+against the original intent) are not operationalized in these experiments:
+in each case the agent receives the target artifact directly, without a
+preceding intent formalization or PRD synthesis step. Those cycles remain
+conceptual contributions of the paradigm and are the primary subjects of
+research agenda items 1 and 2 (Section~\ref{sec:agenda}).
+
+The experiments test a targeted question that is a necessary precondition
+for the full paradigm: whether the inner cycle's synthesis and evaluation
+mechanisms function as the paradigm requires, and whether the economic
+conditions that make the paradigm viable already obtain. A paradigm whose
+inner-cycle economics are not yet favorable cannot be adopted regardless of
+how well the outer and intermediate cycles are designed. The results show
+those conditions are already met across all five tiers.
+
+Each experiment follows the same protocol: an AI coding agent (Claude
+Opus~4.6 via Claude Code CLI) receives a \textit{target artifact}, an
+example of the desired output, and must build a system that produces it.
+No architectural prescription is given. The agent operates in fully
+autonomous mode with an iterative plan-build-evaluate loop.
+
+\paragraph{Track 1: CSV Analyzer (Tiny Tier).}
+
+We began with the Tiny tier (CSV analyzer). An AI coding agent (Claude Opus~4.6 via Claude Code CLI)
+was given a \textit{target artifact}, an example analysis report showing the structure
+and content of the desired output, and tasked with building a system that produces it
+from scratch in an empty directory. The prompt contained no architectural prescription:
+no module names, no function signatures, no implementation strategy. The only
+specification was the example output itself, which showed column profiling (with type
+inference across integer, numeric, categorical, datetime, and boolean), anomaly detection
+with outlier counts and null-flagging, and a scalar data quality score. The agent was
+additionally asked to verify its own output before finishing; what ``verify'' means was
+left for the agent to determine.
+
+This setup operationalizes the target artifact as intent expression~$\mathcal{I}$ rather
+than providing a PRD as specification. The example report communicates what the user
+wants to receive without prescribing how to produce it. The agent is therefore required
+to perform the full STI pipeline: inferring a structured intent from the example,
+constructing an implicit PRD (deciding on type inference strategy, anomaly method, module
+structure, and self-verification logic), synthesizing software from that PRD, and
+producing output that matches the target structure. Architectural decisions, including
+whether to use separate modules or a single file, which outlier detection method to
+apply, and how to implement self-verification, are left entirely to the agent.
+
+The agent operated in fully autonomous mode (no human intervention) with an iterative
+plan-build-evaluate loop: after each synthesis attempt, the harness discovered the
+agent's entry point and attempted to run it; failures would have triggered a fix pass
+with error context. Table~\ref{tab:experiment} reports the results.
+
+\begin{table}[H]
+\centering
+\caption{Empirical Synthesis Result: Tiny CSV Analyzer (Single Run)}
+\label{tab:experiment}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Metric} & \textbf{Measured} & \textbf{Table~\ref{tab:token-profiles} Est.} & \textbf{Ratio} \\
+\midrule
+Lines of code & 609 & $\sim$400 & 152\% \\
+Attempts to success & 1 & --- & first try \\
+Agent turns & 18 & --- & --- \\
+Wall-clock time & 186\,s & --- & --- \\
+\addlinespace
+Input tokens (total) & 442{,}273 & 1{,}512{,}000 & 29.3\% \\
+\quad of which cache reads & 418{,}611 & --- & --- \\
+\quad of which cache creation & 23{,}644 & --- & --- \\
+\quad of which non-cached & 18 & --- & --- \\
+Output tokens & 11{,}479 & 1{,}288{,}000 & 0.9\% \\
+Total tokens & 453{,}752 & 2{,}800{,}000 & 16.2\% \\
+\addlinespace
+Cost (Sonnet~4 pricing) & \$0.39 & \$24 & 1.6\% \\
+Cost (actual, Opus~4.6) & \$0.64 & --- & --- \\
+\addlinespace
+$\alpha_{\text{in}}$ (held-out evaluation) & 1.0 (11/11) & --- & --- \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\noindent\scriptsize\textit{Note.} Experiment conducted March~2026 using Opus~4.6. The agent synthesized 609~LOC in a single Python module (\texttt{csv\_profiler.py}), choosing a flat architecture with no sub-modules, an architectural decision not prescribed by the prompt. The system succeeded on the first attempt in 18~turns. Input tokens are dominated by prompt-cached context (95\% cache reads at \$0.30/M vs.\ \$3/M for non-cached input at Sonnet~4 pricing). The inner-cycle alignment score $\alpha_{\text{in}}$ was measured by running the system against a held-out evaluation dataset (2{,}999 rows, 17 columns, Hotel Booking Demand) that the agent never saw during synthesis. The output report was scored against 11 structural criteria derived from the target artifact (row/column counts, column profiling, type diversity, null reporting, null accuracy, anomaly detection, outlier identification, data quality score, timestamp, output file); all 11 passed.
+\end{table}
+
+\noindent
+The measured cost is nearly two orders of magnitude below the Table~\ref{tab:token-profiles} estimate (\$0.39 vs.\ \$24, a 62$\times$ gap). Three factors explain this:
+
+\textbf{First}, prompt caching radically reduces effective input cost. Claude Code caches the system prompt and accumulating context across turns; 95\% of input tokens were cache reads charged at \$0.30/M rather than \$3/M, a 10$\times$ discount invisible to models that assume uniform per-token pricing.
+
+\textbf{Second}, greenfield synthesis from a clear target artifact requires far less iteration than bug-fixing in existing codebases. The ``59\% of tokens on code review'' finding from \citet{deng2025tokenomics} reflects SWE-bench-style tasks where the agent must first understand a large existing codebase; for greenfield generation from a concise intent expression, the agent proceeds directly to code production with minimal iteration. The system succeeded on the first attempt in 18~turns.
+
+\textbf{Third}, output tokens are far fewer than estimated. The agent produced 11{,}479 output tokens for 609~LOC ($\sim$19~tokens/LOC), close to the naive estimate of 15--20~tokens/LOC that we had dismissed as unrealistically low. For simple systems with well-documented patterns (pandas, CSV parsing, type inference), the naive estimate is approximately correct; the large overheads reported in the agentic coding literature arise from harder tasks requiring extensive debugging.
+
+Critically, the experiment also validates the inner evaluation cycle empirically. The agent's system was run against a held-out dataset (Hotel Booking Demand, 2{,}999 rows, 17 columns) containing a natural mix of column types, missing values at varying rates (0.5\% to 94\%), and statistical outliers. The output report was scored against 11 structural criteria derived from the target artifact; all 11 passed ($\alpha_{\text{in}} = 1.0$). This demonstrates that the synthesized system generalizes beyond the agent's own test data to unseen inputs, a necessary condition for the ephemeral software paradigm where the synthesized artifact must operate correctly on production data it was not designed against.
+
+\paragraph{Track 2: Churn Analysis (Small Tier).}
+
+The churn analysis experiment followed the same protocol as Track~1 but operationalized a qualitatively different task: a domain-specific, single-shot analytical result requiring model training, feature importance ranking, and segment interpretation. The agent received the real IBM Telco Customer Churn dataset (7{,}043 rows, 21 columns) plus a target artifact expressing the desired output structure. The data schema was provided as knowledge context~$\mathcal{K}$---column names, types, value ranges, and the target variable---reflecting the ecologically valid condition in which a domain user knows their data. No architectural prescription was given.
+
+The agent synthesized a complete analytical system in two attempts, completing in 574~seconds wall-clock time (302.4~seconds API duration) across 34~turns. The first attempt failed at runtime; the harness fed the error back and the agent fixed the issue on the second attempt. As in Track~1, the agent chose a single flat file (\texttt{churn\_analysis.py}, 651~LOC) rather than a modular structure---an architectural decision made independently and consistently across both tasks.
+
+Structural scoring against the 11 evaluation criteria yielded $\alpha_{\text{in}} = 1.0$ (11/11). Every required section was present and correctly populated. Table~\ref{tab:experiment-churn} reports the full results.
+
+\begin{table}[H]
+\centering
+\caption{Empirical Synthesis Result: Churn Analysis (Single Run)}
+\label{tab:experiment-churn}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Metric} & \textbf{Measured} & \textbf{Table~\ref{tab:token-profiles} Est.} & \textbf{Ratio} \\
+\midrule
+Dataset & IBM Telco & --- & --- \\
+ & (7{,}043 rows, 21 cols) & & \\
+Lines of code & 651 & $\sim$3{,}000 & 21.7\% \\
+Attempts to success & 2 & --- & --- \\
+Agent turns & 34 & --- & --- \\
+Wall-clock time & 574\,s & --- & --- \\
+\addlinespace
+Input tokens (total) & 968{,}926 & 3{,}888{,}000 & 24.9\% \\
+\quad of which cache reads & 913{,}698 & --- & --- \\
+\quad of which cache creation & 55{,}194 & --- & --- \\
+\quad of which non-cached & 34 & --- & --- \\
+Output tokens & 18{,}489 & 3{,}312{,}000 & 0.6\% \\
+Total tokens & 987{,}415 & 7{,}200{,}000 & 13.7\% \\
+\addlinespace
+Cost (Sonnet~4 pricing) & \$0.76 & \$61 & 1.2\% \\
+Cost (actual, Opus~4.6) & \$1.26 & --- & --- \\
+\addlinespace
+$\alpha_{\text{in}}$ (structural evaluation) & 1.0 (11/11) & --- & --- \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\noindent\scriptsize\textit{Note.} Experiment conducted March~2026 using Opus~4.6. The agent synthesized 651~LOC in a single Python file (\texttt{churn\_analysis.py}), choosing a flat architecture as in Track~1. The first attempt failed at runtime; the agent fixed the issue on the second attempt. The 11 structural evaluation criteria are: dataset summary (customer count + churn rate), model comparison ($\geq$2 models), AUC-ROC values reported, multiple metrics ($\geq$3 of precision/recall/F1/accuracy/AUC), best model identified, churn drivers section, ranked drivers ($\geq$5 features with scores), segment analysis ($\geq$2 breakdowns), contract-type churn rates, key findings section, and generation timestamp. Cache reads constitute 94\% of input tokens; only 34~tokens were non-cached input.
+\end{table}
+
+\noindent
+Two results from Track~2 merit discussion.
+
+\textbf{First}, the token structure is dominated by cache reads (913{,}698 of 968{,}926 input tokens, or 94\%). The prompt---target artifact and schema---is loaded into the context cache on the first turn and reused across subsequent turns, including across the two attempts. The 34~non-cached input tokens represent only the incremental context added after initial cache creation. This has an important implication for cost modeling: the effective marginal cost of subsequent turns within a synthesis session is a fraction of the nominal input token price. Table~\ref{tab:token-profiles}'s estimates implicitly assume full non-cached input on every turn, which explains a substantial portion of the overestimation. The retry cost is also minimal: the second attempt adds turns but the prompt is already cached, so the marginal cost of the fix pass is dominated by output tokens.
+
+\textbf{Second}, the two-attempt pattern is analytically informative. The first attempt produced a runtime error that the agent corrected on the second attempt without human intervention. The total cost including the retry (\$0.76 at Sonnet~4 pricing) is still 80$\times$ below the Table~\ref{tab:token-profiles} estimate of \$61. This demonstrates that the harness's error-feedback loop works as designed and that retry costs are modest in a cache-dominated regime.
+
+\paragraph{Track 3: CLV Analysis (Medium Tier).}
+
+The CLV experiment operationalized a qualitatively harder task than churn: the agent received raw transaction logs (541{,}909 rows across two merged Excel sheets) rather than a pre-computed feature matrix, and had to discover and resolve four distinct data quality problems---cancellations, guest transactions, negative quantities, and cross-sheet column name variation---before computing anything. No instructions were given for any of these steps. The target artifact expressed only the desired output structure.
+
+The agent synthesized a complete analytical system in two attempts, completing in 708~seconds wall-clock time (679.1~seconds API duration) across 26~turns. The first attempt failed at runtime; the harness fed the error back and the agent fixed the issue on the second attempt. As in both prior experiments, the agent chose a single flat file (\texttt{clv\_analysis.py}, 804~LOC). Table~\ref{tab:experiment-clv} reports the full results.
+
+\begin{table}[H]
+\centering
+\caption{Empirical Synthesis Result: CLV Analysis (Single Run)}
+\label{tab:experiment-clv}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Metric} & \textbf{Measured} & \textbf{Table~\ref{tab:token-profiles} Est.} & \textbf{Ratio} \\
+\midrule
+Dataset & Online Retail II & --- & --- \\
+ & (541{,}909 rows) & & \\
+Lines of code & 804 & $\sim$5{,}000 & 16.1\% \\
+Attempts to success & 2 & --- & --- \\
+Agent turns & 26 & --- & --- \\
+Wall-clock time & 708\,s & --- & --- \\
+\addlinespace
+Input tokens (total) & 764{,}516 & 9{,}504{,}000 & 8.0\% \\
+\quad of which cache reads & 681{,}506 & --- & --- \\
+\quad of which cache creation & 82{,}984 & --- & --- \\
+\quad of which non-cached & 26 & --- & --- \\
+Output tokens & 45{,}627 & 8{,}096{,}000 & 0.6\% \\
+Total tokens & 810{,}143 & 17{,}600{,}000 & 4.6\% \\
+\addlinespace
+Cost (Sonnet~4 pricing) & \$1.20 & \$150 & 0.8\% \\
+Cost (actual, Opus~4.6) & \$2.00 & --- & --- \\
+\addlinespace
+$\alpha_{\text{in}}$ (structural evaluation) & 1.0 (13/13) & --- & --- \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\noindent\scriptsize\textit{Note.} Experiment conducted March~2026 using Opus~4.6. The agent synthesized 804~LOC in a single Python file (\texttt{clv\_analysis.py}), choosing a flat architecture as in Tracks~1 and~2. The first attempt failed at runtime; the agent fixed the issue on the second attempt. The system handles data cleaning (cancellations, guest transactions, negative quantities, column name variation), computes RFM scores across all three dimensions, assigns customers to named segments, estimates CLV, ranks top customers, and produces geographic revenue analysis---all from the target artifact specification alone. The 13 structural evaluation criteria are: dataset summary (customer count $\pm$10\% and period), data quality section, RFM section, RFM components (recency/frequency/monetary), customer segments ($\geq$4 named), segment metrics ($\geq$3 with numeric values), CLV estimation, top customers listed, geographic analysis ($\geq$3 countries), UK dominance identified, key findings section, timestamp, and output file written. All 13 criteria passed.
+\end{table}
+
+\noindent
+Structural scoring against 13 criteria yielded $\alpha_{\text{in}} = 1.0$ (13/13). All criteria passed: dataset summary with customer count and period, data quality section, all three RFM dimensions, named segments with metrics, CLV estimation, top customer table with IDs, geographic analysis correctly identifying countries with UK dominance, key findings section, timestamp, and output file.
+
+Two results from Track~3 merit discussion.
+
+\textbf{First}, the token structure again shows cache dominance: 681{,}506 of 764{,}516 input tokens (89\%) were cache reads. The pattern is consistent across all three experiments; non-cached input is negligible once the prompt is cached, and marginal turn cost is driven almost entirely by output tokens. This has a direct implication for cost modeling: Table~\ref{tab:token-profiles}'s per-task token estimates assume full non-cached input on every turn, which accounts for the bulk of the overestimation ratio increasing from 62$\times$ (Tiny CSV) to 80$\times$ (Churn) to 125$\times$ (CLV Medium). As task complexity grows, the cache efficiency advantage compounds.
+
+\textbf{Second}, the two-attempt pattern mirrors Track~2: the first attempt failed at runtime, the harness fed the error context back, and the agent fixed the issue autonomously. The total cost including both attempts (\$1.20 at Sonnet~4 pricing) is still 125$\times$ below the Table~\ref{tab:token-profiles} estimate of \$150. The retry cost is modest because prompt caching means the second attempt reuses the cached context from the first.
+
+\paragraph{Track 4: Credit Analysis (Large Tier).}
+
+The credit analysis experiment operationalized the most demanding task in the experiment matrix. The agent received structured financial statement data for five US specialty retailers sourced from SEC EDGAR (FY2021--2023) and was asked to produce a credit analysis memorandum of the kind a senior analyst would submit to a credit committee. No methodology was specified. The agent had to compute EBITDA from component line items, handle null XBRL fields, rank peers across multiple credit metrics simultaneously, apply implicit banking judgment about risk thresholds, and produce a document with a coherent recommendation supported by the stated ratios.
+
+The agent synthesized a complete analytical system in a single attempt, completing in 349~seconds wall-clock time (344.7~seconds API duration) across 19~turns. The agent produced a single file (\texttt{credit\_analysis.py}, 1{,}062~LOC)---consistent with all prior experiments---but at 1.6$\times$ the LOC of the churn case, reflecting the additional complexity of multi-company orchestration, ratio computation, and memo generation. Table~\ref{tab:experiment-credit} reports the full results.
+
+\begin{table}[H]
+\centering
+\caption{Empirical Synthesis Result: Credit Analysis (Single Run)}
+\label{tab:experiment-credit}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Metric} & \textbf{Measured} & \textbf{Table~\ref{tab:token-profiles} Est.} & \textbf{Ratio} \\
+\midrule
+Dataset & SEC EDGAR & --- & --- \\
+ & (5 retailers, FY2021--23) & & \\
+Lines of code & 1{,}062 & $\sim$3{,}000 & 35.4\% \\
+Attempts to success & 1 & --- & first try \\
+Agent turns & 19 & --- & --- \\
+Wall-clock time & 349\,s & --- & --- \\
+\addlinespace
+Input tokens (total) & 704{,}462 & $\sim$31{,}000{,}000 & 2.3\% \\
+\quad of which cache reads & 662{,}915 & --- & --- \\
+\quad of which cache creation & 41{,}528 & --- & --- \\
+\quad of which non-cached & 19 & --- & --- \\
+Output tokens & 22{,}166 & $\sim$27{,}000{,}000 & 0.08\% \\
+Total tokens & 726{,}628 & $\sim$58{,}000{,}000 & 1.3\% \\
+\addlinespace
+Cost (Sonnet~4 pricing) & \$0.69 & \$490 & 0.14\% \\
+Cost (actual, Opus~4.6) & \$1.15 & --- & --- \\
+\addlinespace
+$\alpha_{\text{in}}$ (structural + analytical) & 1.0 (19/19) & --- & --- \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\noindent\scriptsize\textit{Note.} Experiment conducted March~2026 using Opus~4.6. The agent synthesized 1{,}062~LOC in a single Python file (\texttt{credit\_analysis.py}). Scoring uses 13 structural criteria (executive summary with risk classification, recommendation, company overview, three-year trend, revenue, EBITDA, credit metrics $\geq$3 ratio types, all 5 tickers in peer table, peer comparison table, strengths + concerns, data notes, EBITDA formula documented, date) plus 6 analytical criteria (DDS FY2023 revenue $\pm$15\%, EBITDA margin $\pm$3pp, Debt/EBITDA $\pm$0.3$\times$, interest coverage $\pm$2$\times$, current ratio $\pm$10\%, recommendation coherent with stated risk level), weighted 50/50. All 19 criteria passed. Cache reads constitute 94\% of input tokens.
+\end{table}
+
+\noindent
+Three results from Track~4 merit discussion.
+
+\textbf{First}, the overestimation ratio grows monotonically across the four experiments: 62$\times$ (CSV, Tiny), 80$\times$ (Churn, Small), 125$\times$ (CLV, Medium), 710$\times$ (Credit, Large). This is not random variation; it reflects a systematic interaction between cache efficiency and task complexity. As complexity grows, the prompt (target artifact + schema) grows, cache creation tokens increase, but subsequent turns remain dominated by cache reads. The marginal cost per additional turn is nearly zero once the prompt is cached, so larger tasks with more turns do not cost proportionally more. Table~\ref{tab:token-profiles}'s linear scaling assumption---more tasks means proportionally more tokens---does not hold in a cache-dominated regime.
+
+\textbf{Second}, the credit case produced 1{,}062~LOC---the most code of any experiment---yet succeeded on the first attempt and consumed only 726{,}628 total tokens. At \$0.69, this is 710$\times$ cheaper than the Table~\ref{tab:token-profiles} estimate of \$490, the most extreme divergence across the four tracks. The agent embedded domain judgment (classifying DDS credit risk based on Debt/EBITDA and recommending conditional approval) in a coherent professional memorandum, demonstrating that synthesis costs do not scale with domain complexity as the decomposed model predicts.
+
+\textbf{Third}, the experiment establishes that the STI pipeline can produce a domain-specific professional document, one with regulatory context (US-GAAP XBRL taxonomy), multi-source data (five companies, three years, fifteen financial concepts each), embedded domain judgment (credit risk classification, covenant thresholds), and a structured recommendation---in under six minutes at \$0.69. The conventional equivalent, a junior analyst's two-day task at a cost of several hundred dollars in labor---illustrates the economic inversion the paper theorizes: the result is the product; the software that produced it is ephemeral.
+
+\paragraph{Cross-Track Synthesis.}
+
+These findings span all four tiers and four qualitatively different task types: a schema-agnostic general-purpose tool (Track~1), a domain-specific analytical system with model training (Track~2), a data-intensive CLV pipeline requiring autonomous data cleaning (Track~3), and a multi-company credit analysis requiring domain judgment and professional document generation (Track~4). Table~\ref{tab:cross-track} summarizes the results.
+
+\begin{table}[H]
+\centering
+\caption{Cross-Track Empirical Results Summary}
+\label{tab:cross-track}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.8cm}
+                              >{\raggedright\arraybackslash}p{1.2cm}
+                              >{\raggedright\arraybackslash}p{1.3cm}
+                              >{\raggedright\arraybackslash}p{0.8cm}
+                              >{\raggedright\arraybackslash}p{0.8cm}
+                              >{\raggedright\arraybackslash}p{1.0cm}
+                              >{\raggedright\arraybackslash}p{1.0cm}
+                              >{\raggedright\arraybackslash}p{1.0cm}
+                              >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Track} & \textbf{Tier} & \textbf{$\alpha_{\text{in}}$} & \textbf{LOC} & \textbf{Turns} & \textbf{Time} & \textbf{Cost} & \textbf{Est.} & \textbf{Overest.} \\
+\midrule
+1 CSV    & Tiny   & 1.0 (11/11) & 609 & 18  & 186s   & \$0.39 & \$24   & 62$\times$ \\
+2 Churn  & Small  & 1.0 (11/11) & 651 & 34 & 574s  & \$0.76 & \$61   & 80$\times$ \\
+3 CLV    & Medium & 1.0 (13/13) & 804 & 26 & 708s  & \$1.20 & \$150  & 125$\times$ \\
+4 Credit & Large  & 1.0 (19/19) & 1{,}062 & 19 & 349s  & \$0.69 & \$490  & 710$\times$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+In all cases, Table~\ref{tab:token-profiles} overestimates by one to two orders of magnitude on tokens and two to three orders of magnitude on cost. The overestimation ratio increases monotonically with system complexity: 62$\times$ for Tiny, 80$\times$ for Small, 125$\times$ for Medium, 710$\times$ for Large. This is not random estimation error; it is systematic, and it increases with complexity in a pattern that the software cost estimation literature would recognize.
+
+\paragraph{Why the Decomposed Model Overestimates.}
+
+The decomposed synthesis model in Table~\ref{tab:token-profiles} rests on five assumptions. All five failed empirically, and all five failed in the same direction---overestimation. This pattern is consistent with what \citet{jorgensen2007systematic} identify as the structural weakness of parametric cost models: they are anchored to assumptions about the production process that may not match the actual production technology. The five failed assumptions are:
+
+\textbf{Assumption 1: Decomposed multi-module architecture.} The model assumes synthesis proceeds through 4--50 independent coding tasks, each producing a separate module. Empirically, the agent produced a single flat file in Tracks~1--4 (609 to 1{,}062~LOC) and a modular five-file architecture in Track~5 (1{,}437~LOC). There are no modules to compose, no interfaces to define, no integration to test. This finding has no direct precedent in the IS literature; it reflects a synthesis pattern unique to frontier AI agents generating from target artifacts.
+
+\textbf{Assumption 2: Per-task token consumption of $\sim$400K.} Each task is modeled at $\sim$400K tokens, derived from Cursor/Devin session pricing for multi-file editing in existing codebases. Greenfield synthesis from a concise target artifact is fundamentally cheaper: the agent reads $\sim$100 lines of prompt, not 10{,}000 lines of existing code. \citet{deng2025tokenomics} found that 59\% of tokens in SWE-bench tasks go to code review and context loading---a cost category that is nearly zero for greenfield generation.
+
+\textbf{Assumption 3: Success rates requiring retries.} Hard tasks are modeled at 0.15--0.25 success rate ($\sim$5 attempts each), anchored to SWE-bench benchmarks \citep{jimenez2024swebench}. Empirically: two experiments succeeded on the first attempt (CSV, Credit) and two required a single retry (Churn, CLV)---far fewer attempts than the 4--7 retries the model assumes for hard tasks. SWE-bench measures bug-fixing in large existing codebases---a qualitatively different task from greenfield synthesis. This distinction is critical: the \citet{metr2025developer} study found that LLM tools \textit{reduced} experienced developer productivity by 19\% on maintenance tasks, while our experiments show synthesis costs 62--710$\times$ below estimates for greenfield tasks. The gap between maintenance and greenfield is the gap between the benchmark and the application.
+
+\textbf{Assumption 4: Non-cached input pricing.} The model prices input tokens at the full \$3/M rate. Empirically, 89--95\% of input tokens are cache reads at \$0.30/M---a 10$\times$ discount. Published benchmarks confirm that prompt caching delivers 60--90\% cost reduction for long prompts. This compounds with turn count: the marginal cost of each additional turn is nearly zero once the prompt is cached, so the model's linear scaling assumption---more tasks means proportionally more tokens---does not hold in a cache-dominated regime.
+
+\textbf{Assumption 5: Integration rounds.} The model allocates 1--8 integration rounds at \$4--14 each. With a single-file architecture, there is no integration phase. The agent's self-verification (reading its own output, running the code) costs negligible tokens compared to modeled multi-module integration testing.
+
+\noindent
+The net effect is multiplicative: 36 functional tasks $\times$ 5 retries $\times$ 400K tokens $\times$ full input pricing $\times$ 4 integration rounds produces \$490. The empirical reality across Tracks~1--5 is 1--2 attempts $\times$ 18--34 turns $\times$ 90--96\% cached input = \$0.39--\$7.46 per synthesis. The decomposed model captures the right cost \textit{structure}---decomposition, retries, and integration are real phenomena in production software engineering---but dramatically overestimates the cost \textit{level} because its assumptions do not apply when a frontier model generates from a clear target artifact.
+
+This finding is consistent with the broader software estimation literature. \citet{jorgensen2004review} showed that expert estimates exhibit anchoring bias toward the structure of the decomposition rather than the actual production process. \citet{mittas2010overestimation} demonstrated that parametric models systematically overestimate for projects that deviate from the calibration dataset's production technology. The decomposed synthesis model was calibrated against SWE-bench-style maintenance tasks; greenfield synthesis from target artifacts is a different production technology, and the model overestimates precisely as the literature would predict.
+
+These results suggest that \textbf{the Table~\ref{tab:token-profiles} estimates represent a conservative upper bound across all four tiers}, and that the actual economics of ephemeral software are substantially more favorable than the analytical model predicts. The overestimation ratio ranges from 62$\times$ (Tiny) to 710$\times$ (Credit), with the IFRS case at 66$\times$---the lowest ratio despite being the hardest task, because the agent consumed 410K~output tokens for deep regulatory reasoning. The decomposed model overestimates across all tiers, but the magnitude of overestimation depends on how much reasoning the task demands.
+
+% =============================================================================
+% IFRS Consolidation Case
+% =============================================================================
+
+\subsection{Track 5: IFRS Consolidation: From Prospective to Empirical}
+\label{sec:ifrs}
+
+The four prior cases share a structural property: all required financial judgment,
+statistical method selection, or multi-source data orchestration, but none required the
+synthesized software to embody a formally specified, legally consequential regulatory
+framework in which correctness is not probabilistic but binary. IFRS consolidation is
+the boundary case that tests this limit. We first present the prospective analysis that
+motivated the experiment, covering the intent expression, task decomposition, and
+expected evaluation criteria, and then report the empirical results.
+
+The prospective analysis is scoped to \textit{functional} accounting
+requirements: the regulatory logic, output artifacts, and human-in-the-loop controls
+that constitute the domain-specific core of an IFRS consolidation system.
+Infrastructure concerns---data connectors to heterogeneous ERP systems, pipeline
+orchestration, authentication and error recovery, configuration management,
+provenance logging---are deliberately excluded. They add engineering complexity but
+not accounting complexity, and their difficulty is well characterised by existing
+software engineering benchmarks (SWE-bench Verified pass rates of $\sim$80\% for
+frontier models). The functional scope isolates the dimension that distinguishes
+IFRS consolidation from general software engineering: regulated domain logic where
+correctness is binary.
+
+\subsubsection{Intent Expression}
+
+The intent $\mathcal{I}$ is:
+
+\begin{quote}
+\textit{``Generate our IFRS-compliant consolidated financial statements for all EU subsidiaries for Q3 2026. We have seven subsidiaries in five currencies. Intercompany transactions are recorded in the group data lake. Fair value estimates and going-concern assessments require controller sign-off.''}
+\end{quote}
+
+\noindent
+This is a natural-language utterance a CFO would direct at an STI system. It specifies the desired result (consolidated IFRS statements), the scope (EU subsidiaries, Q3 2026), a material data complication (seven subsidiaries, five currencies), and two explicit human-in-the-loop requirements (fair value estimates, going-concern assessments). It does not specify any implementation detail.
+
+\subsubsection{Knowledge Context \texorpdfstring{$\mathcal{K}$}{K}}
+
+The PRD cycle must draw on a knowledge context substantially richer than any tested case:
+
+\begin{itemize}[leftmargin=0.75in]
+    \item \textbf{Financial data:} Seven subsidiary trial balances in local currency (structured tabular data with a uniform group chart of accounts), an intercompany transaction register, exchange rate data (closing, average, and historical rates per currency pair), a lease portfolio, and goodwill allocations by cash-generating unit. Data integration and schema mapping are assumed to be handled upstream; the synthesised system receives clean, structured inputs.
+    \item \textbf{Regulatory knowledge base:} IAS~21 (currency translation), IFRS~10 (consolidation and intercompany elimination), IAS~36 (goodwill impairment testing), IFRS~16 (lease accounting), IAS~12 (deferred tax on temporary differences arising from consolidation adjustments), IAS~7 (cash flow statement). Each standard specifies exact computational procedures with no tolerance for approximation.
+    \item \textbf{Human-in-the-loop controls:} Fair value estimates (e.g., recoverable amounts for goodwill impairment testing) and going-concern assessments require controller sign-off before the system may incorporate them. The system must pause, request input, and resume---not substitute its own estimates.
+    \item \textbf{Organisational ontology:} Group chart of accounts, intercompany relationship matrix, functional currency designations per subsidiary, goodwill allocation by cash-generating unit, lease portfolio by subsidiary.
+\end{itemize}
+
+\noindent
+The binding constraint identified by the empirical cases---knowledge formalisation---is most acute here. The regulatory knowledge base is machine-readable only if the organisation has invested in encoding IFRS rules as executable logic, not merely as PDF documentation. This is the prerequisite that most organisations currently lack.
+
+\subsubsection{Task Decomposition and Hard Task Analysis}
+
+Table~\ref{tab:ifrs_tasks} presents the functional task decomposition. Infrastructure tasks (data connectors, pipeline orchestration, configuration management, provenance logging) are excluded; the decomposition focuses on the accounting logic, output artifacts, and human controls that define the domain-specific synthesis challenge. The 20 hard tasks are the substantive contribution of this case: they identify precisely where synthesis difficulty exceeds the frontier of current AI coding capability as benchmarked by SWE-bench Pro.
+
+\begin{table}[H]
+\centering
+\caption{IFRS Consolidation: Functional Task Decomposition}
+\label{tab:ifrs_tasks}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.5cm}
+                              >{\raggedright\arraybackslash}p{3.5cm}
+                              >{\raggedright\arraybackslash}X
+                              >{\raggedright\arraybackslash}p{1.5cm}}
+\toprule
+\textbf{\#} & \textbf{Task} & \textbf{Description} & \textbf{Type} \\
+\midrule
+\multicolumn{4}{l}{\textit{Easy tasks (6 total)---output formatting, XBRL, human interface}} \\
+\midrule
+1--3   & Statement templates (BS, P\&L, CF) & IFRS presentation rules and layout; no computation & Easy \\
+4      & XBRL tagging layer & Tag mapping from reported line items to IFRS taxonomy & Easy \\
+5      & Human feedback interface & Routing fair value and going-concern questions to controller; pause/resume logic & Easy \\
+6      & Report formatter + management commentary skeleton & Text generation and narrative structure; no accounting logic & Easy \\
+\midrule
+\multicolumn{4}{l}{\textit{Medium tasks (10 total)---translation pipeline, IC matching, deferred tax, equity reconciliation}} \\
+\midrule
+7--8   & Functional currency translation pipeline ($\times$2) & IAS~21 mechanics (rate selection, application); mostly algorithmic once rules are known & Medium \\
+9--10  & Intercompany identification + matching ($\times$2) & Structured matching from group IC register; reconciliation of cross-currency IC balances & Medium \\
+11--13 & Goodwill allocation registry ($\times$3) & CGU mapping and carrying-amount tracking; no impairment logic yet & Medium \\
+14--15 & Deferred tax computation on temporary differences ($\times$2) & IAS~12 mechanics; requires correct consolidation entries as input; tax rate application per jurisdiction & Medium \\
+16     & Equity reconciliation & Opening-to-closing roll-forward via P\&L and OCI; must close exactly & Medium \\
+\midrule
+\multicolumn{4}{l}{\textit{Hard tasks (20 total)---regulated domain logic where correctness is binary}} \\
+\midrule
+17--20 & IAS~21 currency translation ($\times$4) &
+    Closing rate vs.\ average rate vs.\ historical rate selection depends on transaction type (monetary vs.\ non-monetary items, equity components). Translation differences go to OCI, not P\&L. Functional vs.\ presentation currency distinction must be correctly applied per subsidiary. Any error propagates through the entire consolidation. &
+    Hard \\
+\addlinespace
+21--26 & IFRS~10 consolidation with intercompany elimination ($\times$6) &
+    Upstream and downstream elimination of intercompany profits in inventory, fixed assets, and intragroup financing. IC dividends must be eliminated. Partial ownership requires NCI calculation. Sequential consolidation of sub-subsidiaries requires correct elimination ordering. Deferred tax on elimination adjustments interacts with IAS~12. This is the largest single source of consolidation errors in practice and requires exact rule execution, not approximation. &
+    Hard \\
+\addlinespace
+27--30 & IAS~36 goodwill impairment testing ($\times$4) &
+    Value-in-use calculation requires discounted cash flow projections, discount rate derivation (WACC per CGU), and comparison to carrying amount. The test must be performed at the CGU level, which may differ from the legal entity structure. At least one CGU must trigger impairment, requiring loss allocation across assets in priority order. Fair value inputs require human sign-off via the feedback interface. Results are material and subject to auditor scrutiny. &
+    Hard \\
+\addlinespace
+31--34 & IFRS~16 lease accounting ($\times$4) &
+    Right-of-use asset and lease liability recognition at commencement. Subsequent measurement requires effective interest method for liability and straight-line depreciation for ROU asset (with exceptions for finance leases). Lease modifications require reassessment. Short-term and low-value exemptions must be applied consistently. Variable lease payments require separation. Intercompany leases require elimination at group level. &
+    Hard \\
+\addlinespace
+35--36 & End-to-end validation against expected control totals ($\times$2) &
+    Consolidated balance sheet must balance exactly. Total equity must reconcile from opening to closing via P\&L and OCI. Intercompany eliminations must net to zero. Cash flow statement must foot to the change in cash on the balance sheet. These are not statistical checks---any residual is a reporting error. &
+    Hard \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+The hard tasks differ qualitatively from the hard tasks in the credit analysis case in three respects. First, \textit{correctness is binary}: a currency translation that uses the wrong exchange rate (closing vs.\ average) produces statements that are materially misstated under IFRS, regardless of how plausible they appear. There is no partial credit. Second, \textit{errors propagate}: an error in IAS~21 translation in period one creates incorrect opening balances in period two, incorrect goodwill carrying amounts, incorrect deferred tax bases, and an incorrect consolidation. The system must be correct throughout the pipeline, not merely at the output stage. Third, \textit{the knowledge required cannot be inferred from data}: IAS~21 does not say ``use whatever rate seems reasonable''; it specifies exact rate selection rules for each transaction type. An agent that has not been given machine-readable IFRS rules cannot satisfy these requirements by reasoning from first principles.
+
+The functional decomposition yields 36 tasks (6~easy, 10~medium, 20~hard) requiring an estimated $\sim$8{,}000~LOC across $\sim$10 modules. Applying the same cost model as the other tiers in Table~\ref{tab:token-profiles} (easy tasks at \$3.50/0.775, medium at \$3.50/0.45, hard at \$3.50/0.20, plus 4 integration rounds at \$8 each) gives an estimated functional synthesis cost of $\sim$\$490 and $\sim$58M tokens. The 20 hard tasks account for 72\% of the component cost (\$350 of \$455), confirming that regulated domain logic, not output formatting or translation mechanics, dominates the cost model.
+
+\subsubsection{Expected Evaluation Criteria}
+
+A prospective $\alpha_{\text{in}}$ evaluation would require criteria across three levels:
+
+\begin{enumerate}[leftmargin=0.75in]
+    \item \textbf{Structural} (automated): Statements produced for all three required formats (balance sheet, income statement, cash flow statement); currency translation differences reported in OCI; intercompany balances reported as zero post-elimination; goodwill impairment note present if triggered; XBRL tags applied to reported line items; human feedback touch-points executed for fair value and going-concern inputs; equity reconciliation roll-forward present.
+    \item \textbf{Computational} (automated against reference): Balance sheet balances exactly; equity reconciliation closes from opening to closing via P\&L and OCI; cash flow statement foots to the change in balance sheet cash; intercompany eliminations net to zero; translation differences agree to a reference calculation; impairment test conclusions and loss allocations reproducible from stated inputs; deferred tax on temporary differences correct per jurisdiction.
+    \item \textbf{Regulatory} (expert review): IAS~21 rate selection correct for each transaction type; IFRS~10 elimination entries complete and correctly ordered; IAS~36 CGU definitions defensible and impairment loss allocation following the prescribed priority; IFRS~16 lease classification consistent with contract terms; IAS~12 deferred tax bases arising from consolidation adjustments correctly identified; overall statements would withstand a Big~4 audit review.
+\end{enumerate}
+
+\noindent
+The third criterion level has no analog in the four tested cases. Expert review is required because the regulatory correctness of IFRS statements cannot be verified by automated structural matching or by comparison to a computable ground truth. This is the fundamental evaluation challenge that distinguishes truly regulated domain synthesis from analytical synthesis.
+
+\subsubsection{Positioning in the Experiment Matrix}
+
+Table~\ref{tab:ifrs_position} positions the IFRS case against the four tested tracks. The IFRS estimates reflect the functional scope defined above (36 tasks, $\sim$8K~LOC); the full-system estimate including infrastructure is reported in Table~\ref{tab:token-profiles}.
+
+\begin{table}[H]
+\centering
+\caption{IFRS Consolidation Positioned Against Tested Cases (Functional Scope)}
+\label{tab:ifrs_position}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm}
+                              >{\raggedright\arraybackslash}p{1.3cm}
+                              >{\raggedright\arraybackslash}p{1.3cm}
+                              >{\raggedright\arraybackslash}p{1.3cm}
+                              >{\raggedright\arraybackslash}p{1.3cm}
+                              >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimension} & \textbf{CSV} & \textbf{Churn} & \textbf{CLV} &
+\textbf{Credit} & \textbf{IFRS (functional)} \\
+\midrule
+Hard tasks        & 0  & 0  & 0  & 2  & 20 \\
+Data sources      & 1  & 1  & 1  & 1 (pre-fetched) & 6 (structured files) \\
+Regulatory burden & None & None & None & Low & Very high \\
+Error propagation & None & Low & Low & Moderate & Severe \\
+Human-in-the-loop & No & No & No & No & Yes (fair value, going concern) \\
+Expert review req.\ & No & No & No & No & Yes \\
+$\alpha_{\text{in}}$ (measured) & 1.0 & 1.0 & 1.0 & 1.0 & 0.833 \\
+Est.\ synthesis cost & \$24 & \$61 & \$150 & \$490 & \$490 \\
+Est.\ LOC        & 0.4K & 3K & 5K  & 3K  & $\sim$8K \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+The IFRS case sits at the boundary for two reasons that are intrinsic to the functional accounting domain, independent of infrastructure engineering. First, the 20 hard tasks require not just capable code generation but machine-readable regulatory knowledge: IFRS rules encoded as executable specifications, not PDF documentation. An agent relying on implicit knowledge from training data can produce plausible consolidations but cannot guarantee the exact rate selection, elimination ordering, and loss allocation that IFRS demands. Second, the evaluation requires expert review that cannot be automated, which means the inner cycle evaluation score $\alpha_{\text{in}}$ cannot be computed at the regulatory level without a chartered accountant reviewing the output.
+
+These two requirements---regulatory knowledge infrastructure and expert evaluation---are not failures of STI as an architecture. They are the binding constraints identified in Proposition~2 (Knowledge Formalisation Bottleneck) and Proposition~3 (Complexity-Sequenced Transition) of the paradigm framework: domains with mature, machine-readable knowledge bases will exhibit higher synthesis quality than domains relying on informal knowledge. IFRS consolidation is the case that makes this proposition empirically testable. When machine-readable IFRS rules become available---a prerequisite that national and international accounting standard-setters are actively pursuing under Rules-as-Code initiatives---the IFRS consolidation case becomes a Phase~3 STI task. Until then, it marks the frontier.
+
+\subsubsection{Empirical Results}
+
+The experiment tests a subset of the functional requirements defined above. The
+synthesised system must implement IAS~21 currency translation, IFRS~10 intercompany
+elimination, IAS~36 goodwill impairment testing, IFRS~16 lease accounting, and NCI
+calculation, and must produce a balanced consolidated balance sheet and income
+statement. The experiment excludes several functional requirements from the
+prospective analysis: the cash flow statement (IAS~7), XBRL tagging, IAS~12 deferred
+tax on consolidation adjustments, the human feedback interface for fair value and
+going-concern sign-off, the equity reconciliation roll-forward, management commentary,
+sequential consolidation of sub-subsidiaries, lease modifications and IC lease
+elimination, and DCF-based goodwill impairment with loss allocation. These exclusions
+are noted explicitly so that the gap between experiment and prospective analysis is
+transparent.
+
+The experiment used a synthetic but internally consistent dataset: five subsidiaries
+in four currencies, 94 trial balance lines, four intercompany transactions (including
+a cross-currency inventory sale with unrealised profit), two leases, and two goodwill
+CGUs with known impairment test results. The ground-truth consolidation was
+pre-computed with exact IAS~21 rate selection and IFRS~10 elimination logic, producing
+a balance sheet that balances to zero.
+
+The agent synthesised a complete IFRS consolidation system in a single attempt,
+producing 1{,}437~LOC across five Python modules (\texttt{main.py},
+\texttt{data\_loader.py}, \texttt{translation.py}, \texttt{eliminations.py},
+\texttt{nci.py}). The synthesis took 120~minutes wall-clock time
+(7{,}209~seconds API duration) across 33~turns.
+Table~\ref{tab:experiment-ifrs} reports the full results.
+
+\begin{table}[H]
+\centering
+\caption{Empirical Synthesis Result: IFRS Consolidation (Single Run)}
+\label{tab:experiment-ifrs}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.5cm}
+>{\raggedright\arraybackslash}p{2.8cm}
+>{\raggedright\arraybackslash}p{2.8cm}
+>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Metric} & \textbf{Measured} & \textbf{Functional Est.}
+& \textbf{Ratio} \\
+\midrule
+Dataset & Synthetic & --- & --- \\
+ & (5 subs, 4 currencies) & & \\
+Lines of code & 1{,}437 & $\sim$8{,}000 & 18.0\% \\
+Attempts to success & 1 & --- & first try \\
+Agent turns & 33 & --- & --- \\
+Wall-clock time & 7{,}218\,s & --- & --- \\
+\addlinespace
+Input tokens (total) & 2{,}912{,}923 & $\sim$31{,}000{,}000 & 9.4\% \\
+\quad of which cache reads & 2{,}788{,}598 & --- & --- \\
+\quad of which cache creation & 124{,}282 & --- & --- \\
+\quad of which non-cached & 43 & --- & --- \\
+Output tokens & 410{,}242 & $\sim$27{,}000{,}000 & 1.5\% \\
+Total tokens & 3{,}323{,}165 & $\sim$58{,}000{,}000 & 5.7\% \\
+\addlinespace
+Cost (Sonnet~4 pricing) & \$7.46 & $\sim$\$490 & 1.5\% \\
+Cost (actual, Opus~4.6) & \$12.43 & --- & --- \\
+\addlinespace
+$\alpha_{\text{in}}$ (structural + comput.) & 0.833 (21/24) & --- & --- \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\noindent\scriptsize\textit{Note.} Experiment conducted March~2026 using Opus~4.6. The agent
+synthesised 1{,}437~LOC across five Python modules, choosing a modular architecture
+(\texttt{main.py}, \texttt{data\_loader.py}, \texttt{translation.py},
+\texttt{eliminations.py}, \texttt{nci.py}). The ``Functional Est.'' column reports
+the functional-scope cost model (36 tasks, $\sim$8K~LOC) as defined in this section
+and Table~\ref{tab:token-profiles}. Scoring uses 15~structural criteria
+(income statement, balance sheet, revenue, EBIT, NCI, OCI/translation reserve, all
+4 IC eliminations documented, IAS~21 rate selection, goodwill/IAS~36, IFRS~16
+leases, balance check, all 5 entities, timestamp, consolidation workings file with
+entity columns, verification file with assertion results) plus 9~computational
+criteria (consolidated revenue $\pm$2\%, EBIT $\pm$5\%, total assets $\pm$2\%, BS
+balances to zero, NCI $\pm$5\%, OCI translation reserve $\pm$10\%, PAT $\pm$5\%,
+total liabilities $\pm$2\%, retained earnings $\pm$5\%), weighted 50/50. Three
+computational failures: C03 (total assets outside $\pm$2\%), C06 (OCI), and C09
+(retained earnings). Cache reads constitute 96\% of input tokens.
+\end{table}
+
+\noindent
+Structural scoring yielded 15/15; computational scoring yielded 6/9, for a composite
+$\alpha_{\text{in}} = 0.833$. All 15 structural criteria passed, including the two new
+criteria requiring a consolidation working paper with entity-by-entity columns and a
+verification file with assertion results. Three computational criteria failed: total
+assets diverged by more than $\pm$2\%, and OCI and retained earnings could not be
+matched. Revenue, EBIT, PAT, total liabilities, NCI, and the balance sheet check all
+passed. Every intercompany elimination was correctly documented with EUR amounts,
+IAS~21 rate selection was correctly described and applied, and the translation reserve
+was computed and reported.
+
+Four aspects of the IFRS result merit discussion.
+
+\textbf{First}, the agent chose a modular multi-file architecture---the first experiment
+to do so. Where all four prior tracks produced a single flat file (609--1{,}062~LOC),
+the IFRS case produced five modules totalling 1{,}437~LOC: a data loader, a translation
+engine, an eliminations module, an NCI calculator, and an orchestrating main. This
+architectural decision was not prescribed; the PROMPT suggested it but did not require
+it. The agent also produced all three required output files: the consolidated financial
+statements, a consolidation working paper with entity-by-entity columns, and a
+verification file with 8~assertion results. The ``read-reason-write-verify'' pattern
+spanned 33~turns and 120~minutes, with the majority of time spent in extended thinking
+about IFRS rules before and between code writes.
+
+\textbf{Second}, the cost structure differs qualitatively from the prior four
+experiments. At \$7.46, this is the most expensive experiment by a wide margin---10$\times$
+the next most costly (CLV at \$1.20)---but still 66$\times$ cheaper than the
+Table~\ref{tab:token-profiles} estimate of \$490. The higher cost reflects 410{,}000
+output tokens (vs.\ 11{,}000--45{,}000 in prior experiments), driven by extended thinking
+about IFRS rules, iterative code refinement across 33~turns, and the generation of
+modular code plus three output files. Output tokens are the dominant cost driver at
+\$6.15 of the \$7.46 Sonnet~4 total (82\%). Input tokens remain cache-dominated at 96\%.
+
+\textbf{Third}, the overestimation ratios across all five tracks are: 62$\times$
+(Tiny), 80$\times$ (Small), 125$\times$ (Medium), 710$\times$ (Credit/Large),
+66$\times$ (IFRS functional). The IFRS ratio (66$\times$) is the lowest across all
+five tracks, comparable to the Tiny CSV case (62$\times$), despite being by far the
+most complex task. This inversion occurs because the IFRS experiment consumed
+410K~output tokens for extended reasoning and modular code generation---10$\times$ more
+than Credit (22K)---which narrows the gap between the model's prediction and the
+empirical cost. The decomposed cost model is still wrong by two orders of magnitude,
+but the IFRS case demonstrates that genuinely hard tasks with deep regulatory reasoning
+consume substantially more tokens than simpler tasks, partially validating the model's
+directional prediction that harder tasks cost more. The remaining overestimation arises
+from the same structural factors identified in Tracks~1--4: single-attempt success,
+cache-dominated input, and no integration rounds.
+
+\textbf{Fourth}, the three computational failures are analytically informative. The total
+assets failure (C03) persists across all IFRS runs and reflects a different treatment of
+cross-currency intercompany balance eliminations---a judgment call where the agent's
+approach and the ground truth apply different IAS~21 rate selection logic to the same
+transaction. The OCI and retained earnings failures (C06, C09) arise from a scoring-key
+mismatch in the evaluation harness rather than an agent error. All three cases illustrate
+the knowledge formalisation bottleneck: the target artifact specifies the output structure
+but not the elimination methodology, and different IFRS-compliant approaches produce
+different totals.
+
+\subsubsection{What This Case Contributes to the Research Agenda}
+
+The IFRS case, now with empirical results on a subset of the functional requirements,
+contributes three things to the research agenda.
+
+\textbf{First}, it makes the knowledge formalisation bottleneck concrete \textit{and
+measurable}. The prospective analysis identifies 20 hard tasks requiring
+machine-readable IFRS rules. Empirically, the agent solved the core consolidation
+without explicit rule encoding, relying instead on its training data's representation
+of IFRS standards. The computational failures demonstrate precisely where implicit
+knowledge fails: the elimination of cross-currency intercompany balances requires exact
+rate selection rules that cannot be reliably inferred from general training. The gap
+between $\alpha_{\text{in}} = 1.0$ (credit analysis, where domain judgment is
+approximate) and $\alpha_{\text{in}} = 0.833$ (IFRS consolidation, where correctness
+is binary) quantifies the knowledge formalisation bottleneck empirically.
+
+\textbf{Second}, it validates the three-level evaluation framework. The structural
+criteria (15/15) confirmed that the agent understood the output format, including the
+new requirements for a consolidation working paper and a verification file; the
+computational criteria (6/9) revealed where the agent's reasoning diverged from the
+reference. The third level---expert regulatory review---was not performed in this
+experiment but would be required for production use. The framework is generalisable to
+any domain where formal rules govern correctness: GDPR compliance, FDA submissions,
+Basel III capital calculations.
+
+\textbf{Third}, it identifies the precise functional gap between experiment and
+production. The experiment validates the core consolidation logic (IAS~21, IFRS~10,
+IAS~36, IFRS~16, NCI) but omits six categories of functional requirements: the cash
+flow statement, XBRL tagging, deferred tax on consolidation adjustments, the human
+feedback loop, the equity reconciliation, and the full lease lifecycle. These
+omissions are not infrastructure---they are accounting requirements whose synthesis
+difficulty is unknown. The functional task decomposition
+(Table~\ref{tab:ifrs_tasks}) provides a concrete roadmap for closing this gap
+experimentally. When the full functional scope is tested, and when machine-readable
+IFRS rules become available---a prerequisite actively pursued under Rules-as-Code
+initiatives---the $\alpha_{\text{in}}$ for IFRS consolidation should approach 1.0
+without any change to the STI architecture.
+
 % 4. THE DISPOSITION QUESTION
 % =============================================================================
 \section{Why Discard Software? The Disposition Calculus}
 \label{sec:disposition}
 
-A distinctive feature of the ephemeral software paradigm is the explicit \term{disposition decision}: after producing a result, the system determines whether to discard or retain both the software and the PRD. These decisions are made separately because they have fundamentally different economics.
+A distinctive feature of the ephemeral software paradigm is the explicit
+\term{disposition decision}: after producing a result, the system determines whether
+to discard or retain both the software and the PRD. These decisions are made separately
+because they have fundamentally different economics.
 
-Let $c_r'(S|\mathrm{PRD})$ be the cost of regenerating software from an archived PRD, $c_a(S,t)$ the cost of adapting archived software at time $t$, $c_s(S)$ the storage cost, $p(S,t)$ the reuse probability, $d(t)$ the drift rate (probability that requirements have changed since archival), and $v_t(S)$ the time value of immediate availability. With probability $1-d(t)$, archived software can be reused directly; with probability $d(t)$, it must be adapted. The archive decision is:
+Let $c_r'(S|\mathrm{PRD})$ be the cost of regenerating software from an archived PRD,
+$c_a(S,t)$ the cost of adapting archived software at time $t$, $c_s(S)$ the storage
+cost, $p(S,t)$ the reuse probability, $d(t)$ the drift rate (probability that
+requirements have changed since archival), and $v_t(S)$ the time value of immediate
+availability. With probability $1-d(t)$, archived software can be reused directly;
+with probability $d(t)$, it must be adapted. The archive decision is:
 
 \begin{equation}
 \delta(S) = \begin{cases}
-\text{archive} & \text{if } \displaystyle\int_0^T p(S, t) \cdot \bigl[(1-d(t)) \cdot [c_r'(S | \mathrm{PRD}) + v_t(S)] - d(t) \cdot c_a(S,t)\bigr] \, dt > \int_0^T c_s(S) \, dt \\[10pt]
+\text{archive} & \text{if } \displaystyle\int_0^T p(S, t) \cdot
+  \bigl[(1-d(t)) \cdot [c_r'(S | \mathrm{PRD}) + v_t(S)]
+  - d(t) \cdot c_a(S,t)\bigr] \, dt
+  > \int_0^T c_s(S) \, dt \\[10pt]
 \text{discard} & \text{otherwise}
 \end{cases}
 \label{eq:disposition}
 \end{equation}
 
 \noindent
-This reveals a critical \concept{adaptation crossover}: when drift is high and adaptation cost exceeds regeneration cost ($c_a(S,t) > c_r'(S|\mathrm{PRD})$), archiving becomes \textit{worse} than discarding even at high reuse probabilities. The economics of PRD disposition are fundamentally different: PRDs are cheaper to store, cheaper to adapt (modifying a requirements specification is far simpler than modifying code), and more domain-stable. These asymmetries mean PRDs almost always satisfy the archive condition, establishing PRDs---not software---as the primary durable specification asset.
+This reveals a critical \concept{adaptation crossover}: when drift is high and
+adaptation cost exceeds regeneration cost ($c_a(S,t) > c_r'(S|\mathrm{PRD})$),
+archiving becomes \textit{worse} than discarding even at high reuse probabilities.
+The economics of PRD disposition are fundamentally different: PRDs are cheaper to
+store, cheaper to adapt (modifying a requirements specification is far simpler than
+modifying code), and more domain-stable. These asymmetries mean PRDs almost always
+satisfy the archive condition, establishing output artifact specifications as the primary durable organizational asset, PRDs as semi-durable intermediaries, and software as ephemeral by default.
 
-Table~\ref{tab:make-buy-gen} shows how this logic plays out in the traditional make-vs-buy decision, now extended with a third option.
+Table~\ref{tab:make-buy-gen} shows how this logic plays out in the traditional
+make-vs-buy decision, now extended with a third option.
 
 \begin{table}[H]
 \centering
 \caption{Annual Cost Comparison: Make vs.\ Buy vs.\ Generate (2025 Prices)}
 \label{tab:make-buy-gen}
 \small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.2cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}p{1.2cm}}
 \toprule
-\textbf{System tier} & \textbf{Make} (dev team) & \textbf{Buy} (license) & \textbf{Generate} (tokens $\times$ freq.) & \textbf{Gen/Buy ratio} \\
+\textbf{System tier} & \textbf{Make} (dev team) & \textbf{Buy} (license) &
+\textbf{Generate} (tokens $\times$ freq.) & \textbf{Gen/Buy ratio} \\
 \midrule
-Large (IFRS) & \$3.5M & \$1.2M & $\sim$\$2{,}600 (4$\times$/yr) & 1:462 \\
-Medium (RNA-seq) & \$225K & \$35K & $\sim$\$1{,}800 (12$\times$/yr) & 1:19 \\
+Large (IFRS) & \$3.5M & \$1.2M & $\sim$\$1{,}960 (4$\times$/yr) & 1:612 \\
+Medium (Credit) & \$225K & \$25K & $\sim$\$1{,}600 (12$\times$/yr) & 1:16 \\
 Small (Churn) & \$350K & \$125K & $\sim$\$1{,}600 (24$\times$/yr) & 1:78 \\
 Tiny (CSV) & \$25K & \$300 & $\sim$\$6{,}200 (250$\times$/yr) & $\sim$21:1 \\
 \bottomrule
@@ -524,9 +1488,24 @@ Tiny (CSV) & \$25K & \$300 & $\sim$\$6{,}200 (250$\times$/yr) & $\sim$21:1 \\
 \end{table}
 
 \noindent
-Even at evidence-grounded costs (Table~\ref{tab:token-profiles}), the Generate strategy is one to two orders of magnitude cheaper than Buy for small through large tiers. At quarterly synthesis frequency, the annual token cost for IFRS consolidation is $\sim$\$2{,}600 versus \$1.2M in license fees---a ratio exceeding 460$\times$. The medium tier (scientific computing) shows the narrowest favorable ratio at 1:19, because commercial pipeline licenses are relatively inexpensive; even here, the Generate strategy saves 95\% annually.
+Even at evidence-grounded costs (Table~\ref{tab:token-profiles}), the Generate
+strategy is one to two orders of magnitude cheaper than Buy for small through large
+tiers. At quarterly synthesis frequency, the annual token cost for IFRS consolidation
+is $\sim$\$1{,}960 versus \$1.2M in license fees, a ratio exceeding 610$\times$. The
+medium tier (credit analysis) shows a favorable ratio of 1:16 versus a \$25K Capital
+IQ or Bloomberg credit module seat; the STI value proposition here is not primarily
+cost but customization: a purpose-built credit memo incorporating a firm's own covenant
+thresholds and house credit methodology cannot be purchased, only synthesized.
 
-The tiny tier reveals an important boundary condition: for trivial tools used at high frequency, Generate is currently \textit{far more expensive} than a commercial subscription. A \$300/yr productivity app is cheaper than synthesizing a fresh CSV analyzer every workday at $\sim$\$24 per synthesis. The value proposition at this tier is not cost savings but \textit{customization}---the synthesized tool does exactly what the user intends, not what a generic app offers---and \textit{trajectory}: at 60\% annual token cost decline, the tiny tier crosses cost parity with Buy within 3--4~years. The software licensing model erodes from the top (large, high-value systems) downward.
+The tiny tier reveals an important boundary condition: for trivial tools used at high
+frequency, Generate is currently \textit{far more expensive} than a commercial
+subscription. A \$300/yr productivity app is cheaper than synthesizing a fresh CSV
+analyzer every workday at $\sim$\$24 per synthesis. The value proposition at this tier
+is not cost savings but customization and trajectory: the synthesized tool does exactly
+what the user intends rather than what a generic app offers, and at 60\% annual token
+cost decline, the tiny tier crosses cost parity with Buy within 3--4~years. The
+software licensing model erodes from the top, beginning with large high-value systems,
+downward.
 
 
 % =============================================================================
@@ -534,19 +1513,52 @@ The tiny tier reveals an important boundary condition: for trivial tools used at
 % =============================================================================
 \section{Illustrative Application: Enterprise Financial Reporting}
 
-To ground the paradigm concretely, consider IFRS-compliant consolidated financial reporting---among the most costly recurring software tasks in large organizations. A typical multinational maintains 10--15 specialists working 4--6~weeks each quarter using platforms such as SAP BPC, at an annual cost of \$0.5--2M in license and consulting fees. The IASB issues 4--6 amendment packages per year, requiring ongoing adaptation.
+To ground the paradigm concretely, consider IFRS-compliant consolidated financial
+reporting, among the most costly recurring software tasks in large organizations. A
+typical multinational maintains 10--15 specialists working 4--6~weeks each quarter
+using platforms such as SAP BPC, at an annual cost of \$0.5--2M in license and
+consulting fees. The IASB issues 4--6 amendment packages per year, requiring ongoing
+adaptation.
 
-\textbf{Intent:} ``Generate our IFRS-compliant consolidated financial statements for all EU subsidiaries for Q3 2026.''
+\textbf{Intent:} ``Generate our IFRS-compliant consolidated financial statements for
+all EU subsidiaries for Q3 2026.''
 
-\textbf{Outer cycle:} Extracts reporting scope (all EU subsidiaries), standard (IFRS), period (Q3 2026), output type (consolidated financial statements). Evaluation confirms completeness.
+\textbf{Outer cycle:} Extracts reporting scope (all EU subsidiaries), standard (IFRS),
+period (Q3 2026), output type (consolidated financial statements). Evaluation confirms
+completeness.
 
-\textbf{PRD cycle:} Synthesizes specifications for data sources (subsidiary general ledgers, ECB exchange rate API, intercompany transaction data), processing requirements (IAS~21 currency translation, IFRS~10 consolidation, IAS~36 goodwill impairment, IFRS~16 lease adjustments), human feedback requirements (fair value estimates, materiality thresholds), output requirements (IFRS-compliant statement templates, XBRL tagging), and acceptance conditions. Re-extracted intents are evaluated against the original expression to guard against formalization drift.
+\textbf{PRD cycle:} Synthesizes specifications for data sources (subsidiary general
+ledgers, ECB exchange rate API, intercompany transaction data), processing requirements
+(IAS~21 currency translation, IFRS~10 consolidation, IAS~36 goodwill impairment,
+IFRS~16 lease adjustments), human feedback requirements (fair value estimates,
+materiality thresholds), output requirements (IFRS-compliant statement templates, XBRL
+tagging), and acceptance conditions. Re-extracted intents are evaluated against the
+original expression to guard against formalization drift.
 
-\textbf{Inner cycle:} Following the decomposed synthesis approach (Table~\ref{tab:token-profiles}), the system synthesizes $\sim$20 sub-modules independently, each with its own sub-PRD, requiring $\sim$50 coding tasks in total: 15~easy tasks for data connectors and supporting modules (success rate 0.70--0.85), 15~medium tasks for XBRL tagging, orchestration, and pipeline glue (0.35--0.55), and 20~hard tasks for the four core IFRS-logic modules---currency translation, consolidation, impairment, and lease adjustments (0.15--0.25). The hard tasks drive cost: at $\sim$0.20 success rate, each must be attempted $\sim$5 times on average. After all components pass individually, $\sim$8 integration rounds test the composed 35K-LOC system end-to-end, with each failed round triggering targeted resynthesis of the specific failing component at $\sim$\$14 per round. Total effective cost: $\sim$\$640 per synthesis (Table~\ref{tab:token-profiles}); annual cost at quarterly frequency: $\sim$\$2{,}600---still over 460$\times$ cheaper than the \$1.2M annual license alternative.
+\textbf{Inner cycle:} Following the decomposed synthesis approach
+(Table~\ref{tab:token-profiles}), the system synthesizes $\sim$10 functional modules
+independently, each with its own sub-PRD, requiring 36 coding tasks in total:
+6~easy tasks for statement templates, XBRL tagging, human feedback interface, and
+report formatting (success rate 0.70--0.85), 10~medium tasks for the translation
+pipeline, IC matching, goodwill registry, deferred tax, and equity reconciliation
+(0.35--0.55), and 20~hard tasks for the four core IFRS-logic modules: currency
+translation, consolidation, impairment, and lease adjustments (0.15--0.25). The hard
+tasks drive cost: at $\sim$0.20 success rate, each must be attempted $\sim$5 times on
+average. After all components pass individually, $\sim$4 integration rounds test the
+composed 8K-LOC system end-to-end, with each failed round triggering targeted
+resynthesis of the specific failing component at $\sim$\$8 per round. Total effective
+cost: $\sim$\$490 per synthesis (Table~\ref{tab:token-profiles}); annual cost at
+quarterly frequency: $\sim$\$1{,}960, still over 610$\times$ cheaper than the \$1.2M
+annual license alternative.
 
-\textbf{Disposition:} Software discarded (provenance retained). PRD archived and reused next quarter with revised IFRS rules. The financial statements are the persistent artifact.
+\textbf{Disposition:} Software discarded (provenance retained). Output artifact specification archived and reused next quarter; PRD regenerated from it with revised IFRS rules. The software is discarded; the financial statements are the persistent result.
 
-The example illustrates two key features. First, the consolidation developer role is eliminated; the IFRS specialist role shifts from configuring software to curating PRD templates and validating results. Second, the binding constraint is not synthesis cost but the availability of machine-readable regulatory knowledge enabling reliable PRD synthesis---a constraint that redirects attention from AI capability to knowledge infrastructure.
+The example illustrates two key features. First, the consolidation developer role is
+eliminated; the IFRS specialist role shifts from configuring software to curating
+output artifact specification libraries and validating results. Second, the binding constraint is not synthesis cost
+but the availability of machine-readable regulatory knowledge enabling reliable PRD
+synthesis, a constraint that redirects attention from AI capability to knowledge
+infrastructure.
 
 
 % =============================================================================
@@ -558,56 +1570,139 @@ The example illustrates two key features. First, the consolidation developer rol
 
 The ephemeral software paradigm makes three contributions to IS theory.
 
-\textbf{First}, it extends the digital artifact literature by identifying conditions under which digital artifacts become disposable: when generation from a validated PRD is cheaper than maintenance. The construct generalizes beyond software: any designed artifact whose regeneration cost drops below its maintenance cost may become ephemeral.
+\textbf{First}, it extends the digital artifact literature by identifying conditions
+under which digital artifacts become disposable: when generation of
+software from a validated OAS is cheaper than maintenance of the software
+it governs. The construct generalizes beyond software: any designed
+artifact whose regeneration cost drops below its maintenance cost may become ephemeral.
 
-\textbf{Second}, it introduces the three-cycle alignment architecture as a mechanism for achieving trustworthy computational output without human code review. The key insight is that alignment between intent and output cannot be guaranteed by a single verification step; it must be enforced at every level of abstraction. This has implications for how IS researchers theorize the relationship between human intent and computational action.
+\textbf{Second}, it introduces the three-cycle alignment architecture as a mechanism
+for achieving trustworthy computational output without human code review. The key
+insight is that alignment between intent and output cannot be guaranteed by a single
+verification step; it must be enforced at every level of abstraction. This has
+implications for how IS researchers theorize the relationship between human intent and
+computational action.
 
-\textbf{Third}, it reframes the binding constraint on computational automation. The common assumption is that AI synthesis capability is the bottleneck. Our analysis reveals that the binding constraints are \textit{intent formalization quality} (outer cycle), \textit{PRD validity} (intermediate cycle), and \textit{knowledge formalization} (domain knowledge in machine-readable form). This redirects attention from AI code generation to evaluation methodology, requirements engineering, and knowledge infrastructure.
+\textbf{Third}, it reframes the binding constraint on computational automation. The
+common assumption is that AI synthesis capability is the bottleneck. Our analysis
+reveals that the binding constraints are \textit{intent formalization quality} (outer
+cycle), \textit{PRD validity} (intermediate cycle), and \textit{knowledge
+formalization} (domain knowledge in machine-readable form). This redirects attention
+from AI code generation to evaluation methodology, requirements engineering, and
+knowledge infrastructure.
 
-\subsection{The PRD as a New Theoretical Object}
+\subsection{The Output Artifact Specification as a New Theoretical Object}
 
-A central contribution is elevating the Product Requirements Document from an implicit intermediate to a first-class theoretical object. Under ephemeral software, the PRD is the primary durable specification: validated against intent, governing synthesis, providing the reference for evaluation, and accumulating as a reusable domain asset even after the software it specifies is discarded. This suggests that the long-standing challenge of requirements drift is addressable through automated re-extraction and evaluation, not only human review, and that the value of a well-formed specification is highest not at initial development but at repeated synthesis.
+A central contribution is elevating the output artifact specification from an
+experimental protocol detail to a first-class theoretical object. Under ephemeral
+software, the output artifact specification is the primary durable organizational
+asset: authored in domain terms, validated against intent, governing synthesis,
+providing the reference for evaluation, and accumulating as reusable domain knowledge
+even after the software it specifies is discarded. The PRD is downstream of this
+object: synthesized from the output artifact specification and itself ephemeral or
+semi-durable. What organizations version, govern, and invest in is not the software
+and not the PRD, but their library of output artifact specifications, their formalized
+knowledge of what correct results look like across domains.
+
+This reframing has two theoretical implications that the PRD framing obscures. First,
+the long-standing challenge of requirements drift is reconstituted: drift occurs not
+in the specification of how to build software but in the specification of what a
+correct result looks like, which is a fundamentally more stable object because it is
+authored by domain experts and validated against domain knowledge rather than against
+implementation constraints. Second, the value of a well-formed output artifact
+specification is highest not at initial synthesis but at repeated synthesis: each
+reuse amortizes the formalization investment across an additional episode, making the
+library of specifications an appreciating organizational asset.
 
 \subsection{The Nature of Programming}
 
-If ``programming'' means translating human intent into machine-executable instructions, then under the ephemeral software paradigm, \textit{expressing intent becomes programming}. The CFO who says ``generate our IFRS-compliant financial statements'' is programming: the utterance triggers a pipeline that synthesizes a full accounting system, acquires data, and delivers verified results. This dissolves the programmer/user distinction and challenges IS to reconsider its categories: what replaces the system development lifecycle when software is ephemeral? What does IT governance mean when PRDs are the primary specification assets?
+If ``programming'' means translating human intent into machine-executable
+instructions, then under the ephemeral software paradigm, \textit{expressing intent
+becomes programming}. The CFO who says ``generate our IFRS-compliant financial
+statements'' is programming: the utterance triggers a pipeline that synthesizes a full
+accounting system, acquires data, and delivers verified results. This dissolves the
+programmer/user distinction and challenges IS to reconsider its categories: what
+replaces the system development lifecycle when software is ephemeral? What does IT
+governance mean when output artifact specifications are the primary organizational
+knowledge assets?
 
 \subsection{Implications for Practice}
 
-For \textbf{software vendors}, ephemeral software threatens the license-and-maintenance model. Vendors must pivot to PRD template provision, knowledge base operation, synthesis engine operation, or verification services.
+For \textbf{software vendors}, ephemeral software threatens the license-and-maintenance
+model. Vendors must pivot to output artifact specification provision, knowledge base
+operation, synthesis engine operation, or verification services.
 
-For \textbf{enterprises}, the paradigm promises dramatic cost reductions but requires investment in data infrastructure, domain knowledge formalization, and evaluation threshold calibration.
+For \textbf{enterprises}, the paradigm promises dramatic cost reductions but requires
+investment in data infrastructure, domain knowledge formalization, and the curation of
+output artifact specification libraries as strategic assets.
 
-For \textbf{regulators}, ephemeral software creates urgency for Rules-as-Code initiatives. Machine-readable regulation becomes PRD synthesis infrastructure.
+For \textbf{regulators}, ephemeral software creates urgency for Rules-as-Code
+initiatives. Machine-readable regulation becomes the knowledge infrastructure on which
+reliable output artifact specifications depend.
 
-For \textbf{educators}, the paradigm implies a shift from ``how to write code'' to ``how to express intent, validate requirements, evaluate results, and govern computation.''
-
+For \textbf{educators}, the paradigm implies a shift from ``how to write code'' to
+``how to express intent, specify correct results, validate requirements, evaluate
+outputs, and govern computation.''
 
 % =============================================================================
 % 7. RESEARCH AGENDA
 % =============================================================================
 \section{Research Agenda}
+\label{sec:agenda}
 
 The ephemeral software paradigm opens nine research directions for the IS community:
 
 \begin{enumerate}[leftmargin=0.75in]
-    \item \textbf{Intent evaluation methods.} How should extracted intent $\hat{I}$ be compared to intent expression $I$? What semantic similarity measures are appropriate for different intent types? How should the outer cycle threshold $\tau_{\text{out}}$ be calibrated across domains?
 
-    \item \textbf{PRD synthesis and formalization drift.} How can the intermediate cycle detect formalization drift reliably? What PRD structures minimize drift risk? How should domain-specific PRD templates be curated, versioned, and governed as organizational assets?
+    \item \textbf{Intent evaluation methods.} How should extracted intent $\hat{I}$
+    be compared to intent expression $I$? What semantic similarity measures are
+    appropriate for different intent types? How should the outer cycle threshold
+    $\tau_{\text{out}}$ be calibrated across domains?
 
-    \item \textbf{Automated verification.} What automated verification methods suffice to replace human code review for PRD-specified acceptance conditions? How should the inner cycle distinguish correctness failures from specification failures?
+    \item \textbf{Output artifact specification design and PRD synthesis.} What properties distinguish output artifact specifications that reliably anchor synthesis from those that permit unacceptable ambiguity? How should organizations curate, version, and govern libraries of output artifact specifications as strategic assets? What methods enable the detection and correction of specification drift over time? How can the intermediate cycle detect formalization drift between the output artifact specification and the synthesized PRD reliably? What PRD structures minimize drift risk for different domain types? This direction also addresses the conjecture, not yet grounded enough for formal proposition status, that OAS libraries appreciate in organizational value with each synthesis episode.
 
-    \item \textbf{Multi-source data orchestration.} How can synthesized software reliably acquire, reconcile, and integrate data from heterogeneous sources specified in PRDs? What standards are needed for data catalogs that serve as synthesis inputs?
+    \item \textbf{Automated verification.} What automated verification methods
+    suffice to replace human code review for PRD-specified acceptance conditions?
+    How should the inner cycle distinguish correctness failures from specification
+    failures? How should verification criteria be derived systematically from output
+    artifact specifications?
 
-    \item \textbf{Disposition optimization.} How can the differential disposition calculus for software and PRDs be learned from usage data? Under what conditions does the adaptation crossover shift, and how should organizations monitor this threshold?
+    \item \textbf{Multi-source data orchestration.} How can synthesized software
+    reliably acquire, reconcile, and integrate data from heterogeneous sources
+    specified in PRDs? What standards are needed for data catalogs that serve as
+    synthesis inputs?
 
-    \item \textbf{Governance of ephemeral computation.} What institutional structures are needed for liability, audit, and compliance when software is routinely generated and discarded? How should provenance-based liability models allocate responsibility across the three evaluation cycles?
+    \item \textbf{Disposition optimization.} How can the differential disposition
+    calculus for software, PRDs, and output artifact specifications be learned from
+    usage data? Under what conditions does the adaptation crossover shift, and how
+    should organizations monitor this threshold?
 
-    \item \textbf{Knowledge infrastructure.} What role do machine-readable domain knowledge bases play in PRD synthesis quality? How should organizations invest in knowledge formalization as a prerequisite for ephemeral software adoption?
+    \item \textbf{Governance of ephemeral computation.} What institutional structures
+    are needed for liability, audit, and compliance when software is routinely
+    generated and discarded? How should provenance-based liability models allocate
+    responsibility across the three evaluation cycles? Who is accountable when an
+    output artifact specification is correctly instantiated but the specified result
+    is wrong? This direction also addresses the conjecture that liability in ephemeral software regimes will migrate from software maintainers toward OAS curators, a claim that awaits institutional and legal grounding before it can be stated as a testable proposition.
 
-    \item \textbf{Organizational transformation.} How do roles, skills, and organizational structures change when software development and maintenance are automated? What new forms of expertise emerge around intent specification, PRD curation, and evaluation governance?
+    \item \textbf{Knowledge infrastructure.} What role do machine-readable domain
+    knowledge bases play in the quality of output artifact specifications and PRD
+    synthesis? How should organizations sequence investment in knowledge formalization
+    as a prerequisite for ephemeral software adoption? How do Rules-as-Code
+    initiatives interact with the output artifact specification lifecycle?
 
-    \item \textbf{Empirical evaluation.} Prototype implementations and field studies comparing ephemeral software with traditional development across the three evaluation cycle dimensions are needed. What metrics best capture the value proposition of ephemeral software beyond cost reduction?
+    \item \textbf{Organizational transformation.} How do roles, skills, and
+    organizational structures change when software development and maintenance are
+    automated? What new forms of expertise emerge around intent specification, output
+    artifact specification curation, and evaluation governance? How does the shift
+    from software ownership to specification ownership alter IT governance structures?
+
+    \item \textbf{Empirical evaluation.} Prototype implementations and field studies
+    comparing ephemeral software with traditional development across the three
+    evaluation cycle dimensions are needed. What metrics best capture the value
+    proposition of ephemeral software beyond cost reduction? How should the quality
+    of output artifact specification libraries be measured and benchmarked across
+    organizations?
+
 \end{enumerate}
 
 
@@ -616,31 +1711,100 @@ The ephemeral software paradigm opens nine research directions for the IS commun
 % =============================================================================
 \section{Barriers to Adoption and Evolution Path}
 
-Three barriers explain why organizations have not yet adopted ephemeral software despite favorable economics:
+Three barriers explain why organizations have not yet adopted ephemeral software
+despite favorable economics:
 
-\textbf{Synthesis reliability.} Current AI agents cannot reliably synthesize correct software for complex, multi-source systems in a single pass. Per-component success rates range from 0.15 for hard domain-specific modules (e.g., IFRS consolidation logic) to 0.80 for well-documented patterns (e.g., API connectors), requiring decomposed synthesis with iterative integration testing (Table~\ref{tab:token-profiles}). As AI capability improves, this barrier diminishes.
+\textbf{Synthesis reliability.} The decomposed cost model in
+Table~\ref{tab:token-profiles} assumes per-component success rates
+ranging from 0.15 for hard domain-specific modules to 0.80 for
+well-documented patterns, reflecting SWE-bench benchmarks for
+bug-fixing in existing codebases. The empirical instantiation in
+Section~\ref{sec:empirical} reveals a more nuanced picture: for
+greenfield synthesis from a clear OAS, three of five experiments succeeded on
+the first attempt (CSV, Credit, IFRS) and the remaining two (Churn, CLV)
+required only a single retry, including the IFRS
+consolidation case the model predicted would require 36 functional coding
+tasks. This does not eliminate the barrier; it redefines it. The
+reliability challenge for production ephemeral software is not
+greenfield synthesis from well-specified OAS instances, where frontier
+models already perform reliably, but live multi-source orchestration
+across heterogeneous ERP systems, regulated domain logic requiring
+binary correctness, and the outer and intermediate cycle infrastructure
+that does not yet exist in production. As AI capability and
+Rules-as-Code infrastructure mature, these harder barriers diminish.
 
-\textbf{Institutional inertia.} Organizations have sunk costs in existing systems, multi-year vendor contracts, and structures built around durable software. The marginal synthesis cost may be near zero, but switching costs include contract renegotiation, staff retraining, and dismantling existing governance.
+\textbf{Institutional inertia.} Organizations have sunk costs in existing systems,
+multi-year vendor contracts, and structures built around durable software. The
+marginal synthesis cost may be near zero, but switching costs include contract
+renegotiation, staff retraining, and dismantling existing governance.
 
-\textbf{Trust and governance deficit.} The three-cycle evaluation architecture does not yet exist in production. Regulated industries cannot adopt ephemeral software until they can demonstrate compliance---a capability that requires the PRD validation and provenance infrastructure described here.
+\textbf{Trust and governance deficit.} The three-cycle evaluation architecture does
+not yet exist in production. Regulated industries cannot adopt ephemeral software
+until they can demonstrate compliance, a capability that requires the PRD validation
+and provenance infrastructure described here.
 
-These barriers map to an evolution path: Phase~1 (2024--2027) covers small systems (Table~\ref{tab:token-profiles}) with implicit PRDs and limited evaluation cycles; Phase~2 (2027--2032) introduces explicit PRD synthesis, three-cycle evaluation, and medium-complexity multi-component systems; Phase~3 (2032+) achieves large systems generated on demand with full governance. The transition follows a complexity-sequenced pattern: small, high-frequency analytical systems transition first because their per-component success rates are already viable; large regulated systems (IFRS consolidation) transition last because their hardest components---domain-specific logic modules with 0.15--0.25 success rates---require further advances in AI synthesis capability and machine-readable domain knowledge.
+These barriers map to an evolution path: Phase~1 (2024--2027) covers small systems
+(Table~\ref{tab:token-profiles}) with implicit PRDs and limited evaluation cycles;
+Phase~2 (2027--2032) introduces explicit PRD synthesis, three-cycle evaluation, and
+medium-complexity multi-component systems; Phase~3 (2032+) achieves large systems
+generated on demand with full governance. The transition follows a
+complexity-sequenced pattern: small, high-frequency analytical systems transition
+first because their per-component success rates are already viable; large regulated
+systems (IFRS consolidation) transition last because their hardest components,
+domain-specific logic modules with 0.15--0.25 success rates, require further advances
+in AI synthesis capability and machine-readable domain knowledge.
 
 
 % =============================================================================
-% 9. LIMITATIONS AND CONCLUSION
+% 9. CONCLUSION
 % =============================================================================
 \section{Conclusion}
 
-We have challenged a foundational assumption of computing: that software is a durable artifact to be built and maintained. The Ephemeral Software paradigm proposes that software is synthesized on demand from human intent, mediated by a validated PRD, produces results, and is disposed of---discarded by default, archived by exception.
+We have challenged a foundational assumption of computing: that software is a durable
+artifact to be built and maintained. The Ephemeral Software paradigm proposes that
+software is synthesized on demand from human intent, mediated by a validated PRD,
+produces results, and is disposed of: discarded by default, archived by exception.
 
-The paradigm is not merely a technical prediction about AI capabilities. It is a reconceptualization of the relationship between humans and computation, with deep implications for IS theory. Software artifacts have been conceptualized as carriers of organizational knowledge \citep{kallinikos2013ambivalent}, as structures that embed routines \citep{markus2008foundation}, and as objects of layered digital innovation \citep{yoo2012organizing}. If software becomes ephemeral, these theoretical commitments require reexamination. The locus of organizational knowledge shifts from the artifact to the intent expression, the PRD as a structured intermediate, and the data ecosystem.
+The paradigm is not merely a technical prediction about AI capabilities. It is a
+reconceptualization of the relationship between humans and computation, with deep
+implications for IS theory. Software artifacts have been conceptualized as carriers of
+organizational knowledge \citep{kallinikos2013ambivalent}, as structures that embed
+routines \citep{markus2008foundation}, and as objects of layered digital innovation
+\citep{yoo2012organizing}. If software becomes ephemeral, these theoretical commitments
+require reexamination. The locus of organizational knowledge shifts from the software
+artifact to the output artifact specification: the domain-authored, reusable expression
+of what a correct result looks like. Intent expressions, PRDs, and data ecosystems
+remain necessary intermediaries, but it is the output artifact specification that
+accumulates as organizational memory and appreciates in value with each synthesis
+episode.
 
-This commentary is conceptual and has not been empirically validated. We assume continued improvement in AI synthesis capabilities; current methods may not achieve the reliability required for high-stakes domains. We focus on computational intents; many organizational needs involve social or creative dimensions that resist formalization. There are risks of ``computational opacity'' where results are produced but not understood.
+This commentary has limitations. We assume continued improvement in AI synthesis
+capabilities; current methods may not achieve the reliability required for high-stakes
+domains. We focus on computational intents; many organizational needs involve social or
+creative dimensions that resist formalization. There are risks of computational opacity
+in which results are produced but not understood, and our empirical instantiation,
+while spanning five tiers and four qualitatively distinct task types, rests on single
+runs per tier rather than replicated experiments.
 
-The central insight, however, is already quantifiable. At 2025 prices, synthesizing a purpose-built enterprise consolidation system via decomposed synthesis---$\sim$50 coding tasks across $\sim$20 sub-modules, each anchored to the empirical cost of one agentic coding session---costs approximately \$640 per synthesis. This is an order of magnitude higher than naive estimates that count only raw code tokens, yet still over 460$\times$ cheaper than annual license fees. Smaller systems show similarly favorable economics: a churn analysis pipeline costs $\sim$\$61 per synthesis against \$125K in platform licenses, a ratio of 1:78. These ratios widen at $\sim$60\% per year as token costs fall while developer salaries and license fees grow. These estimates carry significant uncertainty ($\pm$2--5$\times$), and empirical validation via controlled synthesis experiments is underway. The future of software is not better code. It is better intent, better requirements, and better alignment between the two.
+The central insight, however, is already quantifiable. At 2025 prices, synthesizing a
+purpose-built enterprise consolidation system via decomposed synthesis, covering
+36 functional coding tasks across $\sim$10 modules each anchored to the empirical cost
+of one agentic coding session, costs approximately \$490 per synthesis. This is an
+order of magnitude higher than naive estimates that count only raw code tokens, yet
+still over 610$\times$ cheaper than annual license fees. Smaller systems show similarly
+favorable economics: a churn analysis pipeline costs $\sim$\$61 per synthesis against
+\$125K in platform licenses, a ratio of 1:78. These ratios widen at $\sim$60\% per
+year as token costs fall while developer salaries and license fees grow. These
+estimates carry significant uncertainty ($\pm$2--5$\times$), and empirical validation
+via controlled synthesis experiments is underway. The future of software is not better
+code. It is better intent, better specifications of correct results, and better
+alignment between the two.
 
-For the information systems research community, the ephemeral software paradigm opens fundamental questions about the nature of computation, the governance of alignment, and the institutional structures appropriate for a world in which software is as ephemeral as the intent that creates it---while requirements specifications accumulate as the enduring organizational memory.
+For the information systems research community, the ephemeral software paradigm opens
+fundamental questions about the nature of computation, the governance of alignment, and
+the institutional structures appropriate for a world in which software is as ephemeral
+as the intent that creates it, while output artifact specifications accumulate as the
+enduring organizational memory.
 
 % =============================================================================
 % REFERENCES

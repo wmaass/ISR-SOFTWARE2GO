@@ -1,0 +1,39 @@
+==============================================
+SYNTHESIS EXPERIMENT SUMMARY
+==============================================
+Experiment:     Churn Analysis Pipeline (Small System)
+Timestamp:      20260320_192431
+Start:          2026-03-20 19:24:31
+End:            2026-03-20 19:24:31
+Duration:       0s (0 min)
+
+TOKEN USAGE
+-----------
+Input tokens:               0
+Output tokens:              0
+Total tokens:               0
+Cache read tokens:          0
+Cache creation tokens:      0
+
+TOKEN COST (Claude Sonnet 4 @ $3/$15 per 1M tokens)
+------------------------------------------------------
+Input cost:    $0
+Output cost:   $0
+Total cost:    $0
+
+DELIVERABLES
+------------
+Lines of code (src+tests):  0
+Tests:                       FAIL
+Pipeline runs:               FAIL
+Output files:                0
+
+SUCCESS: NO
+
+FILES
+-----
+Raw JSON log:    /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/run_20260320_192431.jsonl
+Pytest log:      /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/pytest_20260320_192431.log
+Pipeline log:    /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/pipeline_20260320_192431.log
+Stderr:          /Users/wmaass/Documents/Github/ISR Software2Go/experiments/churn_analysis/logs/stderr_20260320_192431.log
+==============================================

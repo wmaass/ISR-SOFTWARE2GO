@@ -1,0 +1,4 @@
+RUNTIME ERROR running: /Users/wmaass/Documents/Github/ISR Software2Go/experiments/tiny_csv_analyzer/.venv/bin/python analyze_csv.py sample_data.csv
+
+OUTPUT:
+./experiments/tiny_csv_analyzer/run_experiment.sh: line 306: /Users/wmaass/Documents/Github/ISR: No such file or directory

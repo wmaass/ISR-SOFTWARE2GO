@@ -1,0 +1,79 @@
+================================================
+CUSTOMER LIFETIME VALUE ANALYSIS REPORT
+================================================
+Dataset:   Online Retail II (UCI)
+Period:    2010-12-01 – 2011-12-09
+Customers: 4,338 unique customers with ID
+
+DATA QUALITY
+------------
+Raw transactions:         541,909
+After cleaning:           397,884
+  Cancellations removed:    9,288
+  Missing customer ID:    135,080
+  Negative/zero values:        40
+
+RFM ANALYSIS
+------------
+Reference date: 2011-12-10
+                         Median       Mean        Std
+Recency (days)               51         93        100
+Frequency (orders)          2.0        4.3        7.7
+Monetary (£)             674.49    2054.27    8989.23
+
+CUSTOMER SEGMENTS
+-----------------
+Segment          Customers  Avg Revenue (£)  Avg Orders  Avg Recency (days)
+Champions            1,139         5,204.32        10.0                  13
+Loyal                  821         1,651.33         3.6                  38
+At Risk                643         1,244.99         3.4                 153
+Recent                 319           458.20         1.2                  19
+Lost                 1,416           481.10         1.1                 177
+
+ESTIMATED CUSTOMER LIFETIME VALUE
+----------------------------------
+Method: Historical monthly revenue × 24-month projection
+
+Top 10 customers by estimated CLV:
+Rank   Customer ID   Revenue (£)  Orders  Segment        Est. CLV (£)
+   1         12346     77,183.60       1  Lost           1,852,406.40
+   2         15098     39,916.50       3  At Risk          957,996.00
+   3         16446    168,472.50       2  Loyal            603,329.75
+   4         14646    280,206.02      73  Champions        579,907.39
+   5         18102    259,657.30      60  Champions        518,293.00
+   6         14096     65,164.79      17  Champions        490,791.64
+   7         17450    194,550.79      46  Champions        395,908.15
+   8         15749     44,534.30       3  At Risk          335,412.15
+   9         12536     12,601.83       3  Loyal            302,443.92
+  10         16000     12,393.70       3  Champions        297,448.80
+
+CLV by segment (average):
+  Champions       £   14,230.29
+  Loyal           £    8,889.36
+  At Risk         £    9,857.39
+  Recent          £    8,522.12
+  Lost            £   10,228.85
+
+GEOGRAPHIC ANALYSIS
+-------------------
+Top 10 countries by revenue:
+  United Kingdom            £7,308,391.55   ( 82.0% of total)
+  Netherlands               £  285,446.34   (  3.2% of total)
+  EIRE                      £  265,545.90   (  3.0% of total)
+  Germany                   £  228,867.14   (  2.6% of total)
+  France                    £  209,024.05   (  2.3% of total)
+  Australia                 £  138,521.31   (  1.6% of total)
+  Spain                     £   61,577.11   (  0.7% of total)
+  Switzerland               £   56,443.95   (  0.6% of total)
+  Belgium                   £   41,196.34   (  0.5% of total)
+  Sweden                    £   38,378.33   (  0.4% of total)
+
+KEY FINDINGS
+------------
+1. Champions (1,139 customers) generate the highest average revenue (£5,204) with an average of 10.0 orders. Prioritise exclusive offers and early-access programmes to retain this group.
+2. 643 customers are classified as At Risk (high past frequency, avg recency 153 days). A targeted win-back campaign could recover substantial revenue (avg £1,245 per customer).
+3. Revenue is heavily concentrated in the United Kingdom (82.0% of total). Expanding marketing in top non-UK markets (e.g., EIRE, Netherlands, Germany) represents a diversification opportunity.
+4. The top 20% of customers account for 74.6% of total revenue, confirming a strong Pareto effect. CLV-based prioritisation is essential for efficient marketing-spend allocation.
+
+Report generated: 2026-03-23 14:53:48
+================================================
